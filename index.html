@@ -54,7 +54,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .gauge{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:30px 0 6px}
 .gauge div{height:18px;border-radius:4px}
 .gauge .lab{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.g7{position:relative;display:flex;gap:3px;margin:30px 0 6px}.g7 div{height:18px;border-radius:4px;opacity:.75}.g7 div.on{opacity:1;outline:2px solid var(--ink);outline-offset:1px}.g7l{display:flex;gap:3px;color:var(--mut);font-size:11px;line-height:1.3;text-align:center}.g7l span{min-width:0}.g7l span.on{color:var(--ink);font-weight:700}.g7l em{font-style:normal;opacity:.7;font-size:10px}.mark{position:absolute;top:-30px;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
+.g7{position:relative;display:flex;gap:3px;margin:30px 0 6px}.g7 div{height:18px;border-radius:4px;opacity:.75}.g7 div.on{opacity:1;outline:2px solid var(--ink);outline-offset:1px}.g7l{display:flex;gap:3px;color:var(--mut);font-size:11px;line-height:1.3;text-align:center}.g7l span{min-width:0;white-space:nowrap;letter-spacing:-.06em}.g7l span.on{color:var(--ink);font-weight:700}.g7l em{font-style:normal;opacity:.7;font-size:10px}.mark{position:absolute;top:-30px;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
 .mark::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border:7px solid transparent;border-top-color:var(--ink)}
 .labs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;color:var(--mut);font-size:13px;text-align:center}
 .big{font:700 44px/1 "Noto Serif KR",serif}
@@ -64,9 +64,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .note{color:var(--mut);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{color:var(--mut);font-weight:500;width:7em}
+th{color:var(--mut);font-weight:500;width:1%;white-space:nowrap}td.v{width:1%;white-space:nowrap;text-align:right;font-weight:700}td.g{vertical-align:middle}td.g div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}td.g i{display:block;height:100%;background:var(--acc);border-radius:5px}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
-#pic img{width:100%;display:block;border-radius:12px;margin-top:10px;border:1px solid var(--line)}#end{padding:40px 0}.stbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.stbox div{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.stbox div.on{background:var(--acc);border-color:var(--acc);color:#fff}.stbox b{display:block}.stbox span{font-size:13px}.sharebar{flex-wrap:wrap;gap:8px}.art30{width:min(220px,60%);margin:4px 0 14px}.art30 svg{display:block;width:100%;height:auto}.duo{display:flex;gap:10px;margin:6px 0 14px}.duo img{width:min(150px,44%);border-radius:12px}.big2{font:700 clamp(30px,7vw,44px)/1.1 "Noto Serif KR",serif;margin:0 0 6px}.piegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}.piebox{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.piebox h4{margin:0 0 8px;font-size:15px}.piebox p{margin:10px 0 0;font-size:14px;line-height:1.7}.pie{display:flex;gap:12px;align-items:center}.pie svg{flex:none}.pie ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.6}.pie li i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.pie li b{font-weight:600;opacity:.8}.jobgrp{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}.jobgrp h4{margin:0 0 10px;font-size:14px;font-weight:600;opacity:.75}.jobnote{margin:16px 0 0;padding-left:18px;line-height:1.75}.jobnote li{margin:0 0 8px}.jobnote li:empty{display:none}.jobs{display:flex;flex-wrap:wrap;gap:8px 8px;margin:0}.jobs span{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}.jobs span.k{border-color:var(--acc)}textarea{width:100%;min-height:120px;font:13px/1.5 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}</style>
+#pic img{width:100%;display:block;border-radius:12px;margin-top:10px;border:1px solid var(--line)}#end{padding:40px 0}.stbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.stbox div{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.stbox div.on{border-width:2.5px}.stbox b{display:block}.stbox p{position:relative;width:min(96px,100%);margin:0 auto 4px}.stbox svg{display:block;width:100%;height:auto}.stbox span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}.saver{margin:0 0 14px}.saver .nav{margin:0}.saver summary{cursor:pointer;padding:10px 0;font-size:15px}.sharebar{flex-wrap:wrap;gap:8px}.art30{width:min(220px,60%);margin:4px 0 14px}.art30 svg{display:block;width:100%;height:auto}.duo{display:flex;gap:10px;margin:6px 0 14px}.duo img{width:min(150px,44%);border-radius:12px}.big2{font:700 clamp(30px,7vw,44px)/1.1 "Noto Serif KR",serif;margin:0 0 6px}.piegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}.piebox{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.piebox h4{margin:0 0 8px;font-size:15px}.piebox p{margin:10px 0 0;font-size:14px;line-height:1.7}.pie{display:flex;gap:12px;align-items:center}.pie svg{flex:none}.pie ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.6}.pie li i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.pie li b{font-weight:600;opacity:.8}.jobgrp{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}.jobgrp h4{margin:0 0 10px;font-size:14px;font-weight:600;opacity:.75}.jobnote{margin:16px 0 0;padding-left:18px;line-height:1.75}.jobnote li{margin:0 0 8px}.jobnote li:empty{display:none}.jobs{display:flex;flex-wrap:wrap;gap:14px 10px;margin:0}.jobs span{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}.jobs span.k{border-color:var(--acc)}textarea{width:100%;min-height:120px;font:13px/1.5 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -118,9 +118,9 @@ const MAP={form:{A:"지배형",C:"조화형",H:"수용형"},type:{지:"지배자
  pile:{I:"바로 낸다",X:"쌓였다 터진다",Q:"끊고 나간다",F:"스위치가 꺼진다",Y:"몸으로 간다"},
  key:{R:"맞는 사람",S:"혼자",C:"모임과 문화",N:"새 판과 장소"},num:{E:"여러 갈래",U:"한 곳으로 몰림"}};
 const PART2KEY={2:"form",3:"layer",4:"think",5:"gate",6:"type",7:"pile",8:"key",9:"num",10:"st"};
-const STG=[[0,39,"고요한 샘","#e6eef2"],[40,69,"잔잔한 물결","#c9d9e2"],[70,89,"번지는 물결","#adc7d6"],[90,110,"드러나는 물결","#91b4c9"],[111,134,"밀려오는 물결","#7299b3"],[135,164,"큰 파도","#557f9c"],[165,200,"바다","#3a6482"]];
+const STG=[[40,69,"잔잔한 물결","#c9d9e2"],[70,89,"번지는 물결","#adc7d6"],[90,110,"드러나는 물결","#91b4c9"],[111,134,"밀려오는 물결","#7299b3"],[135,164,"큰 파도","#557f9c"],[165,200,"바다","#3a6482"]];
 const stageOf=v=>STG.find(s=>v<=s[1])[2];
-const gauge7=v=>`<div class="g7"><span class="mark" style="left:${Math.min(100,v/200*100)}%">${v}</span>${STG.map(s=>`<div style="flex:${s[1]-s[0]+1};background:${s[3]}" class="${stageOf(v)===s[2]?"on":""}"></div>`).join("")}</div><div class="g7l">${STG.map(s=>`<span style="flex:${s[1]-s[0]+1}" class="${stageOf(v)===s[2]?"on":""}">${s[2].replace(" ","<br>")}<br><em>${s[0]}~${s[1]}</em></span>`).join("")}</div>`;
+const gauge7=v=>`<div class="g7"><span class="mark" style="left:${Math.max(0,Math.min(100,(v-40)/160*100))}%">${v}</span>${STG.map(s=>`<div style="flex:${s[1]-s[0]+1};background:${s[3]}" class="${stageOf(v)===s[2]?"on":""}"></div>`).join("")}</div><div class="g7l">${STG.map(s=>`<span style="flex:${s[1]-s[0]+1}" class="${stageOf(v)===s[2]?"on":""}">${s[2].replace(" ","<br>")}<br><em>${s[0]===40?"":s[0]}~${s[1]}</em></span>`).join("")}</div>`;
 function score(){
   const r={_seq:{},D:0,K:0,S:0,E:0,B:0,F:0,L:0,dir:{"생존":0,"성공":0,"인정":0,"권력":0,"창조":0,"경쟁":0,"영원":0,"수행":0}};
   for(const k in MAP)r[k]=Object.fromEntries(Object.values(MAP[k]).map(v=>[v,0]));
@@ -195,6 +195,8 @@ function deep(r){const dk=r.D+r.KK||1,st=r.st;
  out.push(`<div class="piebox"><h4>여는 열쇠</h4>${donut(r.key)}<p>${spread(r.key,"열쇠")}</p></div>`);
  return out.join("")}
 const H=(v,m)=>m===200?v:(m?Math.round(v/m*100):0);
+const STC={"잠재":"#9cb6c9","압력":"#d8642f","발현":"#6b8f4f"};
+const ring=(p,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="none" stroke="#8a8a8a" stroke-opacity=".28" stroke-width="13"/>${p>0?`<circle cx="50" cy="50" r="41" fill="none" stroke="${c}" stroke-width="13" stroke-dasharray="${p/100*257.61} 257.61" transform="rotate(-90 50 50)"/>`:""}</svg>`;
 const rows=(o,max,col,tk=[])=>Object.entries(o).map(([k,v])=>`<div class="row ${tk.includes(k)?"top":""}"><span>${k}</span><div class="tr"><i style="width:${max?v/max*100:0}%;background:${tk.length&&!tk.includes(k)?"#b9b4a8":col}"></i></div><b>${H(v,max)}</b></div>`).join("");
 const gauge=(v,max,labs,cols)=>`<div class="gauge">${cols.map(c=>`<div style="background:${c}"></div>`).join("")}<span class="mark" style="left:${Math.min(100,v/max*100)}%">${H(v,max)}</span></div><div class="labs">${labs.map(l=>`<span>${l}</span>`).join("")}</div>`;
 function clash(r){
@@ -224,6 +226,7 @@ function card(r){
  const wrap=(t,font,col,maxW,lh,x0=P)=>{x.font=font;x.fillStyle=col;let line="";for(const ch of String(t)){const tt=line+ch;if(x.measureText(tt).width>maxW&&line){x.fillText(line,x0,y);y+=lh;line=ch.trimStart()}else line=tt}if(line){x.fillText(line,x0,y);y+=lh}};
  const bar=(lab,v,max,col,top)=>{x.font=(top?"700 ":"400 ")+"28px "+SF;x.fillStyle=INK;x.fillText(lab,P,y+28);const bx=P+250,bw=W-P*2-250-70;x.fillStyle=LINE;x.fillRect(bx,y+8,bw,24);x.fillStyle=top===false?"#b9b4a8":col;x.fillRect(bx,y+8,max?bw*Math.min(1,v/max):0,24);x.fillStyle=INK;x.textAlign="right";x.fillText(String(max?Math.round(v/max*100):0),W-P,y+30);x.textAlign="left";y+=48};
  const sec=t=>{y+=26;x.fillStyle=LINE;x.fillRect(P,y,W-P*2,2);y+=56;x.font="700 34px "+SR;x.fillStyle=INK;x.fillText(t,P,y);y+=30};
+ const pills=a=>{x.font="400 28px "+SF;let cx=P;a.forEach(t=>{const w=x.measureText(t).width+44;if(cx>P&&cx+w>W-P){cx=P;y+=76}x.strokeStyle="#cbbfa9";x.lineWidth=2;x.beginPath();x.roundRect?x.roundRect(cx,y,w,56,28):x.rect(cx,y,w,56);x.stroke();x.fillStyle=INK;x.fillText(t,cx+22,y+38);cx+=w+16});y+=86};
  const bars=(o,max,col,tk)=>Object.entries(o).forEach(([k,v])=>bar(k,v,max,col,tk?tk.includes(k):undefined));
  const f1=r.f1,t1=r.t1;
  const load=s=>new Promise(k=>{const i=new Image();i.onload=()=>k(i);i.onerror=()=>k(null);i.src=s});
@@ -236,16 +239,16 @@ function card(r){
   wrap(r.T30[0],"400 28px "+SF,"#d9d3c6",W-P*2,40);
   y=HB+70;wrap(grow(r),"700 38px "+SR,INK,W-P*2,54);
   y+=6;wrap(`${r.wave} · ${r.shape} · ${r.t_layer} 출구 · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}`,"400 26px "+SF,MUT,W-P*2,38);
-  sec("존재력의 크기");y+=20;x.font="700 72px "+SF;x.fillStyle=INK;x.fillText("PQ "+r.LV,P,y+60);const pw=x.measureText("PQ "+r.LV).width;x.font="400 28px "+SF;x.fillStyle=MUT;x.fillText("가운데 100 · 최대 200 · "+r.wave,P+pw+20,y+58);y+=96;
+  sec("존재력의 크기");y+=20;x.font="700 72px "+SF;x.fillStyle=INK;x.fillText("PQ "+r.LV,P,y+60);const pw=x.measureText("PQ "+r.LV).width;x.font="400 28px "+SF;x.fillStyle=MUT;x.fillText(r.wave,P+pw+20,y+58);y+=96;
   bar("드러내는 힘",r.D,21,"#c8553d");bar("지키는 힘",r.KK,21,"#2d6a8f");
   sec("힘이 향하는 곳");bars(r.type,10,"#6b4f8a",r.t_type);
   sec("힘이 나가는 방향");bars(r.dir,3,"#a8475a",r.t_dir);sec("사람 사이에서 서는 자리");bars(r.form,8,"#d8642f",r.t_form);
-  sec("출구 지도");wrap(`${r.t_layer} · 주 출구 ${name(r.t_gate)} · ${r.t_num} · 여는 열쇠 ${name(r.t_key)}`,"400 27px "+SF,MUT,W-P*2,40);y+=4;bars(r.gate,5,"#b5763a",r.t_gate);
+  sec("출구 지도");y+=26;wrap(`${r.t_layer} · 주 출구 ${name(r.t_gate)} · ${r.t_num} · 여는 열쇠 ${name(r.t_key)}`,"400 27px "+SF,MUT,W-P*2,40);y+=4;bars(r.gate,5,"#b5763a",r.t_gate);
   sec("흐르지 못할 때");bars(r.pile,6,"#c8553d",r.t_pile);
   sec("생각의 폭 · 요즘 · 남의 영향");bars(r.think,6,"#2d6a8f");bars(r.st,4,"#7a7a8c",r.t_st);bar("남의 영향",r.S,8,"#4f8a6a");bar("들이대는 힘",r.F,3,"#b5763a");
   sec("어울리는 일");y+=6;
   const jobs=[...new Set([...r.t_type.flatMap(t=>r.t_form.flatMap(f=>JOBS[t][f])),...r.t_gate.flatMap(k=>GJOBS[k])])];
-  wrap(jobs.join(" · "),"400 28px "+SF,INK,W-P*2,44);
+  pills(jobs);
   y+=30;const d=new Date();wrap(`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · 존재력은 다 다르다. 우열이 아니라 세기와 방향이다.`,"400 24px "+SF,MUT,W-P*2,34);
   y+=P-20;const o=document.createElement("canvas");o.width=W;o.height=Math.ceil(y);o.getContext("2d").drawImage(c,0,0);return o});
 }
@@ -254,7 +257,7 @@ let PNG=null,PURL="";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const FN=()=>"존재력테스트_결과_"+today()+".png";
 function makePic(r){PNG=null;PURL="";$("sm").textContent="그림 만드는 중…";(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>card(r)).then(cv=>{PURL=cv.toDataURL("image/png");$("pic").innerHTML=`<img src="${PURL}" alt="내 존재력 결과 그림">`;cv.toBlob(b=>{PNG=b},"image/png");$("sm").textContent=HINT}).catch(()=>{$("sm").textContent="그림을 만들지 못했어."})}
-const HINT="버튼이 안 되면 아래 그림을 길게 누르거나(폰) 오른쪽 클릭해서(PC) 이미지 저장을 눌러.";
+const HINT="버튼이 안 되면 아래 '요약 그림 보기'를 열고 그림을 길게 누르거나(폰) 오른쪽 클릭해서(PC) 이미지 저장을 눌러.";
 
 let LASTR=null;const SHARE_BASE="https://pq.jonjaeryeok.workers.dev/";/* 공유 주소가 열리면 "https://pq.jonjaeryeok.workers.dev/" */
 const shareURL=r=>SHARE_BASE&&r?SHARE_BASE+(Object.keys(T30).indexOf(r.n30)+1)+"/"+Math.round(r.LV):SHARE_URL;
@@ -284,11 +287,12 @@ function result(){
   <p style="margin:0 0 12px">${r.T30[1]}</p>
   <p class="note" style="margin:0 0 10px">${r.side==="드러내는"?"존재를 드러내려는 힘이 유지하려는 힘보다 앞선다.":"존재를 유지하려는 힘이 드러내려는 힘보다 앞선다."} 힘이 향하는 곳은 ${r.t1}, 사람 사이에서 서는 자리는 ${r.f1}. 30가지 가운데 하나야. 세기와 출구는 아래에서 따로 봐.</p>
   <div class="art30" role="img" aria-label="${r.T30[0]}">${ART[r.T30[0]]}</div>
+  <div class="sharebar saver"><div class="nav"><button class="btn main" id="saveimg">요약 그림 저장</button><button class="btn" id="saveall">결과 전체 저장</button><button class="btn" id="share">링크 보내기</button></div><p class="note">링크 보내기를 누르면 내 PQ 점수와 별명이 같이 가.</p><p id="sm" class="note"></p><details id="picd"><summary>요약 그림 보기</summary><div id="pic"></div></details></div>
+  <div class="sec"><h3>지금의 상태</h3><div class="stbox">${Object.entries(r.st).map(([k,v])=>{const p=Math.round(v/4*100),on=r.t_st.includes(k);return `<div${on?` class="on" style="border-color:${STC[k]}"`:""}><p>${ring(p,STC[k])}<span>${p}</span></p><b>${k}</b></div>`}).join("")}</div><p>${T.st[first(r.t_st)]} 가장 센 방향(${first(r.t_dir)})과 합치면, ${T.stdir[first(r.t_st)]}${r.LV>=135&&first(r.t_st)==="압력"?" 센 사람일수록 세게 눌리고, 펼칠 때가 오면 크게 펼친다. 지금은 눌린 쪽이라 터질 때의 폭도 크다.":r.LV>=135&&first(r.t_st)==="발현"?" 세기가 커서 끌림과 함께 질투·부딪힘도 같이 커지는 때야.":r.LV<70&&first(r.t_st)==="발현"?" 크게 출렁이지 않고 꾸준히 나가는 흐름이야.":""}</p></div>
   <p class="line">${r.wave} · ${r.shape} · ${r.t_layer} 출구 · ${name(g)} · ${r.t_num} · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}</p>
   <p class="big2" style="font-size:clamp(20px,4.6vw,26px)">${grow(r)}</p>
-  <div class="sec"><h3>저장하고 보내기</h3><p class="sub">요약 그림은 핵심만 담은 카드 한 장이고, 결과 전체는 이 화면 전부를 긴 그림 한 장으로 저장해. 링크 보내기를 누르면 내 PQ 점수와 별명이 같이 가.</p><div class="nav sharebar"><button class="btn main" id="saveimg">요약 그림 저장</button><button class="btn" id="saveall">결과 전체 저장</button><button class="btn" id="share">링크 보내기</button></div><p id="sm" class="note"></p><div id="pic"></div></div>
   <div class="sec"><h3>존재력의 크기</h3><p class="sub">드러내는 힘 + 지키는 힘. 지키는 힘은 내 것을 안 놓는 힘, 참고 견디는 힘, 남에게 안 휩쓸리는 방패를 합친 거야. 우열이 아니라 세기야. PQ는 0~200이고, 100이 세상의 가운데야. 100보다 높으면 가운데보다 센 쪽, 낮으면 잔잔한 쪽이야. 옆 사람과 견줄 때 크기가 보인다.</p>
-   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">PQ ${r.LV}</span><span class="note">가운데 100 · 최대 200 · ${r.wave}</span></div>
+   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">PQ ${r.LV}</span><span class="note">${r.wave}</span></div>
    ${gauge7(r.LV)}
    <p>${T.wave[r.wave]}</p>${rows({"드러내는 힘":r.D,"지키는 힘":r.KK},21,"var(--d)")}<p><b>지키는 힘이 가장 센 곳: ${(()=>{const c=[["내 것을 안 놓을 때(버팀)",r.K/21],["힘든 일과 시간 앞(견딤)",r.E/12],["남의 말 앞(방패)",r.B/12]].sort((a,b)=>b[1]-a[1]);return c[0][0]})()}.</b> 버티고, 견디고, 막아 내는 건 모두 존재를 유지하려는 한 힘이야. 그 힘이 어디 앞에서 가장 세게 나오는지만 다르다. ${T.endure[r.tE]}</p><p><b>힘의 모양: ${r.shape}.</b> ${T.shape[r.shape]}</p></div>
   <div class="sec"><h3>한눈에 보는 내 존재력</h3><p class="sub">고른 답을 원형 그래프로 나눠 봤어. 퍼센트는 다른 사람과 견준 값이 아니라 네 안의 비율이야.</p><div class="piegrid">${deep(r)}</div></div>
@@ -304,10 +308,7 @@ function result(){
    ${rows(r.key,4,"var(--s)",r.t_key)}<p><b>여는 열쇠: ${name(r.t_key)}.</b> ${r.t_key.map(k=>T.key[k]).join(" ")}</p></div>
   <div class="sec"><h3>흐르지 못할 때</h3><p class="sub">흐르지 않으면 쌓이고, 쌓인 힘은 어딘가로 간다.</p>
    ${rows(r.pile,6,"var(--d)",r.t_pile)}<p><b>${name(r.t_pile)}.</b> ${r.t_pile.map(k=>T.pile[k]).join(" ")}</p></div>
-  <div class="two">
-   <div class="sec"><h3>생각의 폭</h3>${rows(r.think,6,"var(--k)")}<p>${T.think[r.t_think]}</p></div>
-   <div class="sec"><h3>지금의 상태</h3><div class="stbox">${Object.entries(r.st).map(([k,v])=>`<div class="${r.t_st.includes(k)?"on":""}"><b>${k}</b><span>${Math.round(v/4*100)}점 / 100</span></div>`).join("")}</div><p>${T.st[first(r.t_st)]} 가장 센 방향(${first(r.t_dir)})과 합치면, ${T.stdir[first(r.t_st)]}${r.LV>=135&&first(r.t_st)==="압력"?" 센 사람일수록 세게 눌리고, 펼칠 때가 오면 크게 펼친다. 지금은 눌린 쪽이라 터질 때의 폭도 크다.":r.LV>=135&&first(r.t_st)==="발현"?" 세기가 커서 끌림과 함께 질투·부딪힘도 같이 커지는 때야.":r.LV<70&&first(r.t_st)==="발현"?" 크게 출렁이지 않고 꾸준히 나가는 흐름이야.":""}</p></div>
-  </div>
+  <div class="sec"><h3>생각의 폭</h3>${rows(r.think,6,"var(--k)")}<p>${T.think[r.t_think]}</p></div>
   <div class="sec"><h3>남의 힘이 들어올 때</h3><p class="sub">남의 존재력이 나에게 올 때, 막는 방패와 물드는 정도는 따로 움직인다. 못 알아들어서 안 흔들리는 건 방패가 아니다. 알아듣고도 버티는 게 방패다. 모든 인간관계는 존재력의 작용이다. 태양이 지구를 끌고 돌듯, 존재력이 센 쪽이 약한 쪽을 끌어당긴다. 받아내는 힘이 크면 남의 힘을 받아서 내 것으로 돌리고, 작으면 그쪽으로 끌려간다.</p>
    <p><b>방패: ${r.tB}</b></p>${gauge(r.B,12,["열린 문","고르는 방패","단단한 방패"],["#e3dcef","#b3a2cf","#6b4f8a"])}<p>${T.shield[r.tB]}</p>
    <p><b>물드는 정도: ${r.inf}</b> (남의 기분·말·분위기)</p>${gauge(r.S,8,["덜 받는 쪽","가운데","잘 받는 쪽"],["#d7e6dc","#9cc4ab","#4f8a6a"])}<p>${T.inf[r.inf]}</p>
@@ -324,11 +325,9 @@ function result(){
    <div class="jobgrp"><h4>주 출구(${name(g)})에 어울리는 일</h4><div class="jobs">${[...new Set(g.flatMap(k=>GJOBS[k]))].map(j=>`<span>${j}</span>`).join("")}</div></div>
    <ul class="jobnote"><li>${r.t_layer==="정신 쪽"?"정신 쪽 출구라, 이 가운데 생각·말·이해가 중심인 일에서 힘이 더 잘 흐른다.":r.t_layer==="몸·행동 쪽"?"몸·행동 쪽 출구라, 이 가운데 현장에서 몸을 쓰는 일에서 힘이 더 잘 흐른다.":"두 층을 오가서, 생각하는 일과 몸 쓰는 일이 섞인 자리가 맞다."}</li><li>${r.LV>=135?"세기가 커서 판이 크고 사람이 많은 곳이 맞고, 남의 판에 오래 갇히면 압력이 빨리 찬다.":r.LV>=70?"맞는 판을 만나면 크게 드러나는 곳이 맞다.":"깊고 오래 가는 곳, 한 사람 한 사람과 닿는 곳이 맞다."}</li><li>${r.t_num==="한 곳으로 몰림"?"출구가 한 곳으로 몰리니, 한 가지를 깊게 파는 자리에서 힘이 크게 드러난다.":r.t_num==="여러 갈래"?"출구가 여러 갈래라, 여러 일을 겹쳐 굴리는 자리가 맞다.":""}</li></ul></div>
   <div class="sec"><h3>전체 데이터</h3><p class="sub">네가 고른 답으로 나온 모든 수치야. 다른 사람과 비교한 통계가 아니라 네 안의 비율이야. ${Q.length}문항 중 모든 점수는 100점 기준이야(존재력 크기만 PQ 0~200, 가운데 100). 드러내는 힘 ${H(r.D,21)}점, 지키는 힘 ${H(r.KK,21)}점(버팀 ${H(r.K,21)}, 견딤 ${H(r.E,12)}, 방패 ${H(r.B,12)}을 합친 값), 쌓였을 때 문항 6개 중 "${first(r.t_pile)}" ${r.pile[first(r.t_pile)]}개.</p>
-   <div class="scroll"><table><thead><tr><th>항목</th><td>100점 기준</td><td>원점수</td></tr></thead><tbody>${dataRows.map(([k,v,m])=>`<tr><th>${k}</th><td>${H(v,m)}</td><td>${v} / ${m}</td></tr>`).join("")}</tbody></table></div>
-   <p class="note">아래 글을 복사해 두면 나중에 다시 풀었을 때 견줘 볼 수 있어.</p><textarea readonly id="raw"></textarea></div>
+   <div class="scroll"><table><thead><tr><th>항목</th><td></td><td class="v">점수</td></tr></thead><tbody>${dataRows.map(([k,v,m])=>`<tr><th>${k}</th><td class="g"><div><i style="width:${Math.min(100,v/m*100)}%"></i></div></td><td class="v">${H(v,m)}</td></tr>`).join("")}</tbody></table></div></div>
   <p class="note">이 결과는 고른 게 아니라 모계로 내려온 존재력과 조상의 성향, 겪은 일, 사회의 집단 무의식이 지금 이 모양으로 나와 있는 거야. 알아채는 것까지 운명이고, 깨닫게 되면 정해진 흐름을 알고 사는 형태가 된다.</p>
-  <div class="nav"><button class="btn main" id="again">다시 풀기</button><button class="btn" id="copy">결과 복사</button><span id="cm" class="note"></span></div>`;
-  $("raw").value=json;
+  <div class="nav"><button class="btn main" id="again">다시 풀기</button><span id="cm" class="note" style="margin-left:auto;align-self:center"></span><button class="btn" id="copy">결과 복사</button></div>`;
   makePic(r);$("saveimg").addEventListener("click",()=>saveImg());
   $("again").addEventListener("click",()=>{A=[];cur=0;save();show();window.scrollTo({top:0})});
   $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`존재력 테스트 (PQ) 심화\n${r.n30} · ${r.T30[0]}\n${r.wave} PQ ${r.LV} (드러냄 ${H(r.D,21)}, 지킴 ${H(r.KK,21)}, ${r.shape})\n출구: ${r.t_layer}, ${name(g)}, ${r.t_num}, 여는 열쇠 ${name(r.t_key)}\n쌓이면: ${name(r.t_pile)}\n생각의 폭: ${r.t_think}\n요즘: ${name(r.t_st)}\n남의 영향: ${H(r.S,8)}점 (${r.inf})\n\n${json}`);$("cm").textContent="복사했어."}catch(e){$("cm").textContent="복사가 막혔어."}});
