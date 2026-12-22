@@ -6,9 +6,9 @@
 <title>존재력 PQ 테스트</title>
 <meta name="description" content="사람은 존재하려고 한다. 93가지 상황에서 끌리는 행동을 골라 내 존재력의 크기와 방향, 힘이 나가는 출구를 본다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="존재력 PQ 테스트">
-<meta property="og:description" content="사람은 존재하려고 한다. 내 존재력의 크기와 방향, 힘이 나가는 출구를 본다.">
-<meta property="og:image" content="https://jidk12.github.io/pq-test/og.png">
+<meta property="og:title" content="존재력 PQ 테스트 심화버전 · 93문항">
+<meta property="og:description" content="93문항으로 깊이 들어가 보는 존재력. 내 힘의 크기와 방향, 출구까지 본다.">
+<meta property="og:image" content="https://jidk12.github.io/pq-test/og_deep93.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://jidk12.github.io/pq-test/">
 <meta name="twitter:card" content="summary_large_image">
@@ -82,6 +82,7 @@ body.qm #quiz .nav{margin-top:10px}
 @media (max-height:600px){body.qm .opts button{padding:7px 11px;min-height:40px}body.qm .q h2{font-size:18px}}
 .qnav{align-items:center}.cnt{margin-left:auto;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}body.qm .meta{display:none}body.qm main{padding-top:12px}
 .rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px 6px;margin:6px 0 8px}.rg div{text-align:center}.rg svg{width:58px;height:58px;display:block;margin:0 auto}.rg span{display:block;font-size:12px;line-height:1.25;margin-top:2px;word-break:keep-all}
+.sharedbox{background:#232848;color:#f4efe6;border-radius:14px;padding:16px 18px;margin:0 0 18px;line-height:1.6;font-size:15px}.sharedbox b{display:block;font-size:17px;margin-bottom:4px}.sharedbox .btn{display:block;width:100%;margin-top:12px}
 </style>
 </head>
 <body>
@@ -197,6 +198,9 @@ function score(){
     if(q.pi===0)r.D+=+c[1];else if(q.pi===1)r.K+=+c[1];else if(q.pi===11)r.S+=+c[1];else if(q.pi===12)r.E+=+c[1];else if(q.pi===13)r.B+=+c[1];else if(q.pi===14)r.F++;else if(q.pi===16)r.L++;else if(q.pi===15)r.dir[c]++;
     else{const k=PART2KEY[q.pi];r[k][MAP[k][c]]++;(r._seq[k]=r._seq[k]||[]).push(MAP[k][c])}});
   wscore(r);
+  return fin(r);
+}
+function fin(r){
   r.KK=Math.round((r.K+r.E+r.B)*21/45);r.PQ=r.D+r.KK;{const M=21.56;r.LV=Math.round(r.PQ<=M?r.PQ/M*100:100+(r.PQ-M)/(42-M)*100);}
   r.wave=stageOf(r.LV);
   const d=r.D-r.KK;r.shape=d>=4?"드러냄 쪽":d<=-4?"지킴 쪽":"맞물림";
@@ -327,7 +331,7 @@ function makePic(r){PNG=null;PURL="";$("sm").textContent="그림 만드는 중�
 const HINT="버튼이 안 되면 위 그림을 길게 누르거나(폰) 오른쪽 클릭해서(PC) 이미지 저장을 눌러.";
 
 let LASTR=null;const SHARE_BASE="https://pq.jonjaeryeok.workers.dev/";/* 공유 주소가 열리면 "https://pq.jonjaeryeok.workers.dev/" */
-const shareURL=r=>SHARE_BASE&&r?SHARE_BASE+(Object.keys(T30).indexOf(r.n30)+1)+"/"+Math.round(r.LV):SHARE_URL;
+const shareURL=r=>SHARE_BASE&&r?SHARE_BASE+(Object.keys(T30).indexOf(r.n30)+1)+"/"+Math.round(r.LV)+"/"+enc(r):SHARE_URL;
 const SHARE_URL="https://jidk12.github.io/pq-test/";
 function loadH2C(){return window.html2canvas?Promise.resolve(window.html2canvas):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";sc.onload=()=>window.html2canvas?ok(window.html2canvas):no();sc.onerror=no;document.head.append(sc)})}
 function saveAll(){const m=$("sm");m.textContent="결과 전체를 그림으로 만드는 중이야…";const el=$("res");
@@ -342,8 +346,26 @@ function saveImg(B,F){B=B instanceof Blob?B:PNG;F=typeof F==="string"?F:FN();con
 const END=Infinity;
 function shut(){if(Date.now()<END)return false;$("quiz").classList.add("hide");$("res").classList.add("hide");$("end").hidden=false;return true}
 setInterval(shut,30000);
-function result(){
-  const r=score();LASTR=r;$("quiz").classList.add("hide");const R=$("res");R.classList.remove("hide");
+const SV=["D","KK","K","E","B","S","F","L"],SM=[21,21,21,12,12,8,3,3],SAX=["dir","form","type","st","layer","think","gate","pile","key","num"];
+const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function axisKeys(k){return k==="dir"?DIRS:Object.values(MAP[k])}
+function enc(r){const v=[...SV.map((k,i)=>Math.round(Math.max(0,Math.min(1,r[k]/SM[i]))*100)),...SAX.flatMap(k=>axisKeys(k).map(c=>Math.max(0,Math.min(100,Math.round(r[k][c]||0)))))];
+ let bits=(Q.length>60?"0":"1")+v.map(x=>x.toString(2).padStart(7,"0")).join("");while(bits.length%6)bits+="0";
+ let o="A";for(let i=0;i<bits.length;i+=6)o+=B64[parseInt(bits.slice(i,i+6),2)];return o}
+function dec(h){const m=/^#r=([1-9]\d?)\.(0|[1-9]\d{0,2})\.([A-Za-z0-9_-]{1,200})$/.exec(h||"");if(!m)return null;const n=+m[1],q=+m[2],c=m[3];if(n>30||q>200||c[0]!=="A")return null;
+ const nk=SV.length+SAX.reduce((a,k)=>a+axisKeys(k).length,0),need=Math.ceil((1+nk*7)/6);if(c.length!==1+need)return null;
+ let bits="";for(const ch of c.slice(1))bits+=B64.indexOf(ch).toString(2).padStart(6,"0");
+ const kind=bits[0]==="0"?"deep":"normal",v=[];for(let i=0;i<nk;i++)v.push(parseInt(bits.slice(1+i*7,8+i*7),2));if(v.some(x=>!(x>=0&&x<=100)))return null;
+ const r={_seq:{}};SV.forEach((k,i)=>r[k]=v[i]/100*SM[i]);let j=SV.length;for(const k of SAX){r[k]={};for(const c2 of axisKeys(k))r[k][c2]=v[j++]}
+ fin(r);const nm=Object.keys(T30)[n-1];if(!nm)return null;const [sd,f1,t1]=nm.split(" ");Object.assign(r,{LV:q,wave:stageOf(q),n30:nm,T30:T30[nm],side:sd,f1,t1,_shared:true,_kind:kind});return r}
+function viewShared(r){result(r);const R=$("res");
+ R.insertAdjacentHTML("afterbegin",`<div class="sharedbox"><b>누군가 보낸 존재력 결과야.</b> 보낸 사람의 이름과 고른 답은 담겨 있지 않고, 점수만 들어 있어.<button class="btn main" id="mine">나도 해 보기</button></div>`);
+ R.querySelectorAll("#saveall,#share,#again,#copy,#cm").forEach(b=>b.remove());{const n=R.querySelector(":scope > p.note");if(n&&n.textContent.startsWith("나의 존재력"))n.textContent=n.textContent.replace("나의 존재력","보낸 사람의 존재력")}const sv=R.querySelector(".saver .note");if(sv)sv.remove();
+ R.insertAdjacentHTML("beforeend",`<div class="sharedbox" style="margin-top:20px"><b>너의 존재력은 얼마야?</b><button class="btn main" id="mine2">나도 해 보기</button></div>`);
+ const go=()=>{history.replaceState(null,"",location.pathname+location.search);R.classList.add("hide");R.innerHTML="";LASTR=null;document.body.classList.remove("qm");start(null);window.scrollTo({top:0})};
+ $("mine").addEventListener("click",go);$("mine2").addEventListener("click",go)}
+function result(rr){
+  const r=rr||score();LASTR=rr?null:r;$("quiz").classList.add("hide");const R=$("res");R.classList.remove("hide");
   const t1=r.t1,f1=r.f1,g=r.t_gate;
   const dataRows=[["존재력 크기(PQ)",r.LV,200],...Object.entries(r.dir).map(([k,v])=>["힘이 나가는 방향 · "+k,v,100]),["드러내는 힘",r.D,21],["지키는 힘",r.KK,21],["내려놓는 힘",r.L,3],["지키는 힘 · 버팀",r.K,21],["지키는 힘 · 견딤",r.E,12],["지키는 힘 · 방패",r.B,12],["들이대는 힘",r.F,3],...Object.entries(r.type).map(([k,v])=>["유형 · "+k,v,100]),...Object.entries(r.form).map(([k,v])=>["사람 사이 · "+k,v,100]),...Object.entries(r.layer).map(([k,v])=>["출구의 층 · "+k,v,100]),...Object.entries(r.gate).map(([k,v])=>["출구의 갈래 · "+k,v,100]),...Object.entries(r.num).map(([k,v])=>["출구의 수 · "+k,v,100]),...Object.entries(r.key).map(([k,v])=>["여는 열쇠 · "+k,v,100]),...Object.entries(r.pile).map(([k,v])=>["쌓였을 때 · "+k,v,100]),...Object.entries(r.think).map(([k,v])=>["생각의 폭 · "+k,v,100]),...Object.entries(r.st).map(([k,v])=>["지금의 상태 · "+k,Math.round(v/4*100),100]),["남의 영향",r.S,8]];
   const json=JSON.stringify({유형30:r.n30,별명:r.T30[0],PQ:r.LV,방향:r.dir,D:r.D,K:r.KK,버팀:r.K,견딤:r.E,방패:r.B,들이대는힘:r.F,내려놓는힘:r.L,세기:r.wave,모양:r.shape,유형:r.type,사람사이:r.form,출구의층:r.layer,출구의갈래:r.gate,출구의수:r.num,여는열쇠:r.key,쌓였을때:r.pile,생각의폭:r.think,지금의상태:Object.fromEntries(Object.entries(r.st).map(([k,v])=>[k,Math.round(v)])),남의영향:r.S},null,1);
@@ -399,7 +421,7 @@ function result(){
   $("again").addEventListener("click",()=>{A=[];cur=0;save();show();window.scrollTo({top:0})});
   $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`존재력 테스트 (PQ) 심화\n${r.n30} · ${r.T30[0]}\n${r.wave} PQ ${r.LV} (드러냄 ${H(r.D,21)}, 지킴 ${H(r.KK,21)}, ${r.shape})\n출구: ${r.t_layer}, ${name(g)}, ${r.t_num}, 여는 열쇠 ${name(r.t_key)}\n쌓이면: ${name(r.t_pile)}\n생각의 폭: ${r.t_think}\n요즘: ${name(r.t_st)}\n남의 영향: ${H(r.S,8)}점 (${r.inf})\n\n${json}`);$("cm").textContent="복사했어."}catch(e){$("cm").textContent="복사가 막혔어."}});
 }
-function start(d){if(shut())return;if(d&&Array.isArray(d.A)){A=d.A;cur=d.cur|0}else{cur=Math.min(A.length,Q.length)}document.body.classList.add(A.length?"qm":"intro");show()}
+function start(d){if(shut())return;if((location.hash||"").startsWith("#r=")){const sr=dec(location.hash);if(sr){const here=Q.length>60?"deep":"normal";if(sr._kind!==here){location.replace((here==="deep"?"normal.html":"index.html")+location.hash);return}document.body.classList.remove("intro","qm");viewShared(sr);return}history.replaceState(null,"",location.pathname+location.search)}if(d&&Array.isArray(d.A)){A=d.A;cur=d.cur|0}else{cur=Math.min(A.length,Q.length)}document.body.classList.add(A.length?"qm":"intro");show()}
 $("start").addEventListener("click",()=>{document.body.classList.remove("intro");document.body.classList.add("qm");window.scrollTo({top:0})});
 hot?.ready?hot.ready(start):start(hot?.data??null);
 }
