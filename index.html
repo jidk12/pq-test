@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>존재력 PQ 테스트</title>
-<meta name="description" content="사람은 존재하려고 한다. 90가지 상황에서 끌리는 행동을 골라 내 존재력의 크기와 방향, 힘이 나가는 출구를 본다.">
+<meta name="description" content="사람은 존재하려고 한다. 93가지 상황에서 끌리는 행동을 골라 내 존재력의 크기와 방향, 힘이 나가는 출구를 본다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="존재력 PQ 테스트">
 <meta property="og:description" content="사람은 존재하려고 한다. 내 존재력의 크기와 방향, 힘이 나가는 출구를 본다.">
@@ -78,8 +78,8 @@ th{color:var(--mut);font-weight:500;width:7em}
 <div class="bar"><i id="pg"></i></div>
 <div class="meta"><span id="part"></span><span id="cnt"></span></div>
 <div class="q"><h2 id="qt"></h2><p class="hint" id="hint"></p><div class="opts" id="opts"></div></div>
-<div class="nav"><button class="btn" id="back">이전</button><button class="btn" id="reset">처음부터</button></div>
-<p class="note">맞고 틀린 답은 없어. 몸이 먼저 끌리는 하나를 골라. 고르면 다음으로 넘어가. 중간에 닫아도 고른 답은 남아. 이 테스트는 오늘 밤 한국 시간 새벽 2시(베트남 밤 12시)에 닫혀. 결과 그림은 그 전에 저장해 둬.</p>
+<div class="nav"><button class="btn" id="back">이전</button></div>
+<p class="note">맞고 틀린 답은 없어. 몸이 먼저 끌리는 하나를 골라. 고르면 다음으로 넘어가. 중간에 닫아도 고른 답은 남아.</p>
 </section>
 <section id="res" class="res hide"></section>
 <section id="end" hidden><h2 class="big2">이 테스트는 닫혔어.</h2><p>오늘 하루만 열려 있던 테스트야. 저장해 둔 결과 그림은 그대로 열려.</p></section>
@@ -110,7 +110,7 @@ function show(){
 }
 $("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;A[cur]=+b.dataset.i;cur++;save();show();window.scrollTo({top:0})});
 $("back").addEventListener("click",()=>{if(cur>0){cur--;save();show()}});
-$("reset").addEventListener("click",()=>{A=[];cur=0;save();show()});
+
 
 const MAP={form:{A:"지배형",C:"조화형",H:"수용형"},type:{지:"지배자",창:"창조자",현:"현자",관:"관찰자",수:"수행자"},
  st:{잠:"잠재",압:"압력",발:"발현"},layer:{M:"정신",B:"몸·행동"},think:{W:"넓게 뻗음",G:"손에 잡힘"},
@@ -249,7 +249,7 @@ const FN=()=>"존재력테스트_결과_"+today()+".png";
 function makePic(r){PNG=null;PURL="";$("sm").textContent="그림 만드는 중…";(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>card(r)).then(cv=>{PURL=cv.toDataURL("image/png");$("pic").innerHTML=`<img src="${PURL}" alt="내 존재력 결과 그림">`;cv.toBlob(b=>{PNG=b},"image/png");$("sm").textContent=HINT}).catch(()=>{$("sm").textContent="그림을 만들지 못했어."})}
 const HINT="버튼이 안 되면 아래 그림을 길게 누르거나(폰) 오른쪽 클릭해서(PC) 이미지 저장을 눌러.";
 function saveImg(){const m=$("sm");if(!PNG){m.textContent="그림을 아직 만드는 중이야.";return}const u=URL.createObjectURL(PNG);const a=document.createElement("a");a.href=u;a.download=FN();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);m.textContent="저장했어. 다운로드 폴더를 봐."}
-const END=Date.UTC(2026,11,22,17,0,0);
+const END=Infinity;
 function shut(){if(Date.now()<END)return false;$("quiz").classList.add("hide");$("res").classList.add("hide");$("end").hidden=false;return true}
 setInterval(shut,30000);
 function result(){
