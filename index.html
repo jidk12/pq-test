@@ -54,7 +54,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .gauge{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:30px 0 6px}
 .gauge div{height:18px;border-radius:4px}
 .gauge .lab{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.mark{position:absolute;top:-30px;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
+.g7{position:relative;display:flex;gap:3px;margin:30px 0 6px}.g7 div{height:18px;border-radius:4px;opacity:.75}.g7 div.on{opacity:1;outline:2px solid var(--ink);outline-offset:1px}.g7l{display:flex;gap:3px;color:var(--mut);font-size:11px;line-height:1.3;text-align:center}.g7l span{min-width:0}.g7l span.on{color:var(--ink);font-weight:700}.g7l em{font-style:normal;opacity:.7;font-size:10px}.mark{position:absolute;top:-30px;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
 .mark::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border:7px solid transparent;border-top-color:var(--ink)}
 .labs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;color:var(--mut);font-size:13px;text-align:center}
 .big{font:700 44px/1 "Noto Serif KR",serif}
@@ -118,14 +118,17 @@ const MAP={form:{A:"지배형",C:"조화형",H:"수용형"},type:{지:"지배자
  pile:{I:"바로 낸다",X:"쌓였다 터진다",Q:"끊고 나간다",F:"스위치가 꺼진다",Y:"몸으로 간다"},
  key:{R:"맞는 사람",S:"혼자",C:"모임과 문화",N:"새 판과 장소"},num:{E:"여러 갈래",U:"한 곳으로 몰림"}};
 const PART2KEY={2:"form",3:"layer",4:"think",5:"gate",6:"type",7:"pile",8:"key",9:"num",10:"st"};
+const STG=[[0,39,"고요한 샘","#e6eef2"],[40,69,"잔잔한 물결","#c9d9e2"],[70,89,"번지는 물결","#adc7d6"],[90,110,"드러나는 물결","#91b4c9"],[111,134,"밀려오는 물결","#7299b3"],[135,164,"큰 파도","#557f9c"],[165,200,"바다","#3a6482"]];
+const stageOf=v=>STG.find(s=>v<=s[1])[2];
+const gauge7=v=>`<div class="g7"><span class="mark" style="left:${Math.min(100,v/200*100)}%">${v}</span>${STG.map(s=>`<div style="flex:${s[1]-s[0]+1};background:${s[3]}" class="${stageOf(v)===s[2]?"on":""}"></div>`).join("")}</div><div class="g7l">${STG.map(s=>`<span style="flex:${s[1]-s[0]+1}" class="${stageOf(v)===s[2]?"on":""}">${s[2].replace(" ","<br>")}<br><em>${s[0]}~${s[1]}</em></span>`).join("")}</div>`;
 function score(){
-  const r={D:0,K:0,S:0,E:0,B:0,F:0,L:0,dir:{"생존":0,"성공":0,"인정":0,"권력":0,"창조":0,"경쟁":0,"영원":0,"수행":0}};
+  const r={_seq:{},D:0,K:0,S:0,E:0,B:0,F:0,L:0,dir:{"생존":0,"성공":0,"인정":0,"권력":0,"창조":0,"경쟁":0,"영원":0,"수행":0}};
   for(const k in MAP)r[k]=Object.fromEntries(Object.values(MAP[k]).map(v=>[v,0]));
   Q.forEach((q,i)=>{const c=q.o[A[i]]?.[1];if(!c||c==="0")return;
     if(q.pi===0)r.D+=+c[1];else if(q.pi===1)r.K+=+c[1];else if(q.pi===11)r.S+=+c[1];else if(q.pi===12)r.E+=+c[1];else if(q.pi===13)r.B+=+c[1];else if(q.pi===14)r.F++;else if(q.pi===16)r.L++;else if(q.pi===15)r.dir[c]++;
-    else{const k=PART2KEY[q.pi];r[k][MAP[k][c]]++}});
+    else{const k=PART2KEY[q.pi];r[k][MAP[k][c]]++;(r._seq[k]=r._seq[k]||[]).push(MAP[k][c])}});
   r.KK=Math.round((r.K+r.E+r.B)*21/45);r.PQ=r.D+r.KK;{const M=21.56;r.LV=Math.round(r.PQ<=M?r.PQ/M*100:100+(r.PQ-M)/(42-M)*100);}
-  r.wave=r.LV<=66?"잔잔한 물결":r.LV<=133?"드러나는 물결":"큰 파도";
+  r.wave=stageOf(r.LV);
   const d=r.D-r.KK;r.shape=d>=4?"드러냄 쪽":d<=-4?"지킴 쪽":"맞물림";
   const top=o=>{const s=Object.entries(o).sort((a,b)=>b[1]-a[1]);return s[0][1]===s[1][1]?[s[0][0],s[1][0]]:[s[0][0]]};
   for(const k of["form","type","st","gate","pile","key"])r["t_"+k]=top(r[k]);
@@ -136,10 +139,12 @@ function score(){
   r.inf=r.S<=2?"영향을 덜 받는 쪽":r.S<=5?"가운데":"영향을 잘 받는 쪽";
   {const ds=Object.entries(r.dir).sort((a,b)=>b[1]-a[1]);r.t_dir=ds.filter(([k,v])=>v>0&&v>=ds[2][1]).slice(0,3).map(x=>x[0]);if(!r.t_dir.length)r.t_dir=[ds[0][0]];}
   r.tE=r.E>=9?"오래 견딤":r.E>=5?"가운데":"짧게 견딤";r.tB=r.B>=9?"단단한 방패":r.B>=5?"고르는 방패":"열린 문";
+  const tb=k=>{const t=r["t_"+k];if(t.length<2)return t[0];const sq=(r._seq[k]||[]).filter(x=>t.includes(x));return sq.length?sq[sq.length-1]:t[0]};
+  r.f1=tb("form");r.t1=tb("type");r.side=r.D/10.5>=r.KK/11.06?"드러내는":"지키는";r.n30=r.side+" "+r.f1+" "+r.t1;r.T30=T30[r.n30];
   return r;
 }
 const T={
- wave:{"잔잔한 물결":"힘이 조용히 흐른다. 끌림도 밀림도 잔잔하고, 운이 바뀌어도 흔들림의 폭이 작다. 자기 자리를 오래 지키는 형태로 나타나기 쉽다.","드러나는 물결":"상황 따라 끌리고 밀린다. 맞는 판을 만나면 크게 드러나고, 안 맞는 판에서는 고집이나 짜증으로 새어 나온다.","큰 파도":"중간이 없다. 사람을 끌어당기고 동시에 부딪힌다. 눌릴 때 세게 눌리고, 펼치는 운이 오면 크게 펼친다. 센 존재력은 팔자가 센 삶이 되거나, 도(道)가 된다. 존재력은 양날의 검이라, 센 만큼 존경도 비난도 함께 받는다. 살아서 받는 비난과 나중에 받는 인정은 같은 힘의 두 얼굴이다."},
+ wave:{"고요한 샘":"힘이 깊은 곳에 고여 있다. 밖으로 드러나는 일이 적고, 끌림도 밀림도 거의 일으키지 않는다. 한 자리를 오래 지키고, 가까운 몇 사람에게 조용히 스며든다. 출구가 작고 깊어서, 그 하나가 열리면 오래 흐른다.","번지는 물결":"힘이 천천히 번진다. 크게 드러내지 않아도 곁에 있는 사람에게 조금씩 닿는다. 맞는 자리에 오래 머물수록 영향이 넓어지고, 판이 흔들려도 쉽게 휩쓸리지 않는다.","밀려오는 물결":"힘이 밀려온다. 판에 들어서면 존재가 느껴지고, 사람들이 내 쪽으로 기운다. 맞는 판에서는 흐름을 이끌고, 안 맞는 판에서는 부딪힘이 먼저 생긴다. 출구가 막히면 압력이 빨리 찬다.","바다":"힘이 바다처럼 넓고 깊다. 태양이 지구를 끌고 돌듯, 곁에 있는 사람과 판이 이 힘의 흐름 안에서 움직인다. 끌어당기는 만큼 부딪힘도 크고, 존경과 비난을 함께 받는 양날의 검이 가장 크게 드러나는 자리다. 출구가 열리면 세상에 길을 내고, 막히면 그만큼 크게 고인다.","잔잔한 물결":"힘이 조용히 흐른다. 끌림도 밀림도 잔잔하고, 운이 바뀌어도 흔들림의 폭이 작다. 자기 자리를 오래 지키는 형태로 나타나기 쉽다.","드러나는 물결":"상황 따라 끌리고 밀린다. 맞는 판을 만나면 크게 드러나고, 안 맞는 판에서는 고집이나 짜증으로 새어 나온다. 세상의 가운데에 있는 세기다.","큰 파도":"중간이 없다. 사람을 끌어당기고 동시에 부딪힌다. 눌릴 때 세게 눌리고, 펼치는 운이 오면 크게 펼친다. 센 존재력은 팔자가 센 삶이 되거나, 도(道)가 된다. 존재력은 양날의 검이라, 센 만큼 존경도 비난도 함께 받는다. 살아서 받는 비난과 나중에 받는 인정은 같은 힘의 두 얼굴이다."},
  shape:{"드러냄 쪽":"밖으로 뻗는 힘이 앞선다. 새 판을 벌이고 사람을 모으는 데 힘이 먼저 간다.","지킴 쪽":"버티고, 견디고, 막아 내는 힘이 앞선다. 힘이 밖으로 뻗지 않고 안으로 들어가 있어서 남들이 잘 몰라보지만, 고집과 끈기와 참을성으로 크기가 드러난다.","맞물림":"드러내는 힘과 지키는 힘이 함께 간다. 벌인 것을 지키고, 지킨 것을 다시 드러낸다."},
  form:{"지배형":"상대를 내 쪽으로 끌어온다. 정답·증명·가르침·이끎의 형태. 판을 움직이고, 공명을 못 할 때 외로움이 남는다.","조화형":"힘과 힘 사이에 길을 낸다. 부딪힘을 줄이고, 내 것을 드러낼 때를 놓치면 내 자리가 흐려진다.","수용형":"상대를 품고 받아 낸다. 깊게 이어지고, 쌓인 게 몸이나 마음의 아픔으로 나올 수 있다."},
  type:{"지배자":"세상의 구조와 흐름을 쥐고 주도한다.","창조자":"아무도 안 만든 자기 세계를 만든다.","현자":"이치와 진리를 깨닫고 남긴다.","관찰자":"한 발 떨어져 세상과 사람을 본다.","수행자":"욕망에서 물러나 존재의 바탕에 닿는다."},
@@ -165,6 +170,7 @@ const JOBS={
 "수행자":{"지배형":["무술·요가 사범","탐험가·산악인","명상 센터 운영","운동 코치"],"조화형":["명상·다도 지도자","한의사","조경가·정원사","사회복지사"],"수용형":["몸 치유사·마사지사","호스피스 돌봄","수도자","농부·장인"]}};
 const GJOBS={"말과 글":["작가","기자","강사","상담가","카피라이터"],"소리와 몸짓":["가수·래퍼","배우","댄서","MC·진행자","보컬 트레이너"],"만들기":["디자이너","요리사","목수·공예가","개발자","메이커"],"몸과 속도":["운동선수","트레이너","라이더·드라이버","소방관·구조대","여행 가이드"],"일과 성취":["사업가","영업","금융","건설 관리","프로젝트 매니저"],"남을 돕는 일":["사회복지사","간호사·요양보호사","봉사단체 활동가","상담가","후원·나눔 일"],"화면 속 세상":["유튜버·스트리머","게임 개발","영상 편집","커뮤니티 운영","온라인 마케터"],"사람과 모임":["모임 운영자","이벤트 기획","서비스업 사장","코디네이터","호스트"]};
 const first=a=>a[0], name=a=>a.join("·");
+const T30={"드러내는 지배형 지배자": ["판을 세우는 왕", "사람과 판을 앞에서 끌고 간다. 구조를 짜고 결정을 내릴 때 힘이 흐른다. 판이 클수록 힘도 커지고, 결정권이 없는 자리에서는 압력이 빨리 찬다."], "지키는 지배형 지배자": ["성을 지키는 영주", "내가 세운 자리와 질서를 끝까지 지킨다. 새 판을 벌이기보다 쥔 것을 단단하게 다스릴 때 힘이 흐른다. 누가 그 자리를 넘보면 가장 세게 일어선다."], "드러내는 조화형 지배자": ["판을 엮는 설계자", "사람과 사람을 이어 큰 판을 짠다. 앞에서 명령하기보다 판 전체가 돌아가게 구조를 만든다. 흩어진 힘이 한 방향으로 모일 때 힘이 크게 흐른다."], "지키는 조화형 지배자": ["균형을 쥔 재상", "여러 힘 사이에서 판이 무너지지 않게 붙잡는다. 겉으로는 가운데 서 있지만 흐름의 키를 쥐고 있다. 판이 흔들릴 때 존재가 드러난다."], "드러내는 수용형 지배자": ["품어서 이끄는 맏이", "사람을 품어서 따르게 한다. 밀어붙이지 않아도 곁에 사람이 모이고, 그 무리를 이끄는 데서 힘이 흐른다. 품은 사람이 떠날 때 가장 크게 흔들린다."], "지키는 수용형 지배자": ["뒤에서 받치는 기둥", "앞에 나서지 않고 판 전체를 뒤에서 받친다. 사람들이 기대는 자리를 끝까지 지킨다. 다들 모를 때도 판은 이 사람 위에 서 있다."], "드러내는 지배형 창조자": ["새 판을 여는 개척자", "없던 걸 만들고 그걸로 판을 바꾼다. 만든 것을 세상에 내밀고 사람을 끌어들일 때 힘이 흐른다. 남의 방식을 따라야 하는 자리에서 압력이 가장 빨리 찬다."], "지키는 지배형 창조자": ["자기 세계의 장인", "자기만의 방식과 세계를 굽히지 않고 지킨다. 남이 고치라 해도 내 손에서 나온 결을 놓지 않는다. 그 고집이 작품의 색이 된다."], "드러내는 조화형 창조자": ["사람을 잇는 연출가", "여러 사람의 재능을 엮어 하나의 작품을 만든다. 함께 만들 때 생각이 터지고 판이 살아난다. 혼자 갇혀 만들 때보다 사람 사이에서 힘이 크게 흐른다."], "지키는 조화형 창조자": ["오래 다듬는 공방지기", "함께하는 사람들과 하나의 작업을 오래 다듬는다. 빨리 내놓기보다 끝까지 완성해 가는 데서 힘이 흐른다. 시간이 쌓일수록 작업의 결이 깊어진다."], "드러내는 수용형 창조자": ["마음을 꺼내는 예술가", "받아들인 감정과 사람의 이야기를 작품으로 꺼낸다. 남의 아픔까지 받아서 그것을 표현할 때 힘이 흐른다. 꺼내지 못하면 받은 만큼 안에 고인다."], "지키는 수용형 창조자": ["조용히 빚는 사람", "드러내지 않고 혼자의 시간에 무언가를 빚는다. 세상이 알아보든 말든 만드는 일 자체가 출구다. 그게 쌓여 어느 날 한꺼번에 드러난다."], "드러내는 지배형 현자": ["길을 여는 스승", "깨달은 이치를 앞에 서서 가르친다. 사람들이 그 말을 따라 움직일 때 힘이 흐른다. 말이 묻히는 자리에서는 압력이 찬다."], "지키는 지배형 현자": ["원칙을 지키는 학자", "한번 깨달은 이치를 끝까지 지킨다. 유행에 흔들리지 않고 자기 원칙으로 판단한다. 그 단단함이 남에게 기준이 된다."], "드러내는 조화형 현자": ["이치를 나누는 이야기꾼", "깨달은 것을 사람들 사이에 쉽게 풀어 나눈다. 대화와 글로 이치를 이어 줄 때 힘이 흐른다. 들어 줄 사람이 있는 곳이 곧 출구다."], "지키는 조화형 현자": ["흐름을 읽는 책사", "판의 이치를 읽고 뒤에서 균형을 잡는다. 말을 아끼다가 꼭 필요한 때 한마디로 흐름을 바꾼다. 앞에 서지 않아도 판은 이 사람의 판단을 따라 움직인다."], "드러내는 수용형 현자": ["고민을 받는 상담가", "사람들이 고민을 들고 찾아온다. 받아 주고 이치로 풀어 줄 때 힘이 흐른다. 남을 이해하는 폭이 곧 이 사람의 크기다."], "지키는 수용형 현자": ["깊은 우물", "많이 말하지 않지만 깊이 안다. 찾아오는 사람에게만 조용히 길어 올려 준다. 오래 묵힌 이해가 출구다."], "드러내는 지배형 관찰자": ["판을 꿰뚫는 전략가", "한 발 떨어져 흐름을 보고, 본 것으로 판을 움직인다. 남들이 못 본 수를 먼저 읽을 때 힘이 흐른다. 보기만 하고 움직일 수 없는 자리에서 압력이 찬다."], "지키는 지배형 관찰자": ["성벽 위의 파수꾼", "판 밖에서 지켜보며 내 영역을 지킨다. 섣불리 끼어들지 않지만 선을 넘는 건 놓치지 않는다. 지켜보는 눈이 곧 방패다."], "드러내는 조화형 관찰자": ["세상을 전하는 기록자", "본 것을 기록하고 전해서 사람들을 잇는다. 세상을 비추는 거울이 될 때 힘이 흐른다. 본 것을 내보낼 길이 막히면 안에 쌓인다."], "지키는 조화형 관찰자": ["가장자리의 눈", "모임의 가장자리에서 흐름을 본다. 한가운데로 들어가지 않고, 그 거리에서 판 전체가 보인다. 그 자리를 지킬 때 마음이 가장 편하다."], "드러내는 수용형 관찰자": ["사람을 읽는 사람", "사람의 속마음을 잘 읽고, 그걸 알아주는 말로 다가간다. 상대가 이해받는다고 느낄 때 힘이 흐른다. 읽은 만큼 사람이 곁에 모인다."], "지키는 수용형 관찰자": ["고요한 관객", "세상과 사람을 조용히 바라보며 받아들인다. 휩쓸리지 않고 보는 것 자체가 출구다. 본 것이 안에 쌓여 깊이가 된다."], "드러내는 지배형 수행자": ["길을 보여 주는 사범", "스스로 닦은 길을 몸으로 보여 주고 사람들을 이끈다. 말보다 매일의 모습이 힘이 된다. 따라오는 사람이 생길 때 힘이 크게 흐른다."], "지키는 지배형 수행자": ["흔들림 없는 고행자", "정한 길을 매일 같은 자리에서 간다. 누가 뭐라 해도 그 길을 지킨다. 그 꾸준함이 곧 존재력의 크기다."], "드러내는 조화형 수행자": ["함께 걷는 도반", "같은 길을 가는 사람들과 함께 닦는다. 서로 비추며 걸을 때 힘이 흐른다. 혼자보다 함께일 때 길이 오래 간다."], "지키는 조화형 수행자": ["중심을 지키는 사람", "시끄러운 판 한가운데서도 자기 중심을 잃지 않는다. 덜어 내고 남은 것만 지킨다. 그 고요가 주변을 가라앉힌다."], "드러내는 수용형 수행자": ["곁을 내주는 사람", "욕심을 내려놓은 자리에 사람을 들인다. 남을 편하게 하면 내 마음이 편해지는, 그 평온이 출구다. 아무도 몰라도 그 존재는 곁에 닿는다."], "지키는 수용형 수행자": ["산속의 도인", "욕심과 소음에서 물러나 고요를 지킨다. 고집이 나를 힘들게 한다는 걸 알아차리고 내려놓은 자리에서 힘이 흐른다. 내려놓는 것도 존재력이 하는 일이다."]};
 const NICK={"지배자":"물길을 내는 설계자","창조자":"없던 걸 꺼내는 사람","현자":"오래 남는 걸 아는 사람","관찰자":"한 발 떨어져 보는 눈","수행자":"매일 같은 길을 걷는 사람"};
 function grow(r){const g=first(r.t_gate),k=first(r.t_key);
  return `나는 ${k==="맞는 사람"?"맞는 사람을 만나":k==="혼자"?"혼자 몰입해":k==="모임과 문화"?"같은 결의 무리 속에서":"판이 바뀌어"} ${g}${(()=>{const j=(g.charCodeAt(g.length-1)-44032)%28;return j&&j!==8?"으로":"로"})()} 흐를 때 커진다.`}
@@ -196,7 +202,7 @@ function clash(r){
   else if(f==="지배형")o.push("끌어오는 힘이 세서, 나만큼 끌어오는 사람과 만나면 누가 정답인지를 두고 부딪힌다.");
   if(f==="수용형")o.push("품는 쪽이라 센 존재력이 몰려오기 쉽다. 받아 낸 것이 안에 쌓이면 마음, 정신, 몸 순서로 내려간다.");
   if(f==="조화형")o.push("가운데 길을 내는 쪽이라 정면으로 부딪히기보다 양쪽에 끼인다. 끼인 힘이 쌓이는 자리를 살피게 된다.");
-  if(r.LV>133)o.push("큰 파도라 끌림과 밀림이 모두 크다. 가장 끌렸던 사람과 가장 세게 밀어내게 될 수 있다.");
+  if(r.LV>=135)o.push("세기가 커서 끌림과 밀림이 모두 크다. 가장 끌렸던 사람과 가장 세게 밀어내게 될 수 있다.");
   if(first(r.t_pile)==="쌓였다 터진다"||first(r.t_pile)==="끊고 나간다")o.push("부딪힘이 바로 드러나지 않고 쌓였다가 선을 넘는 순간 크게 바뀐다. 상대는 그 전까지 모를 수 있다.");
   return o;
 }
@@ -218,15 +224,15 @@ function card(r){
  const bar=(lab,v,max,col,top)=>{x.font=(top?"700 ":"400 ")+"28px "+SF;x.fillStyle=INK;x.fillText(lab,P,y+28);const bx=P+250,bw=W-P*2-250-70;x.fillStyle=LINE;x.fillRect(bx,y+8,bw,24);x.fillStyle=top===false?"#b9b4a8":col;x.fillRect(bx,y+8,max?bw*Math.min(1,v/max):0,24);x.fillStyle=INK;x.textAlign="right";x.fillText(String(max?Math.round(v/max*100):0),W-P,y+30);x.textAlign="left";y+=48};
  const sec=t=>{y+=26;x.fillStyle=LINE;x.fillRect(P,y,W-P*2,2);y+=56;x.font="700 34px "+SR;x.fillStyle=INK;x.fillText(t,P,y);y+=30};
  const bars=(o,max,col,tk)=>Object.entries(o).forEach(([k,v])=>bar(k,v,max,col,tk?tk.includes(k):undefined));
- const f1=first(r.t_form),t1=first(r.t_type);
+ const f1=r.f1,t1=r.t1;
  const load=s=>new Promise(k=>{const i=new Image();i.onload=()=>k(i);i.onerror=()=>k(null);i.src=s});
  return Promise.all([load(IMG[f1]),load(IMG[t1])]).then(([i1,i2])=>{
   x.fillStyle="#f4efe6";x.fillRect(0,0,W,c.height);
   const HB=430;x.fillStyle="#232848";x.fillRect(0,0,W,HB);
   y=P+30;x.font="500 28px "+SF;x.fillStyle="#d9d3c6";x.fillText("존재력 테스트 (PQ)",P,y);
   const iw=150;[i1,i2].forEach((im,n)=>{if(im){const ix=W-P-iw*(2-n)-12*(1-n);x.save();x.beginPath();x.roundRect?x.roundRect(ix,P,iw,iw*im.height/im.width,16):x.rect(ix,P,iw,iw*im.height/im.width);x.clip();x.drawImage(im,ix,P,iw,iw*im.height/im.width);x.restore()}});
-  y+=90;x.font="700 66px "+SR;x.fillStyle="#fff";x.fillText(name(r.t_form),P,y);y+=82;x.fillText(name(r.t_type),P,y);y+=56;
-  wrap(r.t_type.map(k=>NICK[k]).join(", "),"400 28px "+SF,"#d9d3c6",W-P*2,40);
+  y+=90;x.font="700 66px "+SR;x.fillStyle="#fff";x.fillText(r.side+" "+r.f1,P,y);y+=82;x.fillText(r.t1,P,y);y+=56;
+  wrap(r.T30[0],"400 28px "+SF,"#d9d3c6",W-P*2,40);
   y=HB+70;wrap(grow(r),"700 38px "+SR,INK,W-P*2,54);
   y+=6;wrap(`${r.wave} · ${r.shape} · ${r.t_layer} 출구 · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}`,"400 26px "+SF,MUT,W-P*2,38);
   sec("존재력의 크기");y+=20;x.font="700 72px "+SF;x.fillStyle=INK;x.fillText("PQ "+r.LV,P,y+60);const pw=x.measureText("PQ "+r.LV).width;x.font="400 28px "+SF;x.fillStyle=MUT;x.fillText("가운데 100 · 최대 200 · "+r.wave,P+pw+20,y+58);y+=96;
@@ -254,20 +260,22 @@ function shut(){if(Date.now()<END)return false;$("quiz").classList.add("hide");$
 setInterval(shut,30000);
 function result(){
   const r=score();$("quiz").classList.add("hide");const R=$("res");R.classList.remove("hide");
-  const t1=first(r.t_type),f1=first(r.t_form),g=r.t_gate;
+  const t1=r.t1,f1=r.f1,g=r.t_gate;
   const dataRows=[["존재력 크기(PQ)",r.LV,200],...Object.entries(r.dir).map(([k,v])=>["힘이 나가는 방향 · "+k,v,3]),["드러내는 힘",r.D,21],["지키는 힘",r.KK,21],["내려놓는 힘",r.L,3],["지키는 힘 · 버팀",r.K,21],["지키는 힘 · 견딤",r.E,12],["지키는 힘 · 방패",r.B,12],["들이대는 힘",r.F,3],...Object.entries(r.type).map(([k,v])=>["유형 · "+k,v,10]),...Object.entries(r.form).map(([k,v])=>["사람 사이 · "+k,v,8]),...Object.entries(r.layer).map(([k,v])=>["출구의 층 · "+k,v,6]),...Object.entries(r.gate).map(([k,v])=>["출구의 갈래 · "+k,v,5]),...Object.entries(r.num).map(([k,v])=>["출구의 수 · "+k,v,4]),...Object.entries(r.key).map(([k,v])=>["여는 열쇠 · "+k,v,4]),...Object.entries(r.pile).map(([k,v])=>["쌓였을 때 · "+k,v,6]),...Object.entries(r.think).map(([k,v])=>["생각의 폭 · "+k,v,6]),...Object.entries(r.st).map(([k,v])=>["지금의 상태 · "+k,Math.round(v/4*100),100]),["남의 영향",r.S,8]];
-  const json=JSON.stringify({PQ:r.LV,방향:r.dir,D:r.D,K:r.KK,버팀:r.K,견딤:r.E,방패:r.B,들이대는힘:r.F,내려놓는힘:r.L,세기:r.wave,모양:r.shape,유형:r.type,사람사이:r.form,출구의층:r.layer,출구의갈래:r.gate,출구의수:r.num,여는열쇠:r.key,쌓였을때:r.pile,생각의폭:r.think,지금의상태:Object.fromEntries(Object.entries(r.st).map(([k,v])=>[k,Math.round(v/4*100)])),남의영향:r.S},null,1);
+  const json=JSON.stringify({유형30:r.n30,별명:r.T30[0],PQ:r.LV,방향:r.dir,D:r.D,K:r.KK,버팀:r.K,견딤:r.E,방패:r.B,들이대는힘:r.F,내려놓는힘:r.L,세기:r.wave,모양:r.shape,유형:r.type,사람사이:r.form,출구의층:r.layer,출구의갈래:r.gate,출구의수:r.num,여는열쇠:r.key,쌓였을때:r.pile,생각의폭:r.think,지금의상태:Object.fromEntries(Object.entries(r.st).map(([k,v])=>[k,Math.round(v/4*100)])),남의영향:r.S},null,1);
   R.innerHTML=`
   <p class="note">나의 존재력</p>
-  <h2 class="big2">${name(r.t_form)} ${name(r.t_type)}</h2>
-  <p class="line" style="margin:0 0 8px">${r.t_type.map(k=>NICK[k]).join(", ")}</p>
+  <h2 class="big2">${r.n30}</h2>
+  <p class="line" style="margin:0 0 8px"><b>${r.T30[0]}</b></p>
+  <p style="margin:0 0 12px">${r.T30[1]}</p>
+  <p class="note" style="margin:0 0 10px">${r.side==="드러내는"?"존재를 드러내려는 힘이 유지하려는 힘보다 앞선다.":"존재를 유지하려는 힘이 드러내려는 힘보다 앞선다."} 힘이 향하는 곳은 ${r.t1}, 사람 사이에서 서는 자리는 ${r.f1}. 30가지 가운데 하나야. 세기와 출구는 아래에서 따로 봐.</p>
   <div class="duo"><img src="${IMG[f1]}" alt="${f1}"><img src="${IMG[t1]}" alt="${t1}"></div>
   <p class="line">${r.wave} · ${r.shape} · ${r.t_layer} 출구 · ${name(g)} · ${r.t_num} · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}</p>
   <p class="big2" style="font-size:clamp(20px,4.6vw,26px)">${grow(r)}</p>
   <div class="sec"><h3>결과 그림</h3><p class="sub">결과를 이미지 한 장으로 담았어.</p><div class="nav"><button class="btn main" id="saveimg">이미지로 저장</button><span id="sm" class="note"></span></div><div id="pic"></div></div>
   <div class="sec"><h3>존재력의 크기</h3><p class="sub">드러내는 힘 + 지키는 힘. 지키는 힘은 내 것을 안 놓는 힘, 참고 견디는 힘, 남에게 안 휩쓸리는 방패를 합친 거야. 우열이 아니라 세기야. PQ는 0~200이고, 100이 세상의 가운데야. 100보다 높으면 가운데보다 센 쪽, 낮으면 잔잔한 쪽이야. 옆 사람과 견줄 때 크기가 보인다.</p>
    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">PQ ${r.LV}</span><span class="note">가운데 100 · 최대 200 · ${r.wave}</span></div>
-   ${gauge(r.LV,200,["잔잔한 물결","드러나는 물결","큰 파도"],["#c9d9e2","#94b6ca","#5e8cab"])}
+   ${gauge7(r.LV)}
    <p>${T.wave[r.wave]}</p>${rows({"드러내는 힘":r.D,"지키는 힘":r.KK},21,"var(--d)")}<p><b>지키는 힘이 가장 센 곳: ${(()=>{const c=[["내 것을 안 놓을 때(버팀)",r.K/21],["힘든 일과 시간 앞(견딤)",r.E/12],["남의 말 앞(방패)",r.B/12]].sort((a,b)=>b[1]-a[1]);return c[0][0]})()}.</b> 버티고, 견디고, 막아 내는 건 모두 존재를 유지하려는 한 힘이야. 그 힘이 어디 앞에서 가장 세게 나오는지만 다르다. ${T.endure[r.tE]}</p><p><b>힘의 모양: ${r.shape}.</b> ${T.shape[r.shape]}</p></div>
   <div class="sec"><h3>한눈에 보는 내 존재력</h3><p class="sub">고른 답을 원형 그래프로 나눠 봤어. 퍼센트는 다른 사람과 견준 값이 아니라 네 안의 비율이야.</p><div class="piegrid">${deep(r)}</div></div>
   <div class="sec"><h3>존재력의 방향</h3><p class="sub">힘이 향하는 곳(다섯 유형)과, 사람 사이에서 힘이 서는 자리(세 가지 형).</p>
@@ -284,7 +292,7 @@ function result(){
    ${rows(r.pile,6,"var(--d)",r.t_pile)}<p><b>${name(r.t_pile)}.</b> ${r.t_pile.map(k=>T.pile[k]).join(" ")}</p></div>
   <div class="two">
    <div class="sec"><h3>생각의 폭</h3>${rows(r.think,6,"var(--k)")}<p>${T.think[r.t_think]}</p></div>
-   <div class="sec"><h3>지금의 상태</h3><div class="stbox">${Object.entries(r.st).map(([k,v])=>`<div class="${r.t_st.includes(k)?"on":""}"><b>${k}</b><span>${Math.round(v/4*100)}점 / 100</span></div>`).join("")}</div><p>${T.st[first(r.t_st)]} 가장 센 방향(${first(r.t_dir)})과 합치면, ${T.stdir[first(r.t_st)]}${r.LV>133&&first(r.t_st)==="압력"?" 센 사람일수록 세게 눌리고, 펼칠 때가 오면 크게 펼친다. 지금은 눌린 쪽이라 터질 때의 폭도 크다.":r.LV>133&&first(r.t_st)==="발현"?" 세기가 커서 끌림과 함께 질투·부딪힘도 같이 커지는 때야.":r.LV<=66&&first(r.t_st)==="발현"?" 큰 파도 없이 꾸준히 나가는 흐름이야.":""}</p></div>
+   <div class="sec"><h3>지금의 상태</h3><div class="stbox">${Object.entries(r.st).map(([k,v])=>`<div class="${r.t_st.includes(k)?"on":""}"><b>${k}</b><span>${Math.round(v/4*100)}점 / 100</span></div>`).join("")}</div><p>${T.st[first(r.t_st)]} 가장 센 방향(${first(r.t_dir)})과 합치면, ${T.stdir[first(r.t_st)]}${r.LV>=135&&first(r.t_st)==="압력"?" 센 사람일수록 세게 눌리고, 펼칠 때가 오면 크게 펼친다. 지금은 눌린 쪽이라 터질 때의 폭도 크다.":r.LV>=135&&first(r.t_st)==="발현"?" 세기가 커서 끌림과 함께 질투·부딪힘도 같이 커지는 때야.":r.LV<70&&first(r.t_st)==="발현"?" 크게 출렁이지 않고 꾸준히 나가는 흐름이야.":""}</p></div>
   </div>
   <div class="sec"><h3>남의 힘이 들어올 때</h3><p class="sub">남의 존재력이 나에게 올 때, 막는 방패와 물드는 정도는 따로 움직인다. 못 알아들어서 안 흔들리는 건 방패가 아니다. 알아듣고도 버티는 게 방패다. 모든 인간관계는 존재력의 작용이다. 태양이 지구를 끌고 돌듯, 존재력이 센 쪽이 약한 쪽을 끌어당긴다. 받아내는 힘이 크면 남의 힘을 받아서 내 것으로 돌리고, 작으면 그쪽으로 끌려간다.</p>
    <p><b>방패: ${r.tB}</b></p>${gauge(r.B,12,["열린 문","고르는 방패","단단한 방패"],["#e3dcef","#b3a2cf","#6b4f8a"])}<p>${T.shield[r.tB]}</p>
@@ -300,7 +308,7 @@ function result(){
   <div class="sec"><h3>어울리는 일</h3>
    <div class="jobgrp"><h4>${name(r.t_form)} ${name(r.t_type)}에게 어울리는 일</h4><div class="jobs">${[...new Set(r.t_type.flatMap(t=>r.t_form.flatMap(f=>JOBS[t][f])))].map(j=>`<span class="k">${j}</span>`).join("")}</div></div>
    <div class="jobgrp"><h4>주 출구(${name(g)})에 어울리는 일</h4><div class="jobs">${[...new Set(g.flatMap(k=>GJOBS[k]))].map(j=>`<span>${j}</span>`).join("")}</div></div>
-   <ul class="jobnote"><li>${r.t_layer==="정신 쪽"?"정신 쪽 출구라, 이 가운데 생각·말·이해가 중심인 일에서 힘이 더 잘 흐른다.":r.t_layer==="몸·행동 쪽"?"몸·행동 쪽 출구라, 이 가운데 현장에서 몸을 쓰는 일에서 힘이 더 잘 흐른다.":"두 층을 오가서, 생각하는 일과 몸 쓰는 일이 섞인 자리가 맞다."}</li><li>${r.LV>133?"큰 파도라 판이 크고 사람이 많은 곳이 맞고, 남의 판에 오래 갇히면 압력이 빨리 찬다.":r.LV>66?"맞는 판을 만나면 크게 드러나는 곳이 맞다.":"깊고 오래 가는 곳, 한 사람 한 사람과 닿는 곳이 맞다."}</li><li>${r.t_num==="한 곳으로 몰림"?"출구가 한 곳으로 몰리니, 한 가지를 깊게 파는 자리에서 힘이 크게 드러난다.":r.t_num==="여러 갈래"?"출구가 여러 갈래라, 여러 일을 겹쳐 굴리는 자리가 맞다.":""}</li></ul></div>
+   <ul class="jobnote"><li>${r.t_layer==="정신 쪽"?"정신 쪽 출구라, 이 가운데 생각·말·이해가 중심인 일에서 힘이 더 잘 흐른다.":r.t_layer==="몸·행동 쪽"?"몸·행동 쪽 출구라, 이 가운데 현장에서 몸을 쓰는 일에서 힘이 더 잘 흐른다.":"두 층을 오가서, 생각하는 일과 몸 쓰는 일이 섞인 자리가 맞다."}</li><li>${r.LV>=135?"세기가 커서 판이 크고 사람이 많은 곳이 맞고, 남의 판에 오래 갇히면 압력이 빨리 찬다.":r.LV>=70?"맞는 판을 만나면 크게 드러나는 곳이 맞다.":"깊고 오래 가는 곳, 한 사람 한 사람과 닿는 곳이 맞다."}</li><li>${r.t_num==="한 곳으로 몰림"?"출구가 한 곳으로 몰리니, 한 가지를 깊게 파는 자리에서 힘이 크게 드러난다.":r.t_num==="여러 갈래"?"출구가 여러 갈래라, 여러 일을 겹쳐 굴리는 자리가 맞다.":""}</li></ul></div>
   <div class="sec"><h3>전체 데이터</h3><p class="sub">네가 고른 답으로 나온 모든 수치야. 다른 사람과 비교한 통계가 아니라 네 안의 비율이야. ${Q.length}문항 중 모든 점수는 100점 기준이야(존재력 크기만 PQ 0~200, 가운데 100). 드러내는 힘 ${H(r.D,21)}점, 지키는 힘 ${H(r.KK,21)}점(버팀 ${H(r.K,21)}, 견딤 ${H(r.E,12)}, 방패 ${H(r.B,12)}을 합친 값), 쌓였을 때 문항 6개 중 "${first(r.t_pile)}" ${r.pile[first(r.t_pile)]}개.</p>
    <div class="scroll"><table><thead><tr><th>항목</th><td>100점 기준</td><td>원점수</td></tr></thead><tbody>${dataRows.map(([k,v,m])=>`<tr><th>${k}</th><td>${H(v,m)}</td><td>${v} / ${m}</td></tr>`).join("")}</tbody></table></div>
    <p class="note">아래 글을 복사해 두면 나중에 다시 풀었을 때 견줘 볼 수 있어.</p><textarea readonly id="raw"></textarea></div>
@@ -309,7 +317,7 @@ function result(){
   $("raw").value=json;
   makePic(r);$("saveimg").addEventListener("click",()=>saveImg());
   $("again").addEventListener("click",()=>{A=[];cur=0;save();show();window.scrollTo({top:0})});
-  $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`존재력 테스트 (PQ) 심화\n${name(r.t_form)} ${name(r.t_type)}\n${r.wave} PQ ${r.LV} (드러냄 ${H(r.D,21)}, 지킴 ${H(r.KK,21)}, ${r.shape})\n출구: ${r.t_layer}, ${name(g)}, ${r.t_num}, 여는 열쇠 ${name(r.t_key)}\n쌓이면: ${name(r.t_pile)}\n생각의 폭: ${r.t_think}\n요즘: ${name(r.t_st)}\n남의 영향: ${H(r.S,8)}점 (${r.inf})\n\n${json}`);$("cm").textContent="복사했어."}catch(e){$("cm").textContent="복사가 막혔어."}});
+  $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`존재력 테스트 (PQ) 심화\n${r.n30} · ${r.T30[0]}\n${r.wave} PQ ${r.LV} (드러냄 ${H(r.D,21)}, 지킴 ${H(r.KK,21)}, ${r.shape})\n출구: ${r.t_layer}, ${name(g)}, ${r.t_num}, 여는 열쇠 ${name(r.t_key)}\n쌓이면: ${name(r.t_pile)}\n생각의 폭: ${r.t_think}\n요즘: ${name(r.t_st)}\n남의 영향: ${H(r.S,8)}점 (${r.inf})\n\n${json}`);$("cm").textContent="복사했어."}catch(e){$("cm").textContent="복사가 막혔어."}});
 }
 function start(d){if(shut())return;if(d&&Array.isArray(d.A)){A=d.A;cur=d.cur|0}else{cur=Math.min(A.length,Q.length)}show()}
 hot?.ready?hot.ready(start):start(hot?.data??null);
