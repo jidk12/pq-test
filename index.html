@@ -256,7 +256,7 @@ const FN=()=>"존재력테스트_결과_"+today()+".png";
 function makePic(r){PNG=null;PURL="";$("sm").textContent="그림 만드는 중…";(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>card(r)).then(cv=>{PURL=cv.toDataURL("image/png");$("pic").innerHTML=`<img src="${PURL}" alt="내 존재력 결과 그림">`;cv.toBlob(b=>{PNG=b},"image/png");$("sm").textContent=HINT}).catch(()=>{$("sm").textContent="그림을 만들지 못했어."})}
 const HINT="버튼이 안 되면 아래 그림을 길게 누르거나(폰) 오른쪽 클릭해서(PC) 이미지 저장을 눌러.";
 
-let LASTR=null;const SHARE_BASE="";/* 공유 주소가 열리면 "https://pq.jonjaeryeok.workers.dev/" */
+let LASTR=null;const SHARE_BASE="https://pq.jonjaeryeok.workers.dev/";/* 공유 주소가 열리면 "https://pq.jonjaeryeok.workers.dev/" */
 const shareURL=r=>SHARE_BASE&&r?SHARE_BASE+(Object.keys(T30).indexOf(r.n30)+1)+"/"+Math.round(r.LV):SHARE_URL;
 const SHARE_URL="https://jidk12.github.io/pq-test/";
 function loadH2C(){return window.html2canvas?Promise.resolve(window.html2canvas):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";sc.onload=()=>window.html2canvas?ok(window.html2canvas):no();sc.onerror=no;document.head.append(sc)})}
