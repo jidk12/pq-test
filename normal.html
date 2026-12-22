@@ -287,7 +287,7 @@ function result(){
   <div class="art30" role="img" aria-label="${r.T30[0]}">${ART[r.T30[0]]}</div>
   <p class="line">${r.wave} · ${r.shape} · ${r.t_layer} 출구 · ${name(g)} · ${r.t_num} · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}</p>
   <p class="big2" style="font-size:clamp(20px,4.6vw,26px)">${grow(r)}</p>
-  <div class="sec"><h3>저장하고 보내기</h3><p class="sub">요약 그림은 핵심만 담은 카드 한 장이고, 결과 전체는 이 화면 전부를 긴 그림 한 장으로 저장해. 링크 보내기는 이 테스트 주소를 보내.</p><div class="nav sharebar"><button class="btn main" id="saveimg">요약 그림 저장</button><button class="btn" id="saveall">결과 전체 저장</button><button class="btn" id="share">링크 보내기</button></div><p id="sm" class="note"></p><div id="pic"></div></div>
+  <div class="sec"><h3>저장하고 보내기</h3><p class="sub">요약 그림은 핵심만 담은 카드 한 장이고, 결과 전체는 이 화면 전부를 긴 그림 한 장으로 저장해. 링크 보내기를 누르면 내 PQ 점수와 별명이 같이 가.</p><div class="nav sharebar"><button class="btn main" id="saveimg">요약 그림 저장</button><button class="btn" id="saveall">결과 전체 저장</button><button class="btn" id="share">링크 보내기</button></div><p id="sm" class="note"></p><div id="pic"></div></div>
   <div class="sec"><h3>존재력의 크기</h3><p class="sub">드러내는 힘 + 지키는 힘. 지키는 힘은 내 것을 안 놓는 힘, 참고 견디는 힘, 남에게 안 휩쓸리는 방패를 합친 거야. 우열이 아니라 세기야. PQ는 0~200이고, 100이 세상의 가운데야. 100보다 높으면 가운데보다 센 쪽, 낮으면 잔잔한 쪽이야. 옆 사람과 견줄 때 크기가 보인다.</p>
    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">PQ ${r.LV}</span><span class="note">가운데 100 · 최대 200 · ${r.wave}</span></div>
    ${gauge7(r.LV)}
