@@ -124,8 +124,8 @@ function score(){
   Q.forEach((q,i)=>{const c=q.o[A[i]]?.[1];if(!c||c==="0")return;
     if(q.pi===0)r.D+=+c[1];else if(q.pi===1)r.K+=+c[1];else if(q.pi===11)r.S+=+c[1];else if(q.pi===12)r.E+=+c[1];else if(q.pi===13)r.B+=+c[1];else if(q.pi===14)r.F++;else if(q.pi===16)r.L++;else if(q.pi===15)r.dir[c]++;
     else{const k=PART2KEY[q.pi];r[k][MAP[k][c]]++}});
-  r.KK=Math.round((r.K+r.E+r.B)*21/45);r.PQ=r.D+r.KK;r.LV=Math.round(r.PQ/42*200);
-  r.wave=r.PQ<=14?"잔잔한 물결":r.PQ<=28?"드러나는 물결":"큰 파도";
+  r.KK=Math.round((r.K+r.E+r.B)*21/45);r.PQ=r.D+r.KK;{const M=21.56;r.LV=Math.round(r.PQ<=M?r.PQ/M*100:100+(r.PQ-M)/(42-M)*100);}
+  r.wave=r.LV<=66?"잔잔한 물결":r.LV<=133?"드러나는 물결":"큰 파도";
   const d=r.D-r.KK;r.shape=d>=4?"드러냄 쪽":d<=-4?"지킴 쪽":"맞물림";
   const top=o=>{const s=Object.entries(o).sort((a,b)=>b[1]-a[1]);return s[0][1]===s[1][1]?[s[0][0],s[1][0]]:[s[0][0]]};
   for(const k of["form","type","st","gate","pile","key"])r["t_"+k]=top(r[k]);
@@ -196,7 +196,7 @@ function clash(r){
   else if(f==="지배형")o.push("끌어오는 힘이 세서, 나만큼 끌어오는 사람과 만나면 누가 정답인지를 두고 부딪힌다.");
   if(f==="수용형")o.push("품는 쪽이라 센 존재력이 몰려오기 쉽다. 받아 낸 것이 안에 쌓이면 마음, 정신, 몸 순서로 내려간다.");
   if(f==="조화형")o.push("가운데 길을 내는 쪽이라 정면으로 부딪히기보다 양쪽에 끼인다. 끼인 힘이 쌓이는 자리를 살피게 된다.");
-  if(r.PQ>28)o.push("큰 파도라 끌림과 밀림이 모두 크다. 가장 끌렸던 사람과 가장 세게 밀어내게 될 수 있다.");
+  if(r.LV>133)o.push("큰 파도라 끌림과 밀림이 모두 크다. 가장 끌렸던 사람과 가장 세게 밀어내게 될 수 있다.");
   if(first(r.t_pile)==="쌓였다 터진다"||first(r.t_pile)==="끊고 나간다")o.push("부딪힘이 바로 드러나지 않고 쌓였다가 선을 넘는 순간 크게 바뀐다. 상대는 그 전까지 모를 수 있다.");
   return o;
 }
@@ -229,7 +229,7 @@ function card(r){
   wrap(r.t_type.map(k=>NICK[k]).join(", "),"400 28px "+SF,"#d9d3c6",W-P*2,40);
   y=HB+70;wrap(grow(r),"700 38px "+SR,INK,W-P*2,54);
   y+=6;wrap(`${r.wave} · ${r.shape} · ${r.t_layer} 출구 · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}`,"400 26px "+SF,MUT,W-P*2,38);
-  sec("존재력의 크기");y+=20;x.font="700 72px "+SF;x.fillStyle=INK;x.fillText("PQ "+r.LV,P,y+60);const pw=x.measureText("PQ "+r.LV).width;x.font="400 28px "+SF;x.fillStyle=MUT;x.fillText("0~200 · "+r.wave,P+pw+20,y+58);y+=96;
+  sec("존재력의 크기");y+=20;x.font="700 72px "+SF;x.fillStyle=INK;x.fillText("PQ "+r.LV,P,y+60);const pw=x.measureText("PQ "+r.LV).width;x.font="400 28px "+SF;x.fillStyle=MUT;x.fillText("가운데 100 · 최대 200 · "+r.wave,P+pw+20,y+58);y+=96;
   bar("드러내는 힘",r.D,21,"#c8553d");bar("지키는 힘",r.KK,21,"#2d6a8f");
   sec("힘이 향하는 곳");bars(r.type,10,"#6b4f8a",r.t_type);
   sec("힘이 나가는 방향");bars(r.dir,3,"#a8475a",r.t_dir);sec("사람 사이에서 서는 자리");bars(r.form,8,"#d8642f",r.t_form);
@@ -265,8 +265,8 @@ function result(){
   <p class="line">${r.wave} · ${r.shape} · ${r.t_layer} 출구 · ${name(g)} · ${r.t_num} · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}</p>
   <p class="big2" style="font-size:clamp(20px,4.6vw,26px)">${grow(r)}</p>
   <div class="sec"><h3>결과 그림</h3><p class="sub">결과를 이미지 한 장으로 담았어.</p><div class="nav"><button class="btn main" id="saveimg">이미지로 저장</button><span id="sm" class="note"></span></div><div id="pic"></div></div>
-  <div class="sec"><h3>존재력의 크기</h3><p class="sub">드러내는 힘 + 지키는 힘. 지키는 힘은 내 것을 안 놓는 힘, 참고 견디는 힘, 남에게 안 휩쓸리는 방패를 합친 거야. 우열이 아니라 세기야. PQ는 0~200으로 나오고, 네 답으로만 잰 크기라 평균과 견준 숫자가 아니야. 옆 사람과 견줄 때 크기가 보인다.</p>
-   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">PQ ${r.LV}</span><span class="note">0~200 · ${r.wave}</span></div>
+  <div class="sec"><h3>존재력의 크기</h3><p class="sub">드러내는 힘 + 지키는 힘. 지키는 힘은 내 것을 안 놓는 힘, 참고 견디는 힘, 남에게 안 휩쓸리는 방패를 합친 거야. 우열이 아니라 세기야. PQ는 0~200이고, 100이 세상의 가운데야. 100보다 높으면 가운데보다 센 쪽, 낮으면 잔잔한 쪽이야. 옆 사람과 견줄 때 크기가 보인다.</p>
+   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">PQ ${r.LV}</span><span class="note">가운데 100 · 최대 200 · ${r.wave}</span></div>
    ${gauge(r.LV,200,["잔잔한 물결","드러나는 물결","큰 파도"],["#c9d9e2","#94b6ca","#5e8cab"])}
    <p>${T.wave[r.wave]}</p>${rows({"드러내는 힘":r.D,"지키는 힘":r.KK},21,"var(--d)")}<p><b>지키는 힘이 가장 센 곳: ${(()=>{const c=[["내 것을 안 놓을 때(버팀)",r.K/21],["힘든 일과 시간 앞(견딤)",r.E/12],["남의 말 앞(방패)",r.B/12]].sort((a,b)=>b[1]-a[1]);return c[0][0]})()}.</b> 버티고, 견디고, 막아 내는 건 모두 존재를 유지하려는 한 힘이야. 그 힘이 어디 앞에서 가장 세게 나오는지만 다르다. ${T.endure[r.tE]}</p><p><b>힘의 모양: ${r.shape}.</b> ${T.shape[r.shape]}</p></div>
   <div class="sec"><h3>한눈에 보는 내 존재력</h3><p class="sub">고른 답을 원형 그래프로 나눠 봤어. 퍼센트는 다른 사람과 견준 값이 아니라 네 안의 비율이야.</p><div class="piegrid">${deep(r)}</div></div>
@@ -284,7 +284,7 @@ function result(){
    ${rows(r.pile,6,"var(--d)",r.t_pile)}<p><b>${name(r.t_pile)}.</b> ${r.t_pile.map(k=>T.pile[k]).join(" ")}</p></div>
   <div class="two">
    <div class="sec"><h3>생각의 폭</h3>${rows(r.think,6,"var(--k)")}<p>${T.think[r.t_think]}</p></div>
-   <div class="sec"><h3>지금의 상태</h3><div class="stbox">${Object.entries(r.st).map(([k,v])=>`<div class="${r.t_st.includes(k)?"on":""}"><b>${k}</b><span>${Math.round(v/4*100)}점 / 100</span></div>`).join("")}</div><p>${T.st[first(r.t_st)]} 가장 센 방향(${first(r.t_dir)})과 합치면, ${T.stdir[first(r.t_st)]}${r.PQ>28&&first(r.t_st)==="압력"?" 센 사람일수록 세게 눌리고, 펼칠 때가 오면 크게 펼친다. 지금은 눌린 쪽이라 터질 때의 폭도 크다.":r.PQ>28&&first(r.t_st)==="발현"?" 세기가 커서 끌림과 함께 질투·부딪힘도 같이 커지는 때야.":r.PQ<=14&&first(r.t_st)==="발현"?" 큰 파도 없이 꾸준히 나가는 흐름이야.":""}</p></div>
+   <div class="sec"><h3>지금의 상태</h3><div class="stbox">${Object.entries(r.st).map(([k,v])=>`<div class="${r.t_st.includes(k)?"on":""}"><b>${k}</b><span>${Math.round(v/4*100)}점 / 100</span></div>`).join("")}</div><p>${T.st[first(r.t_st)]} 가장 센 방향(${first(r.t_dir)})과 합치면, ${T.stdir[first(r.t_st)]}${r.LV>133&&first(r.t_st)==="압력"?" 센 사람일수록 세게 눌리고, 펼칠 때가 오면 크게 펼친다. 지금은 눌린 쪽이라 터질 때의 폭도 크다.":r.LV>133&&first(r.t_st)==="발현"?" 세기가 커서 끌림과 함께 질투·부딪힘도 같이 커지는 때야.":r.LV<=66&&first(r.t_st)==="발현"?" 큰 파도 없이 꾸준히 나가는 흐름이야.":""}</p></div>
   </div>
   <div class="sec"><h3>남의 힘이 들어올 때</h3><p class="sub">남의 존재력이 나에게 올 때, 막는 방패와 물드는 정도는 따로 움직인다. 못 알아들어서 안 흔들리는 건 방패가 아니다. 알아듣고도 버티는 게 방패다. 모든 인간관계는 존재력의 작용이다. 태양이 지구를 끌고 돌듯, 존재력이 센 쪽이 약한 쪽을 끌어당긴다. 받아내는 힘이 크면 남의 힘을 받아서 내 것으로 돌리고, 작으면 그쪽으로 끌려간다.</p>
    <p><b>방패: ${r.tB}</b></p>${gauge(r.B,12,["열린 문","고르는 방패","단단한 방패"],["#e3dcef","#b3a2cf","#6b4f8a"])}<p>${T.shield[r.tB]}</p>
@@ -300,8 +300,8 @@ function result(){
   <div class="sec"><h3>어울리는 일</h3>
    <div class="jobgrp"><h4>${name(r.t_form)} ${name(r.t_type)}에게 어울리는 일</h4><div class="jobs">${[...new Set(r.t_type.flatMap(t=>r.t_form.flatMap(f=>JOBS[t][f])))].map(j=>`<span class="k">${j}</span>`).join("")}</div></div>
    <div class="jobgrp"><h4>주 출구(${name(g)})에 어울리는 일</h4><div class="jobs">${[...new Set(g.flatMap(k=>GJOBS[k]))].map(j=>`<span>${j}</span>`).join("")}</div></div>
-   <ul class="jobnote"><li>${r.t_layer==="정신 쪽"?"정신 쪽 출구라, 이 가운데 생각·말·이해가 중심인 일에서 힘이 더 잘 흐른다.":r.t_layer==="몸·행동 쪽"?"몸·행동 쪽 출구라, 이 가운데 현장에서 몸을 쓰는 일에서 힘이 더 잘 흐른다.":"두 층을 오가서, 생각하는 일과 몸 쓰는 일이 섞인 자리가 맞다."}</li><li>${r.PQ>28?"큰 파도라 판이 크고 사람이 많은 곳이 맞고, 남의 판에 오래 갇히면 압력이 빨리 찬다.":r.PQ>14?"맞는 판을 만나면 크게 드러나는 곳이 맞다.":"깊고 오래 가는 곳, 한 사람 한 사람과 닿는 곳이 맞다."}</li><li>${r.t_num==="한 곳으로 몰림"?"출구가 한 곳으로 몰리니, 한 가지를 깊게 파는 자리에서 힘이 크게 드러난다.":r.t_num==="여러 갈래"?"출구가 여러 갈래라, 여러 일을 겹쳐 굴리는 자리가 맞다.":""}</li></ul></div>
-  <div class="sec"><h3>전체 데이터</h3><p class="sub">네가 고른 답으로 나온 모든 수치야. 다른 사람과 비교한 통계가 아니라 네 안의 비율이야. ${Q.length}문항 중 모든 점수는 100점 기준이야(존재력 크기만 PQ 0~200). 드러내는 힘 ${H(r.D,21)}점, 지키는 힘 ${H(r.KK,21)}점(버팀 ${H(r.K,21)}, 견딤 ${H(r.E,12)}, 방패 ${H(r.B,12)}을 합친 값), 쌓였을 때 문항 6개 중 "${first(r.t_pile)}" ${r.pile[first(r.t_pile)]}개.</p>
+   <ul class="jobnote"><li>${r.t_layer==="정신 쪽"?"정신 쪽 출구라, 이 가운데 생각·말·이해가 중심인 일에서 힘이 더 잘 흐른다.":r.t_layer==="몸·행동 쪽"?"몸·행동 쪽 출구라, 이 가운데 현장에서 몸을 쓰는 일에서 힘이 더 잘 흐른다.":"두 층을 오가서, 생각하는 일과 몸 쓰는 일이 섞인 자리가 맞다."}</li><li>${r.LV>133?"큰 파도라 판이 크고 사람이 많은 곳이 맞고, 남의 판에 오래 갇히면 압력이 빨리 찬다.":r.LV>66?"맞는 판을 만나면 크게 드러나는 곳이 맞다.":"깊고 오래 가는 곳, 한 사람 한 사람과 닿는 곳이 맞다."}</li><li>${r.t_num==="한 곳으로 몰림"?"출구가 한 곳으로 몰리니, 한 가지를 깊게 파는 자리에서 힘이 크게 드러난다.":r.t_num==="여러 갈래"?"출구가 여러 갈래라, 여러 일을 겹쳐 굴리는 자리가 맞다.":""}</li></ul></div>
+  <div class="sec"><h3>전체 데이터</h3><p class="sub">네가 고른 답으로 나온 모든 수치야. 다른 사람과 비교한 통계가 아니라 네 안의 비율이야. ${Q.length}문항 중 모든 점수는 100점 기준이야(존재력 크기만 PQ 0~200, 가운데 100). 드러내는 힘 ${H(r.D,21)}점, 지키는 힘 ${H(r.KK,21)}점(버팀 ${H(r.K,21)}, 견딤 ${H(r.E,12)}, 방패 ${H(r.B,12)}을 합친 값), 쌓였을 때 문항 6개 중 "${first(r.t_pile)}" ${r.pile[first(r.t_pile)]}개.</p>
    <div class="scroll"><table><thead><tr><th>항목</th><td>100점 기준</td><td>원점수</td></tr></thead><tbody>${dataRows.map(([k,v,m])=>`<tr><th>${k}</th><td>${H(v,m)}</td><td>${v} / ${m}</td></tr>`).join("")}</tbody></table></div>
    <p class="note">아래 글을 복사해 두면 나중에 다시 풀었을 때 견줘 볼 수 있어.</p><textarea readonly id="raw"></textarea></div>
   <p class="note">이 결과는 고른 게 아니라 모계로 내려온 존재력과 조상의 성향, 겪은 일, 사회의 집단 무의식이 지금 이 모양으로 나와 있는 거야. 알아채는 것까지 운명이고, 깨닫게 되면 정해진 흐름을 알고 사는 형태가 된다.</p>
