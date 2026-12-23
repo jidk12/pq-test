@@ -363,14 +363,15 @@ const SV=["D","KK","K","E","B","S","F","L"],SM=[21,21,21,12,12,8,3,3],SAX=["dir"
 const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 function axisKeys(k){return k==="dir"?DIRS:Object.values(MAP[k])}
 function enc(r){const v=[...SV.map((k,i)=>Math.round(Math.max(0,Math.min(1,r[k]/SM[i]))*100)),...SAX.flatMap(k=>axisKeys(k).map(c=>Math.max(0,Math.min(100,Math.round(r[k][c]||0)))))];
+ const mm=mshape(r);if(mm)v.push(mm.ax[0].v,mm.ax[2].v,mm.ax[3].v);
  let bits=(Q.length>60?"0":"1")+v.map(x=>x.toString(2).padStart(7,"0")).join("");while(bits.length%6)bits+="0";
- let o="A";for(let i=0;i<bits.length;i+=6)o+=B64[parseInt(bits.slice(i,i+6),2)];return o}
-function dec(h){const m=/^#r=([1-9]\d?)\.(0|[1-9]\d{0,2})\.([A-Za-z0-9_-]{1,200})$/.exec(h||"");if(!m)return null;const n=+m[1],q=+m[2],c=m[3];if(n>30||q>200||c[0]!=="A")return null;
- const nk=SV.length+SAX.reduce((a,k)=>a+axisKeys(k).length,0),need=Math.ceil((1+nk*7)/6);if(c.length!==1+need)return null;
+ let o=mm?"M":"A";for(let i=0;i<bits.length;i+=6)o+=B64[parseInt(bits.slice(i,i+6),2)];return o}
+function dec(h){const m=/^#r=([1-9]\d?)\.(0|[1-9]\d{0,2})\.([A-Za-z0-9_-]{1,200})$/.exec(h||"");if(!m)return null;const n=+m[1],q=+m[2],c=m[3];if(n>30||q>200||(c[0]!=="A"&&c[0]!=="M"))return null;const isM=c[0]==="M";
+ const nk=SV.length+SAX.reduce((a,k)=>a+axisKeys(k).length,0),need=Math.ceil((1+(nk+(isM?3:0))*7)/6);if(c.length!==1+need)return null;
  let bits="";for(const ch of c.slice(1))bits+=B64.indexOf(ch).toString(2).padStart(6,"0");
- const kind=bits[0]==="0"?"deep":"normal",v=[];for(let i=0;i<nk;i++)v.push(parseInt(bits.slice(1+i*7,8+i*7),2));if(v.some(x=>!(x>=0&&x<=100)))return null;
+ const kind=isM?"m":bits[0]==="0"?"deep":"normal",v=[];for(let i=0;i<nk+(isM?3:0);i++)v.push(parseInt(bits.slice(1+i*7,8+i*7),2));if(v.some(x=>!(x>=0&&x<=100)))return null;
  const r={_seq:{}};SV.forEach((k,i)=>r[k]=v[i]/100*SM[i]);let j=SV.length;for(const k of SAX){r[k]={};for(const c2 of axisKeys(k))r[k][c2]=v[j++]}
- fin(r);const nm=Object.keys(T30)[n-1];if(!nm)return null;const [sd,f1,t1]=nm.split(" ");Object.assign(r,{LV:q,wave:stageOf(q),n30:nm,T30:T30[nm],side:sd,f1,t1,_shared:true,_kind:kind});return r}
+ if(isM){const [a,b,d]=v.slice(nk);r.mb={O:a,I:100-a,T:b,F:100-b,J:d,P:100-d}}fin(r);const nm=Object.keys(T30)[n-1];if(!nm)return null;const [sd,f1,t1]=nm.split(" ");Object.assign(r,{LV:q,wave:stageOf(q),n30:nm,T30:T30[nm],side:sd,f1,t1,_shared:true,_kind:kind});return r}
 function viewShared(r){result(r);const R=$("res");
  R.insertAdjacentHTML("afterbegin",`<div class="sharedbox"><b>누군가 보낸 존재력 결과야.</b> 보낸 사람의 이름과 고른 답은 담겨 있지 않고, 점수만 들어 있어.<button class="btn main" id="mine">나도 해 보기</button></div>`);
  R.querySelectorAll("#saveall,#share,#again,#copy,#cm,#sharenote").forEach(b=>b.remove());{const n=R.querySelector(":scope > p.note");if(n&&n.textContent.startsWith("나의 존재력"))n.textContent=n.textContent.replace("나의 존재력","보낸 사람의 존재력")}const sv=R.querySelector(".saver .note");if(sv)sv.remove();
@@ -459,7 +460,7 @@ function result(rr){
   $("again").addEventListener("click",()=>{A=[];cur=0;save();show();window.scrollTo({top:0})});
   $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`존재력 테스트 (PQ) 버전 M\n${r.n30} · ${r.T30[0]}\n${r.wave} PQ ${r.LV} (드러냄 ${H(r.D,21)}, 지킴 ${H(r.KK,21)}, ${r.shape})\n출구: ${r.t_layer}, ${name(g)}, ${r.t_num}, 여는 열쇠 ${name(r.t_key)}\n쌓이면: ${name(r.t_pile)}\n생각의 폭: ${r.t_think}\n요즘: ${name(r.t_st)}\n남의 영향: ${H(r.S,8)}점 (${r.inf})\n\n${json}`);$("cm").textContent="복사했어."}catch(e){$("cm").textContent="복사가 막혔어."}});
 }
-function start(d){if(shut())return;if((location.hash||"").startsWith("#r=")){const sr=dec(location.hash);if(sr){const here=Q.length>60?"deep":"normal";if(sr._kind!==here){location.replace((here==="deep"?"normal.html":"index.html")+location.hash);return}document.body.classList.remove("intro","qm");viewShared(sr);return}history.replaceState(null,"",location.pathname+location.search)}if(d&&Array.isArray(d.A)){A=d.A;cur=d.cur|0}else{cur=Math.min(A.length,Q.length)}document.body.classList.add(A.length?"qm":"intro");show()}
+function start(d){if(shut())return;if((location.hash||"").startsWith("#r=")){const sr=dec(location.hash);if(sr){const here="m";if(sr._kind!==here){location.replace((sr._kind==="deep"?"index.html":"normal.html")+location.hash);return}document.body.classList.remove("intro","qm");viewShared(sr);return}history.replaceState(null,"",location.pathname+location.search)}if(d&&Array.isArray(d.A)){A=d.A;cur=d.cur|0}else{cur=Math.min(A.length,Q.length)}document.body.classList.add(A.length?"qm":"intro");show()}
 $("start").addEventListener("click",()=>{document.body.classList.remove("intro");document.body.classList.add("qm");window.scrollTo({top:0})});
 hot?.ready?hot.ready(start):start(hot?.data??null);
 }
