@@ -385,7 +385,7 @@ function meCard(r){
  const star=(cx,cy,R,col)=>{x.save();x.translate(cx,cy);x.rotate(rnd()*.6-.3);x.fillStyle=col;x.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?R*.45:R;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.fill();x.strokeStyle=INK;x.lineWidth=2.5;x.stroke();x.restore()};
  const spark=(cx,cy,R)=>{x.strokeStyle=INK;x.lineWidth=3;x.beginPath();x.moveTo(cx-R,cy);x.lineTo(cx+R,cy);x.moveTo(cx,cy-R);x.lineTo(cx,cy+R);x.stroke()};
  const tag=(t,x0,y0,col)=>{x.font="700 34px "+HF;const w=x.measureText(t).width+30;x.save();x.translate(x0,y0);x.fillStyle=col;x.beginPath();x.roundRect?x.roundRect(0,-30,w,42,10):x.rect(0,-30,w,42);x.fill();x.fillStyle="#fff";x.fillText(t,15,2);x.restore();return y0+42};
- const wrap=(t,font,col,x0,maxW,lh,y)=>{x.font=font;x.fillStyle=col;let line="";for(const w of String(t).split(/(?<= )/)){const tt=line+w;if(x.measureText(tt.trimEnd()).width<=maxW){line=tt;continue}x.fillText(line.trim(),x0,y);y+=lh;line=w}if(line.trim()){x.fillText(line.trim(),x0,y);y+=lh}return y};
+ const wrap=(t,font,col,x0,maxW,lh,y)=>{x.font=font;x.fillStyle=col;let line="";const tk=[];for(const w of String(t).split(/(?<=[ ·,])/)){if(x.measureText(w.trim()).width>maxW)tk.push(...[...w]);else tk.push(w)}for(const w of tk){const tt=line+w;if(!line.trim()||x.measureText(tt.trimEnd()).width<=maxW){line=tt;continue}x.fillText(line.trim(),x0,y);y+=lh;line=w}if(line.trim()){x.fillText(line.trim(),x0,y);y+=lh}return y};
  const chk=(x0,y0,col)=>{x.strokeStyle=col;x.lineWidth=3;x.strokeRect(x0,y0-20,20,20);x.beginPath();x.moveTo(x0+3,y0-10);x.lineTo(x0+9,y0-3);x.lineTo(x0+22,y0-24);x.stroke()};
  const load=s=>new Promise(k=>{const i=new Image();i.onload=()=>k(i);i.onerror=()=>k(null);i.src=s});
  const TXT=JSON.stringify([r.T30,r.n30,grow(r),Object.keys(r.dir),r.t_gate,r.t_key,r.t_pile,r.wave,r.shape,r.t_layer,r.t_think,r.t1,r.f1,JOBS[r.t1],GJOBS])+"나는프로필이런사람힘이가는곳어울리는일출구열쇠쌓이면존재력테스트향하는사이모양생각#♥:·0123456789";
@@ -413,7 +413,7 @@ function meCard(r){
   // left: 성격
   y+=18;y=tag("이런 사람",40,y,ACC)+24;
   const sents=String(r.T30[1]).split(/(?<=다\.)\s*/).filter(Boolean).slice(0,3);
-  sents.forEach(s=>{chk(44,y+2,ACC);y=wrap(s,"400 26px "+SF,INK,76,255,38,y)+16});
+  sents.forEach(s=>{chk(44,y+2,ACC);y=wrap(s,"400 26px "+SF,INK,76,236,38,y)+16});
   // right: 힘이 가는 곳
   let ry=tag("힘이 가는 곳 ♥",760,290,PINK)+22;
   const ds=Object.entries(r.dir).sort((a,b)=>b[1]-a[1]).slice(0,4);
@@ -425,8 +425,8 @@ function meCard(r){
   name(r.t_gate).split("·").concat(["열쇠: "+name(r.t_key)]).forEach(t=>{chk(764,ry+2,"#b5763a");ry=wrap(t,"700 28px "+HF,INK,796,240,38,ry)+14});
   // bottom keywords
   const kw=[r.t1,r.f1,...r.t_dir.slice(0,2),...r.t_gate.slice(0,1),r.t_layer.replace(" 쪽",""),"쌓이면 "+first(r.t_pile)];
-  let kx=330,ky=920;x.font="700 28px "+HF;
-  kw.forEach(t=>{const w=x.measureText("#"+t).width+26;if(kx+w>750){kx=330;ky+=62}x.strokeStyle=INK;x.lineWidth=2.5;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(kx,ky-32,w,44,22):x.rect(kx,ky-32,w,44);x.fill();x.stroke();x.fillStyle=NAVY;x.fillText("#"+t,kx+13,ky);kx+=w+10});
+  let kx=350,ky=920;x.font="700 28px "+HF;
+  kw.forEach(t=>{const w=x.measureText("#"+t).width+26;if(kx+w>748){kx=350;ky+=62}x.strokeStyle=INK;x.lineWidth=2.5;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(kx,ky-32,w,44,22):x.rect(kx,ky-32,w,44);x.fill();x.stroke();x.fillStyle=NAVY;x.fillText("#"+t,kx+13,ky);kx+=w+10});
   [[300,500,16],[790,230,0],[60,1290,18],[1030,1200,16],[700,1150,0]].forEach(([a,b,s])=>s?star(a,b,s,"#f2c94c"):spark(a,b,14));
   x.font="400 24px "+HF;x.fillStyle="#9a97ad";x.textAlign="right";x.fillText("존재력 테스트 PQ · jidk12.github.io/pq-test",W-40,H-28);x.textAlign="left";
   return c});
