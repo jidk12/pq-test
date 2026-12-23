@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="존재력 PQ 테스트 버전 M · %d문항">
 <meta property="og:description" content="51문항으로 가볍게 풀어 보는 존재력. 내 힘의 크기와 방향을 본다.">
-<meta property="og:image" content="https://jidk12.github.io/pq-test/og_m.png">
+<meta property="og:image" content="https://jidk12.github.io/pq-test/og_mn.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://jidk12.github.io/pq-test/m.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -85,7 +85,7 @@ body.qm #quiz .nav{margin-top:10px}
 .rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px 6px;margin:6px 0 8px}.rg div{text-align:center}.rg svg{width:58px;height:58px;display:block;margin:0 auto}.rg span{display:block;font-size:12px;line-height:1.25;margin-top:2px;word-break:keep-all}
 .sharedbox{background:#ffffff14;border:1px solid #ffffff2e;color:#f3f2ff;border-radius:14px;padding:16px 18px;margin:0 0 18px;line-height:1.6;font-size:15px}.sharedbox b{display:block;font-size:17px;margin-bottom:4px}.sharedbox .btn{display:block;width:100%;margin-top:12px}
 .deepgo{background:#232848;color:#f4efe6;border-radius:16px;padding:20px 20px 22px}.deepgo h3{color:#fff}.deepgo p{color:#e3ddd0;margin:0 0 10px}.deepgo .btn{display:block;text-align:center;text-decoration:none;margin-top:14px}
-.hero{width:100%;height:auto;aspect-ratio:1200/630;display:block;border-radius:12px;margin:2px 0 14px;object-fit:cover}
+.hero{width:100%;height:auto;aspect-ratio:1200/630;display:block;margin:0 0 12px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
 
 html:has(#res:not(.hide)){background:#f4efe6}
 body:has(#res:not(.hide)){color-scheme:light;--bg:#f4efe6;--card:#fffdf8;--ink:#1d1f2b;--mut:#6d6a63;--line:#ddd5c6;--deep:#232848;--acc:#d8642f;--d:#c8553d;--k:#2d6a8f;--t:#6b4f8a;--s:#4f8a6a;background:#f4efe6;color:var(--ink)}
@@ -104,7 +104,7 @@ body:has(#res:not(.hide)) .sharedbox{background:#232848;border:0;color:#f4efe6}
 </div></header>
 <main class="wrap">
 <section id="intro">
-<img class="hero" src="og_m.png" alt="존재력 PQ 테스트 버전 M">
+<img class="hero" src="og_mn.png" alt="존재력 PQ 테스트 버전 M">
 <p class="lead">존재를 드러내려는 힘과 유지하려는 힘. 그 힘이 얼마나 크고, 어떤 모양으로 퍼져 나가는지 본다.</p>
 <p class="note">51문항 · 맞고 틀린 답은 없어. 몸이 먼저 끌리는 하나를 골라. 중간에 닫아도 고른 답은 남아.</p>
 <button class="btn main startbtn" id="start">시작하기</button>
@@ -325,7 +325,7 @@ function card(r){
   y+=6;wrap(`${r.wave} · ${r.shape} · ${r.t_layer} 출구 · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}`,"400 26px "+SF,MUT,W-P*2,38);
   sec("존재력의 크기");y+=20;x.font="700 72px "+SF;x.fillStyle=INK;x.fillText("PQ "+r.LV,P,y+60);const pw=x.measureText("PQ "+r.LV).width;x.font="400 28px "+SF;x.fillStyle=MUT;x.fillText(r.wave,P+pw+20,y+58);y+=96;
   bar("드러내는 힘",r.D,21,"#c8553d");bar("지키는 힘",r.KK,21,"#2d6a8f");
-  {const m=mshape(r);if(m){sec("힘이 발산되는 모양");y+=34;wrap(m.sum,"700 28px "+SR,INK,W-P*2,42);y+=6;m.ax.forEach(a=>{x.font="400 24px "+SF;x.fillStyle=a.v>=60?INK:MUT;x.fillText(a.l,P,y+24);x.textAlign="right";x.fillStyle=a.v<=40?INK:MUT;x.fillText(a.rr,W-P,y+24);x.textAlign="left";const bx=P,bw=W-P*2;x.fillStyle=LINE;x.fillRect(bx,y+40,bw,14);x.fillStyle="#d8642f";x.beginPath();x.arc(bx+bw*a.v/100,y+47,13,0,7);x.fill();y+=78})}}sec("힘이 향하는 곳");bars(r.type,100,"#6b4f8a",r.t_type);
+  sec("힘이 향하는 곳");bars(r.type,100,"#6b4f8a",r.t_type);
   sec("힘이 나가는 방향");bars(r.dir,100,"#a8475a",r.t_dir);sec("사람 사이에서 서는 자리");bars(r.form,100,"#d8642f",r.t_form);
   sec("출구 지도");y+=34;wrap(`${r.t_layer} · 주 출구 ${name(r.t_gate)} · ${r.t_num} · 여는 열쇠 ${name(r.t_key)}`,"400 27px "+SF,MUT,W-P*2,40);y+=4;bars(r.gate,100,"#b5763a",r.t_gate);
   sec("흐르지 못할 때");Object.entries(r.pile).forEach(([k,v])=>bar(k,v,100,"#c8553d",r.t_pile.includes(k)));
