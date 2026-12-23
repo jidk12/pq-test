@@ -15,15 +15,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#14161d);--card:light-dark(#fffdf8,#1e2130);--ink:light-dark(#1d1f2b,#ece7dc);--mut:light-dark(#6d6a63,#9d998f);--line:light-dark(#ddd5c6,#33374a);--deep:light-dark(#232848,#2c3360);--acc:#d8642f;--d:#c8553d;--k:#2d6a8f;--t:#6b4f8a;--s:#4f8a6a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0e0c22;--card:#ffffff10;--ink:#f3f2ff;--mut:#bdbbdb;--line:#ffffff2e;--deep:#1b2040;--acc:#e8703a;--d:#ef7a5f;--k:#5fa8d6;--t:#a98bd6;--s:#74c39a}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--deep);color:#f4efe6;padding:28px 18px 30px}
+html{background:#0e0c22}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#2a2560,#0e0c22 70%) fixed #0e0c22;min-height:100vh;color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:transparent;border-bottom:1px solid #ffffff1f;color:#f3f2ff;padding:28px 18px 30px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 header .wrap{padding:0 16px}
 h1{font:700 clamp(30px,7vw,46px)/1.08 "Noto Serif KR",serif;margin:0 0 12px}
-.def{margin:0;color:#d9d3c6;font-size:15px}
+.def{margin:0;color:#bdbbdb;font-size:15px}
 .def b{color:#fff;font-weight:500}
 main{padding:22px 0 60px}
 .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
@@ -82,7 +83,7 @@ body.qm #quiz .nav{margin-top:10px}
 @media (max-height:600px){body.qm .opts button{padding:7px 11px;min-height:40px}body.qm .q h2{font-size:18px}}
 .qnav{align-items:center}.cnt{margin-left:auto;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}body.qm .meta{display:none}body.qm main{padding-top:12px}
 .rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px 6px;margin:6px 0 8px}.rg div{text-align:center}.rg svg{width:58px;height:58px;display:block;margin:0 auto}.rg span{display:block;font-size:12px;line-height:1.25;margin-top:2px;word-break:keep-all}
-.sharedbox{background:#232848;color:#f4efe6;border-radius:14px;padding:16px 18px;margin:0 0 18px;line-height:1.6;font-size:15px}.sharedbox b{display:block;font-size:17px;margin-bottom:4px}.sharedbox .btn{display:block;width:100%;margin-top:12px}
+.sharedbox{background:#ffffff14;border:1px solid #ffffff2e;color:#f3f2ff;border-radius:14px;padding:16px 18px;margin:0 0 18px;line-height:1.6;font-size:15px}.sharedbox b{display:block;font-size:17px;margin-bottom:4px}.sharedbox .btn{display:block;width:100%;margin-top:12px}
 .deepgo{background:#232848;color:#f4efe6;border-radius:16px;padding:20px 20px 22px}.deepgo h3{color:#fff}.deepgo p{color:#e3ddd0;margin:0 0 10px}.deepgo .btn{display:block;text-align:center;text-decoration:none;margin-top:14px}
 .hero{width:100%;height:auto;aspect-ratio:1200/630;display:block;border-radius:12px;margin:2px 0 14px;object-fit:cover}
 </style>
@@ -295,18 +296,18 @@ function match(r){
 function card(r){
  const W=1080,P=64,c=document.createElement("canvas");c.width=W;c.height=5200;const x=c.getContext("2d");
  const SF='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',SR='"Noto Serif KR","Noto Sans KR","Malgun Gothic",serif';
- const INK="#1d1f2b",MUT="#6d6a63",LINE="#ddd5c6";
+ const INK="#f3f2ff",MUT="#bdbbdb",LINE="#36345f";
  let y=0;
  const wrap=(t,font,col,maxW,lh,x0=P)=>{x.font=font;x.fillStyle=col;let line="";const put=()=>{x.fillText(line,x0,y);y+=lh;line=""};for(const w of String(t).split(/(?<= )/)){const tt=line+w;if(x.measureText(tt.trimEnd()).width<=maxW){line=tt;continue}if(line)put();if(x.measureText(w.trimEnd()).width<=maxW){line=w;continue}for(const ch of w){if(x.measureText(line+ch).width>maxW&&line)put();line+=ch}}if(line.trim())put()};
- const bar=(lab,v,max,col,top)=>{x.font=(top?"700 ":"400 ")+"28px "+SF;x.fillStyle=INK;x.fillText(lab,P,y+28);const bx=P+250,bw=W-P*2-250-70;x.fillStyle=LINE;x.fillRect(bx,y+8,bw,24);x.fillStyle=top===false?"#b9b4a8":col;x.fillRect(bx,y+8,max?bw*Math.min(1,v/max):0,24);x.fillStyle=INK;x.textAlign="right";x.fillText(String(max?Math.round(v/max*100):0),W-P,y+30);x.textAlign="left";y+=48};
+ const bar=(lab,v,max,col,top)=>{x.font=(top?"700 ":"400 ")+"28px "+SF;x.fillStyle=INK;x.fillText(lab,P,y+28);const bx=P+250,bw=W-P*2-250-70;x.fillStyle=LINE;x.fillRect(bx,y+8,bw,24);x.fillStyle=top===false?"#6c6a8e":col;x.fillRect(bx,y+8,max?bw*Math.min(1,v/max):0,24);x.fillStyle=INK;x.textAlign="right";x.fillText(String(max?Math.round(v/max*100):0),W-P,y+30);x.textAlign="left";y+=48};
  const sec=t=>{y+=26;x.fillStyle=LINE;x.fillRect(P,y,W-P*2,2);y+=56;x.font="700 34px "+SR;x.fillStyle=INK;x.fillText(t,P,y);y+=30};
- const pills=a=>{x.font="400 28px "+SF;let cx=P;a.forEach(t=>{const w=x.measureText(t).width+44;if(cx>P&&cx+w>W-P){cx=P;y+=76}x.strokeStyle="#cbbfa9";x.lineWidth=2;x.beginPath();x.roundRect?x.roundRect(cx,y,w,56,28):x.rect(cx,y,w,56);x.stroke();x.fillStyle=INK;x.fillText(t,cx+22,y+38);cx+=w+16});y+=86};
+ const pills=a=>{x.font="400 28px "+SF;let cx=P;a.forEach(t=>{const w=x.measureText(t).width+44;if(cx>P&&cx+w>W-P){cx=P;y+=76}x.strokeStyle="#5d5a8a";x.lineWidth=2;x.beginPath();x.roundRect?x.roundRect(cx,y,w,56,28):x.rect(cx,y,w,56);x.stroke();x.fillStyle=INK;x.fillText(t,cx+22,y+38);cx+=w+16});y+=86};
  const bars=(o,max,col,tk)=>o.__weak?0:Object.entries(o).forEach(([k,v])=>bar(k,v,max,col,tk?tk.includes(k):undefined));
  const f1=r.f1,t1=r.t1;
  const load=s=>new Promise(k=>{const i=new Image();i.onload=()=>k(i);i.onerror=()=>k(null);i.src=s});
  return load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ART[r.T30[0]])).then(i1=>{
-  x.fillStyle="#f4efe6";x.fillRect(0,0,W,c.height);
-  const HB=430;x.fillStyle="#232848";x.fillRect(0,0,W,HB);
+  {const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,"#1b1840");g.addColorStop(.35,"#0e0c22");g.addColorStop(1,"#0e0c22");x.fillStyle=g;x.fillRect(0,0,W,c.height);}
+  const HB=430;x.fillStyle="#2a2560";x.fillRect(0,0,W,HB);
   y=P+30;x.font="500 28px "+SF;x.fillStyle="#d9d3c6";x.fillText("존재력 테스트 (PQ) 노멀버전",P,y);
   const iw=250;[i1].forEach((im,n)=>{if(im){const ix=W-P-iw;x.save();x.beginPath();x.roundRect?x.roundRect(ix,P,iw,iw*im.height/im.width,16):x.rect(ix,P,iw,iw*im.height/im.width);x.clip();x.drawImage(im,ix,P,iw,iw*im.height/im.width);x.restore()}});
   y+=90;x.font="700 66px "+SR;x.fillStyle="#fff";x.fillText(r.side+" "+r.f1,P,y);y+=82;x.fillText(r.t1,P,y);y+=56;
@@ -314,12 +315,12 @@ function card(r){
   y=HB+70;wrap(grow(r),"700 38px "+SR,INK,W-P*2,54);
   y+=6;wrap(`${r.wave} · ${r.shape} · ${r.t_layer} 출구 · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}`,"400 26px "+SF,MUT,W-P*2,38);
   sec("존재력의 크기");y+=20;x.font="700 72px "+SF;x.fillStyle=INK;x.fillText("PQ "+r.LV,P,y+60);const pw=x.measureText("PQ "+r.LV).width;x.font="400 28px "+SF;x.fillStyle=MUT;x.fillText(r.wave,P+pw+20,y+58);y+=96;
-  bar("드러내는 힘",r.D,21,"#c8553d");bar("지키는 힘",r.KK,21,"#2d6a8f");
-  sec("힘이 향하는 곳");bars(r.type,100,"#6b4f8a",r.t_type);
-  sec("힘이 나가는 방향");bars(r.dir,100,"#a8475a",r.t_dir);sec("사람 사이에서 서는 자리");bars(r.form,100,"#d8642f",r.t_form);
+  bar("드러내는 힘",r.D,21,"#ef7a5f");bar("지키는 힘",r.KK,21,"#5fa8d6");
+  sec("힘이 향하는 곳");bars(r.type,100,"#a98bd6",r.t_type);
+  sec("힘이 나가는 방향");bars(r.dir,100,"#e06a82",r.t_dir);sec("사람 사이에서 서는 자리");bars(r.form,100,"#d8642f",r.t_form);
   sec("출구 지도");y+=34;wrap(`${r.t_layer} · 주 출구 ${name(r.t_gate)} · ${r.t_num} · 여는 열쇠 ${name(r.t_key)}`,"400 27px "+SF,MUT,W-P*2,40);y+=4;bars(r.gate,100,"#b5763a",r.t_gate);
-  sec("흐르지 못할 때");Object.entries(r.pile).forEach(([k,v])=>bar(k,v,100,"#c8553d",r.t_pile.includes(k)));
-  sec("생각의 폭 · 요즘 · 남의 영향");Object.entries(r.think).forEach(([k,v])=>bar(k,v,100,"#2d6a8f"));bars(r.st,100,"#7a7a8c",r.t_st);bar("남의 영향",r.S,8,"#4f8a6a");bar("들이대는 힘",r.F,3,"#b5763a");bar("내려놓는 힘",r.L,3,"#6b8f4f");
+  sec("흐르지 못할 때");Object.entries(r.pile).forEach(([k,v])=>bar(k,v,100,"#ef7a5f",r.t_pile.includes(k)));
+  sec("생각의 폭 · 요즘 · 남의 영향");Object.entries(r.think).forEach(([k,v])=>bar(k,v,100,"#5fa8d6"));bars(r.st,100,"#a3a3c2",r.t_st);bar("남의 영향",r.S,8,"#74c39a");bar("들이대는 힘",r.F,3,"#b5763a");bar("내려놓는 힘",r.L,3,"#9cc46a");
   sec("어울리는 일");y+=22;
   const jobs=[...new Set([...r.t_type.flatMap(t=>r.t_form.flatMap(f=>JOBS[t][f])),...r.t_gate.flatMap(k=>GJOBS[k])])];
   pills(jobs);
@@ -338,7 +339,7 @@ const shareURL=r=>SHARE_BASE&&r?SHARE_BASE+(Object.keys(T30).indexOf(r.n30)+1)+"
 const SHARE_URL="https://jidk12.github.io/pq-test/normal.html";
 function loadH2C(){return window.html2canvas?Promise.resolve(window.html2canvas):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";sc.onload=()=>window.html2canvas?ok(window.html2canvas):no();sc.onerror=no;document.head.append(sc)})}
 function saveAll(){const m=$("sm");m.textContent="결과 전체를 그림으로 만드는 중이야…";const el=$("res");
- loadH2C().then(h=>{const sc=Math.max(1,Math.min(2,14000/el.scrollHeight));return h(el,{scale:sc,backgroundColor:getComputedStyle(document.body).backgroundColor||"#f4efe6",useCORS:true,ignoreElements:e=>e.id==="pic"||e.tagName==="TEXTAREA"||(e.classList&&e.classList.contains("sharebar"))})})
+ loadH2C().then(h=>{const sc=Math.max(1,Math.min(2,14000/el.scrollHeight));return h(el,{scale:sc,backgroundColor:getComputedStyle(document.body).backgroundColor||"#0e0c22",useCORS:true,ignoreElements:e=>e.id==="pic"||e.tagName==="TEXTAREA"||(e.classList&&e.classList.contains("sharebar"))})})
  .then(cv=>new Promise(k=>cv.toBlob(k,"image/png"))).then(b=>{if(!b)throw 0;saveImg(b,FN().replace(".png","_전체.png"))})
  .catch(()=>{m.textContent="여기서는 결과 전체 저장이 안 돼. 요약 그림을 저장하거나 화면을 캡처해 줘."})}
 function share(){const m=$("sm");const r=LASTR;const text=r?`나는 ${r.n30}, "${r.T30[0]}"이래. 너의 존재력도 재 봐.`:"존재력 PQ 테스트";
