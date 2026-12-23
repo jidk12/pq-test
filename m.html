@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>존재력 PQ 테스트 버전 M</title>
+<meta name="description" content="사람은 존재하려고 한다. 51가지 상황에서 끌리는 행동을 골라 내 존재력의 크기와 방향, 힘이 나가는 출구를 본다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="존재력 PQ 테스트 버전 M · %d문항">
+<meta property="og:description" content="51문항으로 가볍게 풀어 보는 존재력. 내 힘의 크기와 방향을 본다.">
+<meta property="og:image" content="https://jidk12.github.io/pq-test/og_m.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jidk12.github.io/pq-test/m.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0c22;--card:#ffffff10;--ink:#f3f2ff;--mut:#bdbbdb;--line:#ffffff2e;--deep:#1b2040;--acc:#e8703a;--d:#ef7a5f;--k:#5fa8d6;--t:#a98bd6;--s:#74c39a}
+
+*{box-sizing:border-box;min-width:0}
+html{background:#0e0c22}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#2a2560,#0e0c22 70%) fixed #0e0c22;min-height:100vh;color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:transparent;border-bottom:1px solid #ffffff1f;color:#f3f2ff;padding:28px 18px 30px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0 16px}
+h1{font:700 clamp(30px,7vw,46px)/1.08 "Noto Serif KR",serif;margin:0 0 12px}
+.def{margin:0;color:#bdbbdb;font-size:15px}
+.def b{color:#fff;font-weight:500}
+main{padding:22px 0 60px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin:10px 0 18px;gap:8px;flex-wrap:wrap}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px}
+.q h2{font:600 clamp(21px,5vw,26px)/1.35 "Noto Serif KR",serif;margin:0 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{font:inherit;text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px;cursor:pointer}
+.opts button:hover{border-color:var(--acc)}
+.opts button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:500 15px "Noto Sans KR",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.hide{display:none}
+.res h2{font:700 clamp(26px,6vw,38px)/1.15 "Noto Serif KR",serif;margin:0 0 6px}
+.res .line{font-size:18px;margin:0 0 20px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.sec h3{margin:0 0 4px;font:600 19px "Noto Serif KR",serif}
+.sec .sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.row .tr{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.row .tr i{display:block;height:100%;border-radius:7px}
+.row b{text-align:right;font-weight:500}
+.row.top span{font-weight:700}
+.gauge{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:30px 0 6px}
+.gauge div{height:18px;border-radius:4px}
+.gauge .lab{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.g7{position:relative;display:flex;gap:3px;margin:30px 0 6px}.g7 div{height:18px;border-radius:4px;opacity:.75}.g7 div.on{opacity:1;outline:2px solid var(--ink);outline-offset:1px}.g7l{display:flex;gap:3px;color:var(--mut);font-size:11px;line-height:1.3;text-align:center}.g7l span{min-width:0;white-space:nowrap;letter-spacing:-.06em;padding-top:3px;border-radius:2px}.g7l span.on{color:var(--ink);font-weight:700}.g7l em{font-style:normal;opacity:.7;font-size:10px}.mark{position:absolute;top:-30px;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
+.mark::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border:7px solid transparent;border-top-color:var(--ink)}
+.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;color:var(--mut);font-size:13px;text-align:center}
+.big{font:700 44px/1 "Noto Serif KR",serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two .sec{margin:0}
+.txt p{margin:8px 0}
+.note{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500;width:1%;white-space:nowrap}td.v{width:1%;white-space:nowrap;text-align:right;font-weight:700}td.g{vertical-align:middle}td.g div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}td.g i{display:block;height:100%;background:var(--acc);border-radius:5px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+#pic img{width:100%;max-width:520px;display:block;border-radius:12px;margin:0 0 12px;border:1px solid var(--line)}#end{padding:40px 0}.stbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.stbox div{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.stbox div.on{border-width:2.5px}.stbox b{display:block}.stbox p{position:relative;width:min(96px,100%);margin:0 auto 4px}.stbox svg{display:block;width:100%;height:auto}.stbox span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}.saver{margin:0 0 14px}.saver .nav{margin:0}.saver summary{cursor:pointer;padding:10px 0;font-size:15px}.sharebar{flex-wrap:wrap;gap:8px}.art30{width:min(220px,60%);margin:4px 0 14px}.art30 svg{display:block;width:100%;height:auto}.duo{display:flex;gap:10px;margin:6px 0 14px}.duo img{width:min(150px,44%);border-radius:12px}.big2{font:700 clamp(30px,7vw,44px)/1.1 "Noto Serif KR",serif;margin:0 0 6px}.piegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}.piebox{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.piebox h4{margin:0 0 8px;font-size:15px}.piebox p{margin:10px 0 0;font-size:14px;line-height:1.7}.pie{display:flex;gap:12px;align-items:center}.pie svg{flex:none}.pie ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.6}.pie li i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.pie li b{font-weight:600;opacity:.8}.jobgrp{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}.jobgrp h4{margin:0 0 10px;font-size:14px;font-weight:600;opacity:.75}.jobnote{margin:16px 0 0;padding-left:18px;line-height:1.75}.jobnote li{margin:0 0 8px}.jobnote li:empty{display:none}.jobs{display:flex;flex-wrap:wrap;gap:14px 10px;margin:0}.jobs span{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}.jobs span.k{border-color:var(--acc)}textarea{width:100%;min-height:120px;font:13px/1.5 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}body.intro #quiz,body:not(.intro) #intro{display:none}
+#intro .lead{font:600 clamp(18px,4.6vw,22px)/1.5 "Noto Serif KR",serif;margin:4px 0 10px}
+.startbtn{width:100%;font-size:18px;min-height:54px;margin:8px 0 14px}
+header{padding:16px 0 14px}h1{font-size:clamp(24px,6.4vw,36px);margin:0 0 4px}.def{font-size:13.5px}
+body.qm header{padding:8px 0}body.qm h1{font-size:17px;margin:0}body.qm .def{display:none}
+body.qm main{padding-top:10px}
+body.qm .meta{margin:4px 0 6px}
+body.qm .q{padding:14px 14px 12px}
+body.qm .q h2{font-size:clamp(18px,4.8vw,22px);line-height:1.38;margin:0 0 4px}
+body.qm .hint{font-size:13px;margin:0 0 10px}
+body.qm .opts{gap:7px}
+body.qm .opts button{padding:9px 12px;min-height:44px;font-size:15px;line-height:1.42}
+body.qm #quiz .nav{margin-top:10px}
+@media (max-height:600px){body.qm .opts button{padding:7px 11px;min-height:40px}body.qm .q h2{font-size:18px}}
+.qnav{align-items:center}.cnt{margin-left:auto;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}body.qm .meta{display:none}body.qm main{padding-top:12px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px 6px;margin:6px 0 8px}.rg div{text-align:center}.rg svg{width:58px;height:58px;display:block;margin:0 auto}.rg span{display:block;font-size:12px;line-height:1.25;margin-top:2px;word-break:keep-all}
+.sharedbox{background:#ffffff14;border:1px solid #ffffff2e;color:#f3f2ff;border-radius:14px;padding:16px 18px;margin:0 0 18px;line-height:1.6;font-size:15px}.sharedbox b{display:block;font-size:17px;margin-bottom:4px}.sharedbox .btn{display:block;width:100%;margin-top:12px}
+.deepgo{background:#232848;color:#f4efe6;border-radius:16px;padding:20px 20px 22px}.deepgo h3{color:#fff}.deepgo p{color:#e3ddd0;margin:0 0 10px}.deepgo .btn{display:block;text-align:center;text-decoration:none;margin-top:14px}
+.hero{width:100%;height:auto;aspect-ratio:1200/630;display:block;border-radius:12px;margin:2px 0 14px;object-fit:cover}
+
+html:has(#res:not(.hide)){background:#f4efe6}
+body:has(#res:not(.hide)){color-scheme:light;--bg:#f4efe6;--card:#fffdf8;--ink:#1d1f2b;--mut:#6d6a63;--line:#ddd5c6;--deep:#232848;--acc:#d8642f;--d:#c8553d;--k:#2d6a8f;--t:#6b4f8a;--s:#4f8a6a;background:#f4efe6;color:var(--ink)}
+body:has(#res:not(.hide)) header{background:#232848;border-bottom:0;color:#f4efe6}
+body:has(#res:not(.hide)) .def{color:#d9d3c6}
+body:has(#res:not(.hide)) .sharedbox{background:#232848;border:0;color:#f4efe6}
+.mx{margin:0 0 14px}.mxl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.mxl .on{color:var(--ink);font-weight:700}
+.mxb{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--line) 50%,var(--k));margin:6px 0 6px}.mxb i{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-50%) translateX(0)}
+.mx p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>존재력 PQ 테스트 버전 M</h1>
+<p class="def"><b>사람은 존재하려고 한다. 이 힘의 크기가 존재력이다.</b></p>
+</div></header>
+<main class="wrap">
+<section id="intro">
+<img class="hero" src="og_m.png" alt="존재력 PQ 테스트 버전 M">
+<p class="lead">존재를 드러내려는 힘과 유지하려는 힘. 그 힘이 얼마나 크고, 어떤 모양으로 퍼져 나가는지 본다.</p>
+<p class="note">51문항 · 맞고 틀린 답은 없어. 몸이 먼저 끌리는 하나를 골라. 중간에 닫아도 고른 답은 남아.</p>
+<button class="btn main startbtn" id="start">시작하기</button>
+
+</section>
+<section id="quiz">
+<div class="bar"><i id="pg"></i></div>
+<div class="meta"><span id="part"></span></div>
+<div class="q"><h2 id="qt"></h2><p class="hint" id="hint"></p><div class="opts" id="opts"></div></div>
+<div class="nav qnav"><button class="btn" id="back">이전</button><span id="cnt" class="cnt"></span></div>
+</section>
+<section id="res" class="res hide"></section>
+<section id="end" hidden><h2 class="big2">이 테스트는 닫혔어.</h2><p>오늘 하루만 열려 있던 테스트야. 저장해 둔 결과 그림은 그대로 열려.</p></section>
+</main>
+<script>
+{
+const Q=[{"pi": 0, "p": "드러내는 힘", "q": "회의에서 내 의견이 그냥 묻혔다.", "o": [["다시 손 들고 끝까지 밀어붙인다.", "D3"], ["끝나고 결정하는 사람에게 따로 가서 말한다.", "D2"], ["친한 사람한테 아쉬움만 털어놓는다.", "D1"], ["그럴 수도 있지, 하고 잊는다.", "0"]]}, {"pi": 0, "p": "드러내는 힘", "q": "처음 가는 모임에 들어섰다.", "o": [["몇 사람과 깊게 얘기하며 내 얘기도 꺼낸다.", "D2"], ["어느새 내가 대화 한가운데 있다.", "D3"], ["묻는 말에만 답한다.", "D1"], ["조용히 있다가 일찍 나온다.", "0"]]}, {"pi": 17, "p": "힘이 퍼지는 쪽", "q": "길고 바쁜 한 주가 끝난 금요일 밤.", "o": [["사람들 만나서 떠들고 나면 다시 살아난다.", "O"], ["혼자 조용히 있어야 다시 채워진다.", "I"]]}, {"pi": 0, "p": "드러내는 힘", "q": "하고 싶은 일이 있는데 주변이 다 말린다.", "o": [["말리면 접는다.", "0"], ["몰래 조금씩 해 본다.", "D2"], ["때를 기다린다.", "D1"], ["그래도 한다. 보여 주겠다.", "D3"]]}, {"pi": 1, "p": "지키는 힘", "q": "내가 오래 해 온 방식을 새로 온 사람이 바꾸자고 한다.", "o": [["핵심만 지키고 나머지는 내준다.", "K2"], ["바꾸는 게 편하면 바꾼다.", "0"], ["일단 해 보자고 한다.", "K1"], ["안 바꾼다. 이유를 끝까지 댄다.", "K3"]]}, {"pi": 1, "p": "지키는 힘", "q": "일이 크게 틀어져 다 놓고 싶다.", "o": [["쉬었다가 다시 붙잡는다.", "K2"], ["반쯤 놓고 흐름에 맡긴다.", "K1"], ["깨끗이 접는다.", "0"], ["이를 악물고 끝까지 간다.", "K3"]]}, {"pi": 18, "p": "결정의 결", "q": "친한 친구가 누가 봐도 무리한 계획을 들고 왔다.", "o": [["안 되는 이유부터 짚어 준다.", "T"], ["그 마음이 다치지 않게 말을 고른다.", "F"]]}, {"pi": 1, "p": "지키는 힘", "q": "상대가 나를 누르려 든다.", "o": [["그냥 숙여 준다.", "0"], ["피했다가 나중에 거리를 둔다.", "K1"], ["웃으면서 한마디 비튼다.", "K2"], ["눌리지 않으려는 힘이 팍 튀어나온다.", "K3"]]}, {"pi": 2, "p": "사람 사이", "q": "팀 의견이 둘로 갈렸다.", "o": [["내 쪽으로 사람들을 설득한다.", "A"], ["서운한 사람이 없게 다독인다.", "H"], ["양쪽 얘기를 섞어 가운데 길을 낸다.", "C"]]}, {"pi": 2, "p": "사람 사이", "q": "서운한 일이 생겼다.", "o": [["말 못 하고 안에 쌓인다.", "H"], ["때를 봐서 부드럽게 꺼낸다.", "C"], ["바로 말해서 바로잡는다.", "A"]]}, {"pi": 4, "p": "생각의 폭", "q": "누가 새 사업 이야기를 꺼냈다.", "o": [["그게 10년 뒤 어디까지 갈지 상상한다.", "W"], ["돈이 얼마 들고 언제 버는지 묻는다.", "G"], ["그냥 듣는다.", "0"]]}, {"pi": 3, "p": "출구의 층", "q": "마음이 답답한 밤.", "o": [["밖에 나가 걷거나 뛰거나 차를 몬다.", "B"], ["그냥 잔다.", "0"], ["누구한테 길게 얘기하거나 글로 쏟아 낸다.", "M"]]}, {"pi": 4, "p": "생각의 폭", "q": "처음 가 보는 도시에 도착했다.", "o": [["숙소 가는 길과 밥 먹을 곳부터 찾는다.", "G"], ["이 도시가 앞으로 어떻게 바뀔지가 그려진다.", "W"], ["일단 걷는다.", "0"]]}, {"pi": 5, "p": "출구의 갈래", "q": "아무도 모르게 하나 해 봐도 된다면.", "o": [["큰 사업 하나를 벌인다.", "J"], ["작품 하나를 끝까지 완성한다.", "A"], ["이름 없이 누군가를 돕는다.", "G"], ["무대에서 노래나 랩을 한다.", "V"], ["모임 하나를 만든다.", "H"], ["이름 없이 글이나 영상을 올려 반응을 본다.", "O"]]}, {"pi": 19, "p": "흐름을 타는 법", "q": "여행을 떠난다.", "o": [["가서 끌리는 대로 다닌다.", "P"], ["어디서 뭘 할지 미리 짜 둔다.", "J"]]}, {"pi": 5, "p": "출구의 갈래", "q": "사람들이 알아봐 줬으면 하는 것.", "o": [["내 작품.", "A"], ["내 곁의 사람들.", "H"], ["몰라줘도 된다. 누가 편해졌으면 그걸로 됐다.", "G"], ["내 말과 생각.", "T"], ["내 목소리와 몸짓.", "V"], ["내 성과.", "J"]]}, {"pi": 5, "p": "출구의 갈래", "q": "한 달 동안 하나만 남겨야 한다면.", "o": [["음악과 춤.", "V"], ["일.", "J"], ["누군가를 돌보는 일.", "G"], ["글과 대화.", "T"], ["운동.", "P"], ["온라인 세상.", "O"]]}, {"pi": 6, "p": "힘이 향하는 곳", "q": "갑자기 큰돈이 생겼다.", "o": [["공부하고 배우는 데 쓴다.", "현"], ["일단 두고 세상이 어떻게 움직이나 본다.", "관"], ["필요한 만큼만 쓰고 나머진 내려놓는다.", "수"], ["하고 싶던 작품이나 만들기에 쓴다.", "창"], ["사업을 벌여 사람을 모은다.", "지"]]}, {"pi": 17, "p": "힘이 퍼지는 쪽", "q": "좋은 생각이 하나 떠올랐다.", "o": [["혼자 굴려서 다 익은 다음에 꺼낸다.", "I"], ["누군가에게 말하면서 생각이 자란다.", "O"]]}, {"pi": 6, "p": "힘이 향하는 곳", "q": "화가 났다.", "o": [["화가 어디서 왔는지 들여다본다.", "수"], ["상대 속셈부터 읽는다.", "관"], ["그 감정으로 뭔가를 만든다.", "창"], ["왜 이렇게 됐는지 이치를 따진다.", "현"], ["상황을 내 손으로 정리한다.", "지"]]}, {"pi": 6, "p": "힘이 향하는 곳", "q": "끌리는 이야기의 주인공.", "o": [["산속의 도인.", "수"], ["나라를 세운 왕.", "지"], ["길을 가르친 스승.", "현"], ["세상을 바꾼 발명가나 예술가.", "창"], ["모든 걸 꿰뚫어 본 책사.", "관"]]}, {"pi": 7, "p": "쌓였을 때", "q": "억울한 일이 몇 달째 이어진다.", "o": [["참다가 어느 날 한 번에 터진다.", "X"], ["참다가 조용히 관계를 끊는다.", "Q"], ["어딘가 몸이 아파 온다.", "Y"], ["그때그때 바로 말한다.", "I"], ["어느 순간 아무 느낌이 안 든다.", "F"]]}, {"pi": 18, "p": "결정의 결", "q": "둘 중 하나를 골라야 하는데 결정이 안 된다.", "o": [["마음이 더 가는 쪽을 고른다.", "F"], ["따져 보고 더 맞는 쪽을 고른다.", "T"]]}, {"pi": 7, "p": "쌓였을 때", "q": "가까운 사람이 자꾸 선을 넘는다.", "o": [["매번 선을 짚는다.", "I"], ["쌓였다가 크게 한 번 터진다.", "X"], ["그 사람만 보면 몸이 굳는다.", "Y"], ["마음이 식어 버린다.", "F"], ["다시는 안 본다.", "Q"]]}, {"pi": 8, "p": "출구를 여는 열쇠", "q": "막혀 있던 시기가 풀린 계기.", "o": [["사는 곳이나 일터가 바뀌어서.", "N"], ["어떤 모임이나 문화에 들어가서.", "C"], ["혼자 뭔가를 시작해서.", "S"], ["맞는 사람을 만나서.", "R"]]}, {"pi": 9, "p": "출구의 수", "q": "빠져드는 것.", "o": [["그때그때 다르다.", "0"], ["하나에 끝까지 빠진다.", "U"], ["여러 개를 돌아가며 한다.", "E"]]}, {"pi": 4, "p": "생각의 폭", "q": "영화를 보고 나왔다.", "o": [["재밌었다, 끝.", "0"], ["숨은 뜻과 다른 결말이 떠오른다.", "W"], ["장면과 배우 연기가 생생히 남는다.", "G"]]}, {"pi": 10, "p": "요즘의 나", "q": "요즘 하루를 마치면.", "o": [["오늘도 힘이 잘 실렸다.", "발"], ["별것 아닌 일에 욱하거나 확 가라앉아 있다.", "압"], ["하고 싶은 게 있는데 아직 안 꺼냈다는 생각이 든다.", "잠"]]}, {"pi": 10, "p": "요즘의 나", "q": "요즘 드는 느낌.", "o": [["이제 터질 때가 됐다.", "압"], ["언젠가 할 거다.", "잠"], ["지금이 그때다.", "발"]]}, {"pi": 11, "p": "남의 영향", "q": "친구들이 다 좋다고 하는 물건이 있다.", "o": [["나도 갖고 싶어진다.", "S2"], ["한번 찾아본다.", "S1"], ["내가 필요할 때 산다.", "S0"]]}, {"pi": 19, "p": "흐름을 타는 법", "q": "마감이 2주 남은 일이 있다.", "o": [["미리 나눠서 조금씩 끝내 둔다.", "J"], ["마지막에 몰아서 할 때 힘이 붙는다.", "P"]]}, {"pi": 11, "p": "남의 영향", "q": "기운이 센 사람과 하루를 같이 보냈다.", "o": [["조금 지친다.", "S1"], ["별 영향이 없다.", "S0"], ["그 사람 말투와 기분이 나한테 옮아 있다.", "S2"]]}, {"pi": 12, "p": "견디는 힘", "q": "석 달째 매일 연습하는데 실력이 늘지 않는다.", "o": [["그래도 같은 시간에 계속 나간다.", "E3"], ["방법을 바꿔서 조금 더 해 본다.", "E2"], ["쉬엄쉬엄 가끔 한다.", "E1"], ["나랑 안 맞는다 싶어 그만둔다.", "0"], ["늘든 안 늘든 별 신경 안 쓰고 그냥 한다.", "E3"]]}, {"pi": 12, "p": "견디는 힘", "q": "몇 달째 힘든 일이 겹쳐 몸도 마음도 지쳤다.", "o": [["하던 걸 잠깐 내려놓는다.", "E1"], ["다 그만두고 쉰다.", "0"], ["아무한테도 티 안 내고 하던 일을 계속한다.", "E3"], ["가까운 사람한테만 털어놓고 계속한다.", "E2"], ["몸은 지쳐도 마음은 별로 흔들리지 않는다.", "E3"]]}, {"pi": 17, "p": "힘이 퍼지는 쪽", "q": "처음 보는 사람이 많은 자리에서 두 시간을 보냈다.", "o": [["시간 가는 줄 몰랐고, 오히려 기운이 올라 있다.", "O"], ["재미는 있었는데 집에 오니 기운이 빠져 있다.", "I"]]}, {"pi": 13, "p": "방패", "q": "선배가 \"다들 네가 틀렸대\" 하며 계속 몰아붙인다. 무슨 말인지는 다 알아들었다.", "o": [["맞나 싶어 흔들리다가 따라간다.", "B1"], ["\"알겠어요. 그래도 저는 이렇게 할게요\" 한다.", "B3"], ["내가 틀렸구나 하고 바로 바꾼다.", "0"], ["받을 건 받고 핵심은 안 바꾼다.", "B2"]]}, {"pi": 13, "p": "방패", "q": "모임에서 모두가 한쪽으로 몰아가는데 나는 생각이 다르다.", "o": [["분위기에 맞춰 같은 쪽에 선다.", "0"], ["속으로만 다르게 생각한다.", "B1"], ["다른 생각이라고 말하고 내 쪽에 선다.", "B3"], ["말은 안 해도 그쪽에 표는 안 준다.", "B2"]]}, {"pi": 14, "p": "들이대는 힘", "q": "처음 가는 모임, 분위기가 나와 많이 다르다.", "o": [["처음부터 \"나는 원래 이래\" 하고 내 색을 먼저 보여 준다.", "F"], ["일단 분위기에 맞춰 본다.", "0"], ["내 방식대로 하면서 저쪽이 맞춰 오길 기다린다.", "F"], ["조용히 지켜본다.", "0"]]}, {"pi": 18, "p": "결정의 결", "q": "일이 틀어져서 누구 책임인지 얘기가 나왔다.", "o": [["무엇이 어디서 틀어졌는지부터 가린다.", "T"], ["상한 사람이 없는지부터 살핀다.", "F"]]}, {"pi": 14, "p": "들이대는 힘", "q": "부딪힘이 시작되려 한다.", "o": [["\"이건 절대 안 물러나\" 하고 선부터 긋는다.", "F"], ["상대 말부터 들어 본다.", "0"], ["말보다 눈빛과 목소리로 기를 먼저 세운다.", "F"], ["그냥 넘어간다.", "0"]]}, {"pi": 14, "p": "들이대는 힘", "q": "내 생각과 다른 말이 오갈 게 뻔한 자리에 간다.", "o": [["들어가자마자 내 입장부터 못 박는다.", "F"], ["들어 보고 정한다.", "0"], ["\"난 안 바뀌니까 설득하지 마\" 하고 먼저 말해 둔다.", "F"], ["그 자리를 피한다.", "0"]]}, {"pi": 15, "p": "힘이 나가는 방향", "q": "한 해 동안 딱 하나가 이뤄진다면.", "o": [["먹고사는 걱정이 없어진다.", "생존"], ["세운 목표를 끝까지 이룬다.", "성공"], ["사람들이 내 진가를 알아본다.", "인정"], ["내가 판을 움직이는 자리에 선다.", "권력"]]}, {"pi": 4, "p": "생각의 폭", "q": "앞날을 생각하면.", "o": [["다음 달에 할 일이 먼저 떠오른다.", "G"], ["별로 생각하지 않는다.", "0"], ["여러 갈래의 그림이 한꺼번에 떠오른다.", "W"]]}, {"pi": 15, "p": "힘이 나가는 방향", "q": "가장 오래 기억에 남는 순간.", "o": [["아무도 안 한 걸 처음 만들어 냈을 때.", "창조"], ["라이벌을 이겼을 때.", "경쟁"], ["내가 한 게 오래 남겠다 싶었을 때.", "영원"], ["내 마음을 똑바로 들여다봤을 때.", "수행"]]}, {"pi": 15, "p": "힘이 나가는 방향", "q": "요즘 머릿속을 가장 많이 차지하는 것.", "o": [["돈과 건강, 내 자리가 안전한지.", "생존"], ["누가 나를 어떻게 보는지.", "인정"], ["새로 만들고 싶은 것.", "창조"], ["나보다 앞서 있는 사람.", "경쟁"]]}, {"pi": 15, "p": "힘이 나가는 방향", "q": "일을 하나 끝냈을 때 가장 크게 오는 것.", "o": [["해냈다는 느낌.", "성공"], ["내 영향이 넓어졌다는 느낌.", "권력"], ["이게 남겠다는 느낌.", "영원"], ["나를 하나 더 알게 됐다는 느낌.", "수행"]]}, {"pi": 19, "p": "흐름을 타는 법", "q": "주말 약속이 갑자기 취소됐다.", "o": [["비워 두고 그때그때 정한다.", "P"], ["다른 계획을 바로 다시 짠다.", "J"]]}, {"pi": 16, "p": "내려놓는 힘", "q": "오래 붙잡아 온 고집 때문에 내가 지쳐 있다는 걸 알았다.", "o": [["그래도 끝까지 간다. 여기서 놓으면 내가 아니다.", "0"], ["알아챈 순간 내려놓는다. 놓고 나니 편하다.", "L"], ["반쯤 놓고 반쯤 쥔다.", "0"], ["지친 줄도 모르고 계속 간다.", "0"]]}, {"pi": 16, "p": "내려놓는 힘", "q": "지기 싫어서 시작한 다툼이 몇 달째다.", "o": [["이길 때까지 간다.", "0"], ["이 다툼이 나를 갉아먹고 있다 싶으면 그냥 둔다.", "L"], ["누가 말려 줄 때까지 버틴다.", "0"], ["마주치지 않게 피해 다닌다.", "0"]]}, {"pi": 17, "p": "힘이 퍼지는 쪽", "q": "속상한 일이 생겼다.", "o": [["혼자 곱씹고 정리돼야 풀린다.", "I"], ["누구한테든 털어놓아야 풀린다.", "O"]]}, {"pi": 16, "p": "내려놓는 힘", "q": "인정받으려고 애쓰다 지쳤다.", "o": [["더 크게 보여 준다.", "0"], ["다른 곳에서 알아봐 줄 사람을 찾는다.", "0"], ["애쓴다는 건 내 것이 아니라는 뜻이구나 하고 손을 뗀다.", "L"], ["서운한 채로 버틴다.", "0"]]}];
+
+const KEY="pq-m-answers-v1";
+let A=[],cur=0;
+try{A=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){A=[]}
+const hot=window.claude?.hot;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){};hot?.snapshot?.(()=>({A,cur}))};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NOW=10;
+function show(){
+  if(cur>=Q.length){result();return}
+  const q=Q[cur];
+  $("quiz").classList.remove("hide");$("res").classList.add("hide");
+  $("pg").style.width=(cur/Q.length*100)+"%";
+  $("part").textContent="";
+  $("cnt").textContent=(cur+1)+" / "+Q.length;
+  $("qt").textContent=(cur+1)+". "+q.q;
+  $("hint").textContent=q.pi===NOW?"이 부분만 요즘의 나로 골라.":"평생의 나로 골라.";
+  $("opts").innerHTML=q.o.map((o,i)=>`<button data-i="${i}" class="${A[cur]===i?"on":""}">${esc(o[0])}</button>`).join("");
+  $("back").disabled=cur===0;
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;A[cur]=+b.dataset.i;cur++;save();show();window.scrollTo({top:0})});
+$("back").addEventListener("click",()=>{if(cur>0){cur--;save();show()}});
+
+
+const MAP={form:{A:"지배형",C:"조화형",H:"수용형"},type:{지:"지배자",창:"창조자",현:"현자",관:"관찰자",수:"수행자"},
+ st:{잠:"잠재",압:"압력",발:"발현"},layer:{M:"정신",B:"몸·행동"},think:{W:"넓게 뻗음",G:"손에 잡힘"},
+ gate:{T:"말과 글",V:"소리와 몸짓",A:"만들기",P:"몸과 속도",J:"일과 성취",O:"화면 속 세상",H:"사람과 모임",G:"남을 돕는 일"},
+ pile:{I:"바로 낸다",X:"쌓였다 터진다",Q:"끊고 나간다",F:"스위치가 꺼진다",Y:"몸으로 간다"},
+ key:{R:"맞는 사람",S:"혼자",C:"모임과 문화",N:"새 판과 장소"},num:{E:"여러 갈래",U:"한 곳으로 몰림"}};
+const PART2KEY={2:"form",3:"layer",4:"think",5:"gate",6:"type",7:"pile",8:"key",9:"num",10:"st"};
+const STG=[[0,69,"잔잔한 물결","#c9d9e2"],[70,89,"번지는 물결","#adc7d6"],[90,110,"드러나는 물결","#91b4c9"],[111,134,"밀려오는 물결","#7299b3"],[135,164,"큰 파도","#557f9c"],[165,200,"바다","#3a6482"]];
+const stageOf=v=>STG.find(s=>v<=s[1])[2];
+const gauge7=v=>`<div class="g7"><span class="mark" style="left:${Math.max(0,Math.min(100,v/200*100))}%">${v}</span>${STG.map(s=>`<div style="flex:${s[1]-s[0]+1};background:${s[3]}" class="${stageOf(v)===s[2]?"on":""}"></div>`).join("")}</div><div class="g7l">${STG.map(s=>`<span style="flex:1;border-top:4px solid ${s[3]}" class="${stageOf(v)===s[2]?"on":""}">${s[2].replace(" ","<br>")}<br><em>${s[0]}~${s[1]}</em></span>`).join("")}</div>`;
+const LK={
+"form:조화형":[["form","지배형",.15],["form","수용형",.15],["gate","사람과 모임",.3]],
+"form:지배형":[["type","지배자",.3]],
+"form:수용형":[["gate","남을 돕는 일",.3]],
+"type:지배자":[["form","지배형",.3],["dir","권력",.4],["type","창조자",.25]],
+"type:창조자":[["dir","창조",.4],["gate","만들기",.3],["type","지배자",.25]],
+"type:현자":[["type","수행자",.3],["layer","정신",.3],["gate","말과 글",.3]],
+"type:관찰자":[["type","현자",.3],["think","넓게 뻗음",.3],["key","혼자",.3]],
+"type:수행자":[["type","관찰자",.3],["dir","수행",.4],["key","혼자",.3]],
+"gate:말과 글":[["gate","화면 속 세상",.3],["layer","정신",.5],["type","현자",.3]],
+"gate:소리와 몸짓":[["gate","몸과 속도",.4],["layer","몸·행동",.5],["dir","인정",.3]],
+"gate:만들기":[["gate","일과 성취",.3],["think","손에 잡힘",.2],["type","창조자",.5],["dir","창조",.3]],
+"gate:몸과 속도":[["gate","소리와 몸짓",.3],["layer","몸·행동",.5]],
+"gate:일과 성취":[["gate","만들기",.3],["think","손에 잡힘",.2],["type","지배자",.3],["dir","성공",.5]],
+"gate:화면 속 세상":[["gate","말과 글",.3],["layer","정신",.3],["key","혼자",.3],["type","관찰자",.3]],
+"gate:사람과 모임":[["gate","남을 돕는 일",.3],["key","모임과 문화",.4],["form","조화형",.3]],
+"gate:남을 돕는 일":[["gate","사람과 모임",.3],["form","수용형",.3],["type","수행자",.3]],
+"pile:쌓였다 터진다":[["pile","끊고 나간다",.2]],
+"pile:끊고 나간다":[["pile","쌓였다 터진다",.2]],
+"pile:스위치가 꺼진다":[["pile","몸으로 간다",.2]],
+"pile:몸으로 간다":[["pile","스위치가 꺼진다",.2],["form","수용형",.2]],
+"pile:바로 낸다":[["form","지배형",.2]],
+"key:맞는 사람":[["key","모임과 문화",.3],["form","수용형",.2]],
+"key:모임과 문화":[["key","맞는 사람",.3],["gate","사람과 모임",.3],["form","조화형",.2]],
+"key:혼자":[],
+"key:새 판과 장소":[["think","넓게 뻗음",.2]],
+"st:압력":[["st","잠재",.3],["st","발현",.3]],
+"st:잠재":[["st","압력",.3]],
+"layer:정신":[["gate","말과 글",.3]],
+"layer:몸·행동":[["gate","몸과 속도",.3]],
+"think:넓게 뻗음":[["num","여러 갈래",.2],["type","관찰자",.2]],
+"think:손에 잡힘":[["num","한 곳으로 몰림",.2]],
+"dir:성공":[["dir","경쟁",.3],["gate","일과 성취",.3]],
+"dir:경쟁":[["dir","인정",.3],["dir","권력",.3]],
+"dir:권력":[["dir","성공",.3],["type","지배자",.4],["form","지배형",.3]],
+"dir:인정":[],
+"dir:창조":[["dir","영원",.3],["type","창조자",.4]],
+"dir:영원":[["dir","창조",.3],["type","현자",.3]],
+"dir:수행":[["type","수행자",.4]],
+"dir:생존":[]};
+const DIRS=["생존","성공","인정","권력","창조","경쟁","영원","수행"];
+function catOf(q,c){if(!c||c==="0")return null;if(q.pi===15)return["dir",c];const k=PART2KEY[q.pi];return k&&MAP[k][c]?[k,MAP[k][c]]:null}
+function contrib(q,c){const a=catOf(q,c);if(!a)return[];return[[a[0],a[1],1],...(LK[a[0]+":"+a[1]]||[])]}
+const MXW=(()=>{const m={};Q.forEach(q=>{const best={};q.o.forEach(o=>contrib(q,o[1]).forEach(([k,v,w])=>{const id=k+":"+v;best[id]=Math.max(best[id]||0,w)}));for(const id in best)m[id]=(m[id]||0)+best[id]});return m})();
+function wscore(r){const raw={};Q.forEach((q,i)=>{const o=q.o[A[i]];if(!o)return;contrib(q,o[1]).forEach(([k,v,w])=>{const id=k+":"+v;raw[id]=(raw[id]||0)+w})});
+ r.dir=Object.fromEntries(DIRS.map(d=>[d,0]));for(const k in MAP)r[k]=Object.fromEntries(Object.values(MAP[k]).map(v=>[v,0]));
+ for(const id in MXW){const [k,v]=id.split(":");if(r[k]&&v in r[k])r[k][v]=Math.round((raw[id]||0)/MXW[id]*100)}}
+
+function score(){
+  const r={_seq:{},mb:{O:0,I:0,T:0,F:0,J:0,P:0},D:0,K:0,S:0,E:0,B:0,F:0,L:0,dir:{"생존":0,"성공":0,"인정":0,"권력":0,"창조":0,"경쟁":0,"영원":0,"수행":0}};
+  for(const k in MAP)r[k]=Object.fromEntries(Object.values(MAP[k]).map(v=>[v,0]));
+  Q.forEach((q,i)=>{const c=q.o[A[i]]?.[1];if(!c||c==="0")return;
+    if(q.pi===0)r.D+=+c[1];else if(q.pi===1)r.K+=+c[1];else if(q.pi===11)r.S+=+c[1];else if(q.pi===12)r.E+=+c[1];else if(q.pi===13)r.B+=+c[1];else if(q.pi===14)r.F++;else if(q.pi===16)r.L++;else if(q.pi===15)r.dir[c]++;else if(q.pi>=17)r.mb[c]++;
+    else{const k=PART2KEY[q.pi];r[k][MAP[k][c]]++;(r._seq[k]=r._seq[k]||[]).push(MAP[k][c])}});
+  {const F={"0": 2.3333333333333335, "1": 2.3333333333333335, "2": 4.0, "3": 6.0, "4": 6.0, "5": 2.3333333333333335, "6": 3.3333333333333335, "7": 3.0, "8": 4.0, "9": 4.0, "10": 2.0, "11": 2.0, "12": 2.0, "13": 2.0, "14": 1.0, "15": 1.5, "16": 1.0};r.D*=F[0];r.K*=F[1];r.E*=F[12];r.B*=F[13];r.S*=F[11];r.F*=F[14];r.L*=F[16];for(const k in r.dir)r.dir[k]*=F[15];for(const p in PART2KEY){const k=PART2KEY[p];for(const x in r[k])r[k][x]*=F[p]}}
+  wscore(r);
+  return fin(r);
+}
+function fin(r){
+  r.KK=Math.round((r.K+r.E+r.B)*21/45);r.PQ=r.D+r.KK;{const M=21.56;r.LV=Math.round(r.PQ<=M?r.PQ/M*100:100+(r.PQ-M)/(42-M)*100);}
+  r.wave=stageOf(r.LV);
+  const d=r.D-r.KK;r.shape=d>=4?"드러냄 쪽":d<=-4?"지킴 쪽":"맞물림";
+  const top=o=>{const s=Object.entries(o).sort((a,b)=>b[1]-a[1]);return s[0][1]===s[1][1]?[s[0][0],s[1][0]]:[s[0][0]]};
+  for(const k of["form","type","st","gate","pile","key"]){const t=top(r[k]);if(t.length>1){const sq=(r._seq[k]||[]).filter(x=>t.includes(x));r["t_"+k]=[sq.length?sq[sq.length-1]:t[0]]}else r["t_"+k]=t}
+  for(const k of["layer","think","key","num","pile"])Object.defineProperty(r[k],"__weak",{value:true});
+  const cmp=(a,b,x,y,z)=>a>b?x:b>a?y:z;
+  r.t_layer=cmp(r.layer["정신"],r.layer["몸·행동"],"정신 쪽","몸·행동 쪽","두 층을 오감");
+  r.t_think=cmp(r.think["넓게 뻗음"],r.think["손에 잡힘"],"넓게 뻗는 생각","손에 잡히는 생각","넓혔다 좁혔다 하는 생각");
+  r.t_num=cmp(r.num["여러 갈래"],r.num["한 곳으로 몰림"],"여러 갈래","한 곳으로 몰림","때에 따라");
+  r.inf=r.S<=2?"영향을 덜 받는 쪽":r.S<=5?"가운데":"영향을 잘 받는 쪽";
+  {const ds=Object.entries(r.dir).sort((a,b)=>b[1]-a[1]);r.t_dir=ds.filter(([k,v])=>v>0&&v>=ds[2][1]).slice(0,3).map(x=>x[0]);if(!r.t_dir.length)r.t_dir=[ds[0][0]];}
+  r.tE=r.E>=9?"오래 견딤":r.E>=5?"가운데":"짧게 견딤";r.tB=r.B>=9?"단단한 방패":r.B>=5?"고르는 방패":"열린 문";
+  const tb=k=>{const t=r["t_"+k];if(t.length<2)return t[0];const sq=(r._seq[k]||[]).filter(x=>t.includes(x));return sq.length?sq[sq.length-1]:t[0]};
+  r.f1=tb("form");r.t1=tb("type");r.side=r.D/10.5>=r.KK/11.06?"드러내는":"지키는";r.n30=r.side+" "+r.f1+" "+r.t1;r.T30=T30[r.n30];
+  return r;
+}
+const T={
+ wave:{"고요한 샘":"힘이 깊은 곳에 고여 있다. 밖으로 드러나는 일이 적고, 끌림도 밀림도 거의 일으키지 않는다. 한 자리를 오래 지키고, 가까운 몇 사람에게 조용히 스며든다. 출구가 작고 깊어서, 그 하나가 열리면 오래 흐른다.","번지는 물결":"힘이 천천히 번진다. 크게 드러내지 않아도 곁에 있는 사람에게 조금씩 닿는다. 맞는 자리에 오래 머물수록 영향이 넓어지고, 판이 흔들려도 쉽게 휩쓸리지 않는다.","밀려오는 물결":"힘이 밀려온다. 판에 들어서면 존재가 느껴지고, 사람들이 내 쪽으로 기운다. 맞는 판에서는 흐름을 이끌고, 안 맞는 판에서는 부딪힘이 먼저 생긴다. 출구가 막히면 압력이 빨리 찬다.","바다":"힘이 바다처럼 넓고 깊다. 태양이 지구를 끌고 돌듯, 곁에 있는 사람과 판이 이 힘의 흐름 안에서 움직인다. 끌어당기는 만큼 부딪힘도 크고, 존경과 비난을 함께 받는 양날의 검이 가장 크게 드러나는 자리다. 출구가 열리면 세상에 길을 내고, 막히면 그만큼 크게 고인다.","잔잔한 물결":"힘이 조용히 흐른다. 끌림도 밀림도 잔잔하고, 운이 바뀌어도 흔들림의 폭이 작다. 자기 자리를 오래 지키는 형태로 나타나기 쉽다.","드러나는 물결":"상황 따라 끌리고 밀린다. 맞는 판을 만나면 크게 드러나고, 안 맞는 판에서는 고집이나 짜증으로 새어 나온다. 세상의 가운데에 있는 세기다.","큰 파도":"중간이 없다. 사람을 끌어당기고 동시에 부딪힌다. 눌릴 때 세게 눌리고, 펼치는 운이 오면 크게 펼친다. 센 존재력은 팔자가 센 삶이 되거나, 도(道)가 된다. 존재력은 양날의 검이라, 센 만큼 존경도 비난도 함께 받는다. 살아서 받는 비난과 나중에 받는 인정은 같은 힘의 두 얼굴이다."},
+ shape:{"드러냄 쪽":"밖으로 뻗는 힘이 앞선다. 새 판을 벌이고 사람을 모으는 데 힘이 먼저 간다.","지킴 쪽":"버티고, 견디고, 막아 내는 힘이 앞선다. 힘이 밖으로 뻗지 않고 안으로 들어가 있어서 남들이 잘 몰라보지만, 고집과 끈기와 참을성으로 크기가 드러난다.","맞물림":"드러내는 힘과 지키는 힘이 함께 간다. 벌인 것을 지키고, 지킨 것을 다시 드러낸다."},
+ form:{"지배형":"상대를 내 쪽으로 끌어온다. 정답·증명·가르침·이끎의 형태. 판을 움직이고, 공명을 못 할 때 외로움이 남는다.","조화형":"힘과 힘 사이에 길을 낸다. 부딪힘을 줄이고, 내 것을 드러낼 때를 놓치면 내 자리가 흐려진다.","수용형":"상대를 품고 받아 낸다. 깊게 이어지고, 쌓인 게 몸이나 마음의 아픔으로 나올 수 있다."},
+ type:{"지배자":"세상의 구조와 흐름을 쥐고 주도한다.","창조자":"아무도 안 만든 자기 세계를 만든다.","현자":"이치와 진리를 깨닫고 남긴다.","관찰자":"한 발 떨어져 세상과 사람을 본다.","수행자":"욕망에서 물러나 존재의 바탕에 닿는다."},
+ layer:{"정신 쪽":"존재력이 생각·말·상상으로 흘러간다. 이해받거나 이해시킬 때 뻥 뚫리고, 부딪혀도 말과 생각 안에서 오가는 일이 많다.","몸·행동 쪽":"존재력이 몸과 행동으로 흘러간다. 움직이면 풀리고, 정신으로 흘려보낼 길이 좁을 땐 부딪힘이 행동으로 커지기 쉽다.","두 층을 오감":"정신과 몸 두 길을 모두 쓴다. 한쪽이 막히면 다른 쪽으로 흐른다."},
+ gate:{"말과 글":"생각을 말과 글로 내보낼 때 힘이 흐른다.","소리와 몸짓":"노래·춤·랩처럼 소리와 몸짓으로 터질 때 힘이 흐른다. 눌린 사람들이 함께 만든 문화의 출구와 가깝다.","만들기":"손으로, 머리로 무언가를 만들어 낼 때 힘이 흐른다.","몸과 속도":"몸을 쓰고, 땀 흘리고, 속도를 낼 때 힘이 흐른다.","일과 성취":"목표를 세우고 해내는 데서 힘이 흐른다.","화면 속 세상":"게임·영상·온라인처럼 화면 너머에서 힘이 흐른다. 이름을 감춘 출구도 여기에 든다.","남을 돕는 일":"보이지 않아도 남에게 닿을 때 힘이 흐른다. 아무도 몰라도 그 존재는 영향을 끼친다. 봉사나 숨은 기부로 존재력이 터지고, 남을 편하게 하면 내 마음이 편해진다. 그 평온이 출구다.","사람과 모임":"사람을 모으고 어울리는 데서 힘이 흐른다."},
+ num:{"여러 갈래":"출구가 여러 개라 하나가 막혀도 다른 데로 흐른다. 힘이 흩어져 한 곳에서 크게 드러나는 일은 적다.","한 곳으로 몰림":"출구가 하나로 좁혀져 거기에 힘이 다 몰린다. 그 한 곳에서 크게 드러나고, 그곳이 닫히면 허함이 크게 온다.","때에 따라":"때에 따라 넓게도 좁게도 흐른다."},
+ pile:{"바로 낸다":"쌓아 두지 않고 그때그때 낸다. 작은 부딪힘이 잦고, 크게 터지는 일은 적다.","쌓였다 터진다":"안으로 쌓이다가 선을 넘으면 한 번에 터진다. 오래 참은 만큼 터지는 폭이 크다.","끊고 나간다":"쌓이다가 선을 넘으면 판을 끊고 나간다. 다시는 안 보거나, 통째로 떠난다.","스위치가 꺼진다":"쌓이다가 어느 순간 꺼진다. 아무 느낌이 없고, 하고 싶은 마음도 잠든다.","몸으로 간다":"쌓인 게 몸으로 내려간다. 잠·소화·두통·몸살처럼 몸이 먼저 신호를 낸다."},
+ key:{"맞는 사람":"출구는 맞는 사람이 들어올 때 열린다. 이해해 주고 이해시켜 주는 상대를 만나면 막힌 게 뻥 뚫린다.","혼자":"출구는 혼자 몰입할 때 열린다. 스스로 곱씹고 깨달으며 흐른다.","모임과 문화":"출구는 같은 걸 좋아하는 무리와 문화 속에서 열린다. 눌린 사람들이 함께 만든 길로 힘이 흐른다.","새 판과 장소":"출구는 판이 바뀔 때 열린다. 사는 곳, 일터, 나라가 바뀌면 막힌 게 풀린다."},
+ st:{"잠재":"힘이 안에 있고 출구를 기다린다.","압력":"막혀서 차오르는 중. 다른 출구로 새기 쉬운 때.","발현":"힘이 지금 밖으로 나간다. 끌림과 함께 질투·부딪힘도 같이 커진다."},
+ think:{"넓게 뻗는 생각":"눈앞에 없는 것까지 그려 본다. 앞날, 숨은 뜻, 다른 갈래가 한꺼번에 떠오른다.","손에 잡히는 생각":"눈앞의 것, 지금 할 일, 실제로 되는 것에 시야가 붙어 있다.","넓혔다 좁혔다 하는 생각":"그때그때 시야를 넓혔다 좁혔다 한다."},
+ inf:{"영향을 덜 받는 쪽":"주변이 어떻든 자기 흐름대로 간다. 남에게 물들기보다 주변을 자기 주파수로 물들인다.","가운데":"상대와 때에 따라 물들기도 하고 버티기도 한다.","영향을 잘 받는 쪽":"옆 사람의 기분과 말에 쉽게 물든다. 누구 곁에 있느냐에 따라 내 모양이 바뀐다."},
+ endure:{"오래 견딤":"아파도, 고통스러워도, 결과가 늦어도 오래 참는다. 또는 남들이 힘들어할 일이 아무렇지 않다. 꾹 참는 것도, 아무렇지 않은 것도 존재력이 센 것이다. 힘이 안으로 들어가 있어서 남들이 잘 몰라볼 뿐이다.","가운데":"견딜 만한 데서는 견디고, 아니다 싶으면 내려놓는다. 참는 길이를 상황을 보며 정한다.","짧게 견딤":"오래 참기보다 금방 다른 길로 옮겨 간다. 존재를 지키는 힘이 견디는 쪽보다 다른 쪽에 실려 있다."},
+ shield:{"단단한 방패":"남이 이래라저래라 해도 다 알아듣고 나서 자기 길로 간다. 남의 존재력이 밀려와도 밀려나지 않는다. 사람을 오래 만나면 방패를 들고 있던 만큼 지친다.","고르는 방패":"받을 건 받고 막을 건 막는다. 상대와 때에 따라 방패의 두께가 바뀐다.","열린 문":"남의 뜻이 쉽게 들어온다. 센 사람 곁에서는 그 사람 뜻이 내 뜻처럼 된다. 맞는 사람을 만나면 그만큼 크게 받아들인다."},
+ sa:["고집을 먼저 내밀지 않는다. 상황을 보고 나서 버틸지 말지를 정한다. 지키는 힘이 안에 있다가 필요할 때 나온다.", "꼭 지켜야 할 자리에서만 고집을 먼저 내민다. 평소엔 맞춰 가다가, 그 자리에서는 시작부터 선을 긋는다.", "흔들리지 않겠다는 고집을 먼저 들이민다. 말보다 기운이 먼저 들어가서, 상대는 시작부터 내 선을 느낀다. 그 선이 판을 빨리 정리하기도 하고, 부딪힘을 먼저 부르기도 한다.", "어디서든 흔들리지 않겠다는 고집을 먼저 들이민다. 들어서는 순간 기운으로 선을 긋는다. 지키는 힘이 밖으로 먼저 나온 모양이라, 맞는 판에서는 사람들이 그 선을 기준으로 모이고, 안 맞는 판에서는 첫 만남부터 부딪힌다."],
+ dir:{"생존":"살아남으려는 힘. 먹고살 기반과 안전을 먼저 챙긴다.","성공":"목표를 이루려는 힘. 해냈다는 느낌에서 힘이 난다.","인정":"알아봐 주길 바라는 힘. 사람의 시선 쪽으로 출구가 나 있다.","권력":"영향력을 넓히려는 힘. 판을 짜고 사람을 움직일 때 힘이 난다.","창조":"새로운 것을 만들어 내려는 힘.","경쟁":"남을 넘어 나를 증명하려는 힘.","영원":"자기 흔적을 남기려는 힘. 오래가는 것에 마음이 간다.","수행":"자기 존재와 욕망을 지켜보려는 힘."},
+ stdir:{"잠재":"그 방향의 힘이 안에 있고, 아직 출구를 기다리는 중이야. 펼치는 운이 오면 이쪽으로 나올 거야.","압력":"그 방향이 지금 막혀서 차오르는 중이야. 다른 출구로 새기 쉬운 때야.","발현":"그 방향으로 지금 힘이 나가고 있어. 펼치는 운 위에 있는 장면이야."}
+};
+const JOBS={
+"지배자":{"지배형":["창업가·대표","정치인","영업 총괄","현장 소장·지휘관"],"조화형":["협상가","프로젝트 매니저","단체·협회 대표","중개인(부동산·M&A)"],"수용형":["병원·요양원 운영","학교·학원 운영","사회적기업 대표","사람을 먹이는 가게 사장"]},
+"창조자":{"지배형":["영화감독","브랜드 디렉터","건축가","게임 디렉터"],"조화형":["프로듀서","공간·인테리어 디자이너","편집자","행사·콘텐츠 기획자"],"수용형":["작가","작곡가·싱어송라이터","일러스트레이터","웹툰 작가"]},
+"현자":{"지배형":["강사·교수","교육 채널 운영자","종교·수련 단체 지도자","컨설턴트"],"조화형":["상담가","코치","중재자","사주·명리 상담가"],"수용형":["심리상담사","인문·철학 작가","영성 안내자","교사"]},
+"관찰자":{"지배형":["투자자·트레이더","전략 기획","수사관·탐정","비평가"],"조화형":["기자·PD","데이터 분석가","연구원","인사 담당"],"수용형":["사진가","다큐멘터리 작가","심리 평가사","기록가·아키비스트"]},
+"수행자":{"지배형":["무술·요가 사범","탐험가·산악인","명상 센터 운영","운동 코치"],"조화형":["명상·다도 지도자","한의사","조경가·정원사","사회복지사"],"수용형":["몸 치유사·마사지사","호스피스 돌봄","수도자","농부·장인"]}};
+const GJOBS={"말과 글":["작가","기자","강사","상담가","카피라이터"],"소리와 몸짓":["가수·래퍼","배우","댄서","MC·진행자","보컬 트레이너"],"만들기":["디자이너","요리사","목수·공예가","개발자","메이커"],"몸과 속도":["운동선수","트레이너","라이더·드라이버","소방관·구조대","여행 가이드"],"일과 성취":["사업가","영업","금융","건설 관리","프로젝트 매니저"],"남을 돕는 일":["사회복지사","간호사·요양보호사","봉사단체 활동가","상담가","후원·나눔 일"],"화면 속 세상":["유튜버·스트리머","게임 개발","영상 편집","커뮤니티 운영","온라인 마케터"],"사람과 모임":["모임 운영자","이벤트 기획","서비스업 사장","코디네이터","호스트"]};
+const first=a=>a[0], name=a=>a.join("·");
+const ART={"판을 세우는 왕": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><rect x=\"22\" y=\"80\" width=\"76\" height=\"12\" rx=\"3\" fill=\"#3a4070\"/><path d=\"M36 70 L36 44 L48 56 L60 36 L72 56 L84 44 L84 70Z\" fill=\"#e07a3f\"/><rect x=\"36\" y=\"70\" width=\"48\" height=\"8\" fill=\"#e07a3f\"/><circle cx=\"60\" cy=\"34\" r=\"4\" fill=\"#f4efe6\"/></svg>", "성을 지키는 영주": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M28 96 V56 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 V96Z\" fill=\"#e07a3f\"/><rect x=\"54\" y=\"74\" width=\"12\" height=\"22\" rx=\"6\" fill=\"#23284a\"/><path d=\"M60 48 V26\" stroke=\"#f4efe6\" stroke-width=\"3\"/><path d=\"M60 26 L76 31 L60 36Z\" fill=\"#f4efe6\"/></svg>", "판을 엮는 설계자": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><line x1=\"30\" y1=\"40\" x2=\"60\" y2=\"60\" stroke=\"#8a90b8\" stroke-width=\"2.5\"/><line x1=\"90\" y1=\"40\" x2=\"60\" y2=\"60\" stroke=\"#8a90b8\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"80\" x2=\"60\" y2=\"60\" stroke=\"#8a90b8\" stroke-width=\"2.5\"/><line x1=\"90\" y1=\"80\" x2=\"60\" y2=\"60\" stroke=\"#8a90b8\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"40\" x2=\"90\" y2=\"40\" stroke=\"#8a90b8\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"80\" x2=\"90\" y2=\"80\" stroke=\"#8a90b8\" stroke-width=\"2.5\"/><circle cx=\"30\" cy=\"40\" r=\"7\" fill=\"#f4efe6\"/><circle cx=\"90\" cy=\"40\" r=\"7\" fill=\"#f4efe6\"/><circle cx=\"30\" cy=\"80\" r=\"7\" fill=\"#f4efe6\"/><circle cx=\"90\" cy=\"80\" r=\"7\" fill=\"#f4efe6\"/><circle cx=\"60\" cy=\"60\" r=\"11\" fill=\"#e07a3f\"/></svg>", "균형을 쥔 재상": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M60 30 V92\" stroke=\"#f4efe6\" stroke-width=\"4\"/><path d=\"M48 94 h24\" stroke=\"#f4efe6\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M26 42 H94\" stroke=\"#e07a3f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M26 42 L16 66 H36Z M94 42 L84 66 H104Z\" fill=\"none\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M14 66 Q26 76 38 66Z M82 66 Q94 76 106 66Z\" fill=\"#e07a3f\"/><circle cx=\"60\" cy=\"30\" r=\"5\" fill=\"#e07a3f\"/></svg>", "품어서 이끄는 맏이": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M24 92 Q24 52 60 50 Q96 52 96 92Z\" fill=\"#e07a3f\" opacity=\".9\"/><circle cx=\"60\" cy=\"36\" r=\"10\" fill=\"#e07a3f\"/><circle cx=\"46\" cy=\"72.8\" r=\"4.0\" fill=\"#f4efe6\"/><path d=\"M39.6 90.4 Q39.6 78.4 46 78.4 Q52.4 78.4 52.4 90.4Z\" fill=\"#f4efe6\"/><circle cx=\"60\" cy=\"74.8\" r=\"4.0\" fill=\"#f4efe6\"/><path d=\"M53.6 92.4 Q53.6 80.4 60 80.4 Q66.4 80.4 66.4 92.4Z\" fill=\"#f4efe6\"/><circle cx=\"74\" cy=\"72.8\" r=\"4.0\" fill=\"#f4efe6\"/><path d=\"M67.6 90.4 Q67.6 78.4 74 78.4 Q80.4 78.4 80.4 90.4Z\" fill=\"#f4efe6\"/></svg>", "뒤에서 받치는 기둥": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><rect x=\"20\" y=\"52\" width=\"80\" height=\"8\" rx=\"2\" fill=\"#8a90b8\"/><rect x=\"50\" y=\"60\" width=\"20\" height=\"34\" fill=\"#e07a3f\"/><rect x=\"44\" y=\"92\" width=\"32\" height=\"6\" fill=\"#e07a3f\"/><rect x=\"46\" y=\"56\" width=\"28\" height=\"6\" fill=\"#e07a3f\"/><circle cx=\"36\" cy=\"34.2\" r=\"3.5\" fill=\"#f4efe6\"/><path d=\"M30.4 49.6 Q30.4 39.1 36 39.1 Q41.6 39.1 41.6 49.6Z\" fill=\"#f4efe6\"/><circle cx=\"60\" cy=\"34.2\" r=\"3.5\" fill=\"#f4efe6\"/><path d=\"M54.4 49.6 Q54.4 39.1 60 39.1 Q65.6 39.1 65.6 49.6Z\" fill=\"#f4efe6\"/><circle cx=\"84\" cy=\"34.2\" r=\"3.5\" fill=\"#f4efe6\"/><path d=\"M78.4 49.6 Q78.4 39.1 84 39.1 Q89.6 39.1 89.6 49.6Z\" fill=\"#f4efe6\"/></svg>", "새 판을 여는 개척자": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M0 96 L30 62 L48 80 L72 50 L120 96Z\" fill=\"#3a4070\"/><path d=\"M20 100 Q50 90 72 50\" stroke=\"#f4efe6\" stroke-width=\"3\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M72 50 V24\" stroke=\"#f4efe6\" stroke-width=\"3\"/><path d=\"M72 24 L92 30 L72 36Z\" fill=\"#e5b43c\"/><circle cx=\"96\" cy=\"22\" r=\"0\"/></svg>", "자기 세계의 장인": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"60\" cy=\"54\" r=\"26\" fill=\"#e5b43c\"/><path d=\"M40 46 Q60 38 80 46 M36 60 Q60 70 84 60\" stroke=\"#23284a\" stroke-width=\"3\" fill=\"none\"/><path d=\"M34 94 h52 l-6 -12 h-40z\" fill=\"#8a90b8\"/><rect x=\"54\" y=\"80\" width=\"12\" height=\"4\" fill=\"#8a90b8\"/></svg>", "사람을 잇는 연출가": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M14 22 H106 V30 Q86 40 78 30 Q60 42 42 30 Q34 40 14 30Z\" fill=\"#e5b43c\"/><path d=\"M14 30 V98 Q24 70 28 30Z M106 30 V98 Q96 70 92 30Z\" fill=\"#e5b43c\" opacity=\".8\"/><rect x=\"14\" y=\"92\" width=\"92\" height=\"6\" fill=\"#3a4070\"/><circle cx=\"44\" cy=\"77.5\" r=\"3.75\" fill=\"#f4efe6\"/><path d=\"M38.0 94.0 Q38.0 82.75 44 82.75 Q50.0 82.75 50.0 94.0Z\" fill=\"#f4efe6\"/><circle cx=\"60\" cy=\"74.1\" r=\"4.25\" fill=\"#e5b43c\"/><path d=\"M53.2 92.8 Q53.2 80.05 60 80.05 Q66.8 80.05 66.8 92.8Z\" fill=\"#e5b43c\"/><circle cx=\"76\" cy=\"77.5\" r=\"3.75\" fill=\"#f4efe6\"/><path d=\"M70.0 94.0 Q70.0 82.75 76 82.75 Q82.0 82.75 82.0 94.0Z\" fill=\"#f4efe6\"/><path d=\"M44 66 Q60 58 76 66\" stroke=\"#8a90b8\" stroke-width=\"2\" fill=\"none\"/></svg>", "오래 다듬는 공방지기": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><ellipse cx=\"60\" cy=\"92\" rx=\"34\" ry=\"6\" fill=\"#3a4070\"/><rect x=\"34\" y=\"84\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#8a90b8\"/><path d=\"M48 84 Q38 66 50 54 Q46 44 52 38 H68 Q74 44 70 54 Q82 66 72 84Z\" fill=\"#e5b43c\"/><path d=\"M46 66 H74 M47 74 H73\" stroke=\"#23284a\" stroke-width=\"1.5\" opacity=\".5\"/><path d=\"M90 36 a10 10 0 1 1 -2 -6\" stroke=\"#f4efe6\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M88 26 l2 5 -5 1\" stroke=\"#f4efe6\" stroke-width=\"2.5\" fill=\"none\"/></svg>", "마음을 꺼내는 예술가": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M60 84 L36 60 A12 12 0 0 1 60 44 A12 12 0 0 1 84 60Z\" fill=\"#e5b43c\"/><path d=\"M84 30 L100 18\" stroke=\"#f4efe6\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M84 30 Q76 38 80 46 Q88 40 84 30Z\" fill=\"#f4efe6\"/><path d=\"M20 96 Q40 84 60 94 T100 92\" stroke=\"#8a90b8\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "조용히 빚는 사람": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"88\" cy=\"28\" r=\"10\" fill=\"#f4efe6\"/><circle cx=\"93\" cy=\"25\" r=\"9\" fill=\"#23284a\"/><path d=\"M50 92 Q40 78 48 68 Q46 60 52 56 H68 Q74 60 72 68 Q80 78 70 92Z\" fill=\"#e5b43c\"/><path d=\"M34 86 Q42 74 48 76 M86 86 Q78 74 72 76\" stroke=\"#f4efe6\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"30\" cy=\"30\" r=\"1.5\" fill=\"#f4efe6\"/><circle cx=\"44\" cy=\"20\" r=\"1.2\" fill=\"#f4efe6\"/><circle cx=\"70\" cy=\"40\" r=\"1\" fill=\"#f4efe6\"/></svg>", "길을 여는 스승": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M30 100 L52 50 H68 L90 100Z\" fill=\"#3a4070\"/><path d=\"M56 60 L48 100 M64 60 L72 100\" stroke=\"#7fb3d5\" stroke-width=\"1.5\" opacity=\".5\"/><path d=\"M60 18 V26\" stroke=\"#f4efe6\" stroke-width=\"2\"/><rect x=\"52\" y=\"26\" width=\"16\" height=\"20\" rx=\"4\" fill=\"#7fb3d5\"/><circle cx=\"60\" cy=\"36\" r=\"12\" fill=\"#7fb3d5\" opacity=\".25\"/><path d=\"M50 46 H70\" stroke=\"#f4efe6\" stroke-width=\"2\"/></svg>", "원칙을 지키는 학자": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M60 44 Q40 36 20 42 V90 Q40 84 60 92Z\" fill=\"#f4efe6\"/><path d=\"M60 44 Q80 36 100 42 V90 Q80 84 60 92Z\" fill=\"#8a90b8\"/><path d=\"M28 54 H52 M28 62 H52 M28 70 H48 M68 54 H92 M68 62 H92\" stroke=\"#23284a\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M60 22 V44\" stroke=\"#7fb3d5\" stroke-width=\"5\"/><path d=\"M52 22 H68\" stroke=\"#7fb3d5\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>", "이치를 나누는 이야기꾼": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M34 24 H86 a8 8 0 0 1 8 8 V50 a8 8 0 0 1 -8 8 H60 L50 68 V58 H34 a8 8 0 0 1 -8 -8 V32 a8 8 0 0 1 8 -8Z\" fill=\"#7fb3d5\"/><circle cx=\"46\" cy=\"41\" r=\"3\" fill=\"#23284a\"/><circle cx=\"60\" cy=\"41\" r=\"3\" fill=\"#23284a\"/><circle cx=\"74\" cy=\"41\" r=\"3\" fill=\"#23284a\"/><circle cx=\"30\" cy=\"89.5\" r=\"3.75\" fill=\"#f4efe6\"/><path d=\"M24.0 106.0 Q24.0 94.75 30 94.75 Q36.0 94.75 36.0 106.0Z\" fill=\"#f4efe6\"/><circle cx=\"60\" cy=\"89.5\" r=\"3.75\" fill=\"#f4efe6\"/><path d=\"M54.0 106.0 Q54.0 94.75 60 94.75 Q66.0 94.75 66.0 106.0Z\" fill=\"#f4efe6\"/><circle cx=\"90\" cy=\"89.5\" r=\"3.75\" fill=\"#f4efe6\"/><path d=\"M84.0 106.0 Q84.0 94.75 90 94.75 Q96.0 94.75 96.0 106.0Z\" fill=\"#f4efe6\"/></svg>", "흐름을 읽는 책사": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><rect x=\"22\" y=\"22\" width=\"76\" height=\"76\" rx=\"4\" fill=\"#3a4070\"/><path d=\"M37.2 22 V98 M22 37.2 H98\" stroke=\"#8a90b8\" stroke-width=\"1\"/><path d=\"M52.4 22 V98 M22 52.4 H98\" stroke=\"#8a90b8\" stroke-width=\"1\"/><path d=\"M67.6 22 V98 M22 67.6 H98\" stroke=\"#8a90b8\" stroke-width=\"1\"/><path d=\"M82.8 22 V98 M22 82.8 H98\" stroke=\"#8a90b8\" stroke-width=\"1\"/><circle cx=\"37.2\" cy=\"37.2\" r=\"6\" fill=\"#f4efe6\"/><circle cx=\"52.4\" cy=\"52.4\" r=\"6\" fill=\"#7fb3d5\"/><circle cx=\"67.6\" cy=\"37.2\" r=\"6\" fill=\"#f4efe6\"/><circle cx=\"52.4\" cy=\"67.6\" r=\"6\" fill=\"#7fb3d5\"/><circle cx=\"67.6\" cy=\"67.6\" r=\"6\" fill=\"#f4efe6\"/><circle cx=\"82.8\" cy=\"52.4\" r=\"6\" fill=\"#7fb3d5\"/></svg>", "고민을 받는 상담가": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"38\" cy=\"78.6\" r=\"5.5\" fill=\"#8a90b8\"/><path d=\"M29.2 102.8 Q29.2 86.3 38 86.3 Q46.8 86.3 46.8 102.8Z\" fill=\"#8a90b8\"/><circle cx=\"84\" cy=\"78.6\" r=\"5.5\" fill=\"#7fb3d5\"/><path d=\"M75.2 102.8 Q75.2 86.3 84 86.3 Q92.8 86.3 92.8 102.8Z\" fill=\"#7fb3d5\"/><path d=\"M26 30 Q22 20 32 18 Q36 10 46 14 Q56 10 56 22 Q64 26 56 34 H30 Q22 34 26 30Z\" fill=\"#8a90b8\"/><path d=\"M60 52 Q66 46 72 52\" stroke=\"#f4efe6\" stroke-width=\"2\" fill=\"none\"/><path d=\"M56 46 Q66 36 76 46\" stroke=\"#f4efe6\" stroke-width=\"2\" fill=\"none\" opacity=\".6\"/></svg>", "깊은 우물": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M30 30 H90 L86 38 H34Z\" fill=\"#7fb3d5\"/><path d=\"M38 38 V62 M82 38 V62\" stroke=\"#7fb3d5\" stroke-width=\"4\"/><path d=\"M60 38 V56\" stroke=\"#f4efe6\" stroke-width=\"1.5\"/><rect x=\"54\" y=\"56\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#f4efe6\"/><path d=\"M28 62 H92 V96 Q60 104 28 96Z\" fill=\"#8a90b8\"/><ellipse cx=\"60\" cy=\"62\" rx=\"32\" ry=\"6\" fill=\"#23284a\"/><ellipse cx=\"60\" cy=\"63\" rx=\"20\" ry=\"3\" fill=\"#7fb3d5\" opacity=\".6\"/></svg>", "판을 꿰뚫는 전략가": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"56\" cy=\"64\" r=\"32\" fill=\"#f4efe6\"/><circle cx=\"56\" cy=\"64\" r=\"24\" fill=\"#3a4070\"/><circle cx=\"56\" cy=\"64\" r=\"16\" fill=\"#f4efe6\"/><circle cx=\"56\" cy=\"64\" r=\"8\" fill=\"#a08fd6\"/><path d=\"M56 64 L100 22\" stroke=\"#a08fd6\" stroke-width=\"4\"/><path d=\"M100 22 l-12 2 M100 22 l-2 12\" stroke=\"#a08fd6\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>", "성벽 위의 파수꾼": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"92\" cy=\"26\" r=\"9\" fill=\"#f4efe6\"/><path d=\"M10 100 V64 h10 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h10 v8 V100Z\" fill=\"#8a90b8\"/><circle cx=\"60\" cy=\"36\" r=\"5\" fill=\"#a08fd6\"/><path d=\"M52 58 Q52 43 60 43 Q68 43 68 58Z\" fill=\"#a08fd6\"/><path d=\"M66 34 l16 -6\" stroke=\"#f4efe6\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/></svg>", "세상을 전하는 기록자": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"42\" cy=\"50\" r=\"22\" fill=\"#8a90b8\"/><path d=\"M22 50 H62 M42 28 Q30 50 42 72 Q54 50 42 28\" stroke=\"#23284a\" stroke-width=\"2\" fill=\"none\"/><rect x=\"58\" y=\"56\" width=\"40\" height=\"40\" rx=\"3\" fill=\"#f4efe6\"/><path d=\"M64 66 H92 M64 74 H92 M64 82 H84\" stroke=\"#23284a\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M98 30 L76 66\" stroke=\"#a08fd6\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M98 30 Q104 24 106 30 Q100 36 98 30Z\" fill=\"#a08fd6\"/></svg>", "가장자리의 눈": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"84.0\" cy=\"62.0\" r=\"6\" fill=\"#8a90b8\"/><circle cx=\"74.2112729645983\" cy=\"82.32718939910987\" r=\"6\" fill=\"#8a90b8\"/><circle cx=\"52.21579777943965\" cy=\"87.34843199631221\" r=\"6\" fill=\"#8a90b8\"/><circle cx=\"34.57570541386791\" cy=\"73.28283754833431\" r=\"6\" fill=\"#8a90b8\"/><circle cx=\"34.573615025256565\" cy=\"50.721503335323675\" r=\"6\" fill=\"#8a90b8\"/><circle cx=\"52.21110063233749\" cy=\"36.652640293098045\" r=\"6\" fill=\"#8a90b8\"/><circle cx=\"74.20750591214593\" cy=\"41.669806884641886\" r=\"6\" fill=\"#8a90b8\"/><ellipse cx=\"100\" cy=\"30\" rx=\"13\" ry=\"8\" fill=\"#f4efe6\"/><circle cx=\"100\" cy=\"30\" r=\"5\" fill=\"#a08fd6\"/><circle cx=\"100\" cy=\"30\" r=\"2\" fill=\"#23284a\"/><path d=\"M90 38 L74 48\" stroke=\"#f4efe6\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/></svg>", "사람을 읽는 사람": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"48\" cy=\"64\" r=\"10\" fill=\"#8a90b8\"/><path d=\"M32 108 Q32 78 48 78 Q64 78 64 108Z\" fill=\"#8a90b8\"/><path d=\"M48 70 L40 62 A5 5 0 0 1 48 56 A5 5 0 0 1 56 62Z\" fill=\"#a08fd6\"/><circle cx=\"82\" cy=\"48\" r=\"14\" fill=\"none\" stroke=\"#f4efe6\" stroke-width=\"4\"/><path d=\"M92 58 L104 70\" stroke=\"#f4efe6\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>", "고요한 관객": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"60\" cy=\"74\" r=\"20\" fill=\"#a08fd6\"/><rect x=\"0\" y=\"74\" width=\"120\" height=\"30\" fill=\"#3a4070\"/><path d=\"M0 74 H120\" stroke=\"#f4efe6\" stroke-width=\"1\"/><path d=\"M30 82 H90 M42 88 H78\" stroke=\"#a08fd6\" stroke-width=\"2\" opacity=\".5\"/><circle cx=\"26\" cy=\"85.4\" r=\"4.5\" fill=\"#f4efe6\"/><path d=\"M18.8 105.2 Q18.8 91.7 26 91.7 Q33.2 91.7 33.2 105.2Z\" fill=\"#f4efe6\"/></svg>", "길을 보여 주는 사범": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M20 98 H44 V82 H66 V66 H88 V50 H104\" stroke=\"#8a90b8\" stroke-width=\"5\" fill=\"none\"/><circle cx=\"92\" cy=\"32\" r=\"5\" fill=\"#8cc39a\"/><path d=\"M84 54 Q84 39 92 39 Q100 39 100 54Z\" fill=\"#8cc39a\"/><circle cx=\"56\" cy=\"67.5\" r=\"3.75\" fill=\"#f4efe6\"/><path d=\"M50.0 84.0 Q50.0 72.75 56 72.75 Q62.0 72.75 62.0 84.0Z\" fill=\"#f4efe6\"/><circle cx=\"34\" cy=\"83.5\" r=\"3.75\" fill=\"#f4efe6\"/><path d=\"M28.0 100.0 Q28.0 88.75 34 88.75 Q40.0 88.75 40.0 100.0Z\" fill=\"#f4efe6\"/></svg>", "흔들림 없는 고행자": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M20 14 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M40 24 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M62 12 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M84 22 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M104 14 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M28 40 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M96 40 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M16 60 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M106 58 l-4 10\" stroke=\"#8a90b8\" stroke-width=\"2\"/><path d=\"M30 100 Q40 80 60 82 Q82 80 90 100Z\" fill=\"#3a4070\"/><path d=\"M48 82 Q48 66 60 64 Q72 66 72 82Z\" fill=\"#8cc39a\"/><circle cx=\"60\" cy=\"54\" r=\"7\" fill=\"#8cc39a\"/></svg>", "함께 걷는 도반": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M0 96 L30 62 L48 80 L72 50 L120 96Z\" fill=\"#3a4070\"/><path d=\"M30 110 Q56 96 64 70\" stroke=\"#f4efe6\" stroke-width=\"10\" fill=\"none\" opacity=\".25\"/><circle cx=\"44\" cy=\"87.4\" r=\"4.5\" fill=\"#8cc39a\"/><path d=\"M36.8 107.2 Q36.8 93.7 44 93.7 Q51.2 93.7 51.2 107.2Z\" fill=\"#8cc39a\"/><circle cx=\"60\" cy=\"85.4\" r=\"4.5\" fill=\"#f4efe6\"/><path d=\"M52.8 105.2 Q52.8 91.7 60 91.7 Q67.2 91.7 67.2 105.2Z\" fill=\"#f4efe6\"/></svg>", "중심을 지키는 사람": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><circle cx=\"60\" cy=\"60\" r=\"44\" fill=\"none\" stroke=\"#8a90b8\" stroke-width=\"2\" opacity=\"0.3\"/><circle cx=\"60\" cy=\"60\" r=\"34\" fill=\"none\" stroke=\"#8a90b8\" stroke-width=\"2\" opacity=\"0.5\"/><circle cx=\"60\" cy=\"60\" r=\"24\" fill=\"none\" stroke=\"#8a90b8\" stroke-width=\"2\" opacity=\"0.8\"/><path d=\"M14 40 Q30 30 44 38 M76 84 Q92 92 106 80 M20 84 Q28 96 40 94\" stroke=\"#8a90b8\" stroke-width=\"2\" fill=\"none\" opacity=\".5\"/><circle cx=\"60\" cy=\"60\" r=\"10\" fill=\"#8cc39a\"/></svg>", "곁을 내주는 사람": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M24 78 Q22 92 40 96 H80 Q96 94 98 84 L102 66 Q102 60 96 62 L88 72 V48 Q88 42 82 44 V66 M82 44 V40 Q82 34 76 36 V64 M76 38 Q76 32 70 34 V64 M70 36 Q70 30 64 32 V70 L56 62 Q50 58 46 64 Z\" fill=\"#8cc39a\"/><path d=\"M60 50 V30\" stroke=\"#f4efe6\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"26\" r=\"6\" fill=\"#f4efe6\"/><path d=\"M60 40 Q52 36 50 42 Q56 46 60 40Z\" fill=\"#f4efe6\"/></svg>", "산속의 도인": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" rx=\"16\" fill=\"#23284a\"/><path d=\"M0 100 L34 46 L56 78 L80 34 L120 100Z\" fill=\"#3a4070\"/><path d=\"M80 34 L72 48 L80 46 L88 50Z\" fill=\"#f4efe6\"/><path d=\"M14 64 Q24 56 36 62 Q46 56 54 64Z\" fill=\"#f4efe6\" opacity=\".7\"/><circle cx=\"62\" cy=\"86\" r=\"5\" fill=\"#8cc39a\"/><path d=\"M54 98 Q54 88 62 88 Q70 88 70 98Z\" fill=\"#8cc39a\"/></svg>"};
+const T30={"드러내는 지배형 지배자": ["판을 세우는 왕", "사람과 판을 앞에서 끌고 간다. 구조를 짜고 결정을 내릴 때 힘이 흐른다. 판이 클수록 힘도 커지고, 결정권이 없는 자리에서는 압력이 빨리 찬다."], "지키는 지배형 지배자": ["성을 지키는 영주", "내가 세운 자리와 질서를 끝까지 지킨다. 새 판을 벌이기보다 쥔 것을 단단하게 다스릴 때 힘이 흐른다. 누가 그 자리를 넘보면 가장 세게 일어선다."], "드러내는 조화형 지배자": ["판을 엮는 설계자", "사람과 사람을 이어 큰 판을 짠다. 앞에서 명령하기보다 판 전체가 돌아가게 구조를 만든다. 흩어진 힘이 한 방향으로 모일 때 힘이 크게 흐른다."], "지키는 조화형 지배자": ["균형을 쥔 재상", "여러 힘 사이에서 판이 무너지지 않게 붙잡는다. 겉으로는 가운데 서 있지만 흐름의 키를 쥐고 있다. 판이 흔들릴 때 존재가 드러난다."], "드러내는 수용형 지배자": ["품어서 이끄는 맏이", "사람을 품어서 따르게 한다. 밀어붙이지 않아도 곁에 사람이 모이고, 그 무리를 이끄는 데서 힘이 흐른다. 품은 사람이 떠날 때 가장 크게 흔들린다."], "지키는 수용형 지배자": ["뒤에서 받치는 기둥", "앞에 나서지 않고 판 전체를 뒤에서 받친다. 사람들이 기대는 자리를 끝까지 지킨다. 다들 모를 때도 판은 이 사람 위에 서 있다."], "드러내는 지배형 창조자": ["새 판을 여는 개척자", "없던 걸 만들고 그걸로 판을 바꾼다. 만든 것을 세상에 내밀고 사람을 끌어들일 때 힘이 흐른다. 남의 방식을 따라야 하는 자리에서 압력이 가장 빨리 찬다."], "지키는 지배형 창조자": ["자기 세계의 장인", "자기만의 방식과 세계를 굽히지 않고 지킨다. 남이 고치라 해도 내 손에서 나온 결을 놓지 않는다. 그 고집이 작품의 색이 된다."], "드러내는 조화형 창조자": ["사람을 잇는 연출가", "여러 사람의 재능을 엮어 하나의 작품을 만든다. 함께 만들 때 생각이 터지고 판이 살아난다. 혼자 갇혀 만들 때보다 사람 사이에서 힘이 크게 흐른다."], "지키는 조화형 창조자": ["오래 다듬는 공방지기", "함께하는 사람들과 하나의 작업을 오래 다듬는다. 빨리 내놓기보다 끝까지 완성해 가는 데서 힘이 흐른다. 시간이 쌓일수록 작업의 결이 깊어진다."], "드러내는 수용형 창조자": ["마음을 꺼내는 예술가", "받아들인 감정과 사람의 이야기를 작품으로 꺼낸다. 남의 아픔까지 받아서 그것을 표현할 때 힘이 흐른다. 꺼내지 못하면 받은 만큼 안에 고인다."], "지키는 수용형 창조자": ["조용히 빚는 사람", "드러내지 않고 혼자의 시간에 무언가를 빚는다. 세상이 알아보든 말든 만드는 일 자체가 출구다. 그게 쌓여 어느 날 한꺼번에 드러난다."], "드러내는 지배형 현자": ["길을 여는 스승", "깨달은 이치를 앞에 서서 가르친다. 사람들이 그 말을 따라 움직일 때 힘이 흐른다. 말이 묻히는 자리에서는 압력이 찬다."], "지키는 지배형 현자": ["원칙을 지키는 학자", "한번 깨달은 이치를 끝까지 지킨다. 유행에 흔들리지 않고 자기 원칙으로 판단한다. 그 단단함이 남에게 기준이 된다."], "드러내는 조화형 현자": ["이치를 나누는 이야기꾼", "깨달은 것을 사람들 사이에 쉽게 풀어 나눈다. 대화와 글로 이치를 이어 줄 때 힘이 흐른다. 들어 줄 사람이 있는 곳이 곧 출구다."], "지키는 조화형 현자": ["흐름을 읽는 책사", "판의 이치를 읽고 뒤에서 균형을 잡는다. 말을 아끼다가 꼭 필요한 때 한마디로 흐름을 바꾼다. 앞에 서지 않아도 판은 이 사람의 판단을 따라 움직인다."], "드러내는 수용형 현자": ["고민을 받는 상담가", "사람들이 고민을 들고 찾아온다. 받아 주고 이치로 풀어 줄 때 힘이 흐른다. 남을 이해하는 폭이 곧 이 사람의 크기다."], "지키는 수용형 현자": ["깊은 우물", "많이 말하지 않지만 깊이 안다. 찾아오는 사람에게만 조용히 길어 올려 준다. 오래 묵힌 이해가 출구다."], "드러내는 지배형 관찰자": ["판을 꿰뚫는 전략가", "한 발 떨어져 흐름을 보고, 본 것으로 판을 움직인다. 남들이 못 본 수를 먼저 읽을 때 힘이 흐른다. 보기만 하고 움직일 수 없는 자리에서 압력이 찬다."], "지키는 지배형 관찰자": ["성벽 위의 파수꾼", "판 밖에서 지켜보며 내 영역을 지킨다. 섣불리 끼어들지 않지만 선을 넘는 건 놓치지 않는다. 지켜보는 눈이 곧 방패다."], "드러내는 조화형 관찰자": ["세상을 전하는 기록자", "본 것을 기록하고 전해서 사람들을 잇는다. 세상을 비추는 거울이 될 때 힘이 흐른다. 본 것을 내보낼 길이 막히면 안에 쌓인다."], "지키는 조화형 관찰자": ["가장자리의 눈", "모임의 가장자리에서 흐름을 본다. 한가운데로 들어가지 않고, 그 거리에서 판 전체가 보인다. 그 자리를 지킬 때 마음이 가장 편하다."], "드러내는 수용형 관찰자": ["사람을 읽는 사람", "사람의 속마음을 잘 읽고, 그걸 알아주는 말로 다가간다. 상대가 이해받는다고 느낄 때 힘이 흐른다. 읽은 만큼 사람이 곁에 모인다."], "지키는 수용형 관찰자": ["고요한 관객", "세상과 사람을 조용히 바라보며 받아들인다. 휩쓸리지 않고 보는 것 자체가 출구다. 본 것이 안에 쌓여 깊이가 된다."], "드러내는 지배형 수행자": ["길을 보여 주는 사범", "스스로 닦은 길을 몸으로 보여 주고 사람들을 이끈다. 말보다 매일의 모습이 힘이 된다. 따라오는 사람이 생길 때 힘이 크게 흐른다."], "지키는 지배형 수행자": ["흔들림 없는 고행자", "정한 길을 매일 같은 자리에서 간다. 누가 뭐라 해도 그 길을 지킨다. 그 꾸준함이 곧 존재력의 크기다."], "드러내는 조화형 수행자": ["함께 걷는 도반", "같은 길을 가는 사람들과 함께 닦는다. 서로 비추며 걸을 때 힘이 흐른다. 혼자보다 함께일 때 길이 오래 간다."], "지키는 조화형 수행자": ["중심을 지키는 사람", "시끄러운 판 한가운데서도 자기 중심을 잃지 않는다. 덜어 내고 남은 것만 지킨다. 그 고요가 주변을 가라앉힌다."], "드러내는 수용형 수행자": ["곁을 내주는 사람", "욕심을 내려놓은 자리에 사람을 들인다. 남을 편하게 하면 내 마음이 편해지는, 그 평온이 출구다. 아무도 몰라도 그 존재는 곁에 닿는다."], "지키는 수용형 수행자": ["산속의 도인", "욕심과 소음에서 물러나 고요를 지킨다. 고집이 나를 힘들게 한다는 걸 알아차리고 내려놓은 자리에서 힘이 흐른다. 내려놓는 것도 존재력이 하는 일이다."]};
+const NICK={"지배자":"물길을 내는 설계자","창조자":"없던 걸 꺼내는 사람","현자":"오래 남는 걸 아는 사람","관찰자":"한 발 떨어져 보는 눈","수행자":"매일 같은 길을 걷는 사람"};
+function grow(r){const g=first(r.t_gate),k=first(r.t_key);
+ return `나는 ${k==="맞는 사람"?"맞는 사람을 만나":k==="혼자"?"혼자 몰입해":k==="모임과 문화"?"같은 결의 무리 속에서":"판이 바뀌어"} ${g}${(()=>{const j=(g.charCodeAt(g.length-1)-44032)%28;return j&&j!==8?"으로":"로"})()} 흐를 때 커진다.`}
+const PAL=["#d8642f","#3f6f8f","#a8475a","#6b8f4f","#b5763a","#6b4f8a","#2f8f86","#8c7a3a","#9a9a9a"];
+const donut=(o,cols)=>`<div class="rg">${Object.entries(o).map(([k,v],i)=>{const c=(cols||PAL)[Object.keys(o).indexOf(k)%9],p=Math.max(0,Math.min(100,Math.round(v)));return `<div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#8a8a8a" stroke-opacity=".25" stroke-width="12"/>${p>0?`<circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="${p<100?"round":"butt"}" stroke-dasharray="${p/100*251.33} 251.33" transform="rotate(-90 50 50)"/>`:""}<text x="50" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">${p}</text></svg><span>${k}</span></div>`}).join("")}</div>`;
+const jo=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?"이":"가"};
+const spread=(o,what)=>{const e=Object.values(o),hi=e.filter(v=>v>=60).length,mx=Math.max(...e);
+ return hi===0&&mx<35?`${what}${jo(what)} 여기서는 전체가 낮게 잡혔다. 힘이 이 갈래들보다 다른 자리에 실려 있다.`:hi===0?`${what}${jo(what)} 여러 곳에 중간쯤으로 고르게 퍼져 있다. 한 곳이 막혀도 다른 곳으로 옮겨 간다. 대신 한 곳에 몰아 쓰는 힘은 덜 모인다.`:hi===1?`${what}${jo(what)} 한 곳에서 높게 잡혔다. 그 자리가 열리면 힘이 크게 흐르고, 막히면 압력이 빨리 찬다.`:hi<=3?`${what}${jo(what)} 두세 곳에서 함께 높다. 여러 길이 같이 열려 있어서 한쪽이 막혀도 다른 쪽으로 흐른다.`:`${what}${jo(what)} 여러 곳에서 두루 높다. 힘이 넓게 뻗어 있다.`};
+function deep(r){const dk=r.D+r.KK||1,st=r.st;
+ const out=[];
+ out.push(`<div class="piebox"><h4>드러냄과 지킴</h4>${donut({"드러내는 힘":H(r.D,21),"지키는 힘":H(r.KK,21)},["#d8642f","#3f6f8f"])}<p>${Math.abs(r.D-r.KK)<=3?"두 힘이 비슷한 높이다. 벌인 만큼 지키고, 지킨 만큼 다시 벌인다.":r.D>r.KK?"밖으로 나가는 힘이 더 크다. 새 판을 여는 데 힘이 먼저 쓰이고, 지키는 일은 뒤따라온다.":"안으로 들어가는 힘이 더 크다. 남들 눈엔 조용해 보여도 버티고 견디는 데서 크기가 드러난다."}</p></div>`);
+ out.push(`<div class="piebox"><h4>지키는 힘의 속</h4>${donut({"버팀":H(r.K,21),"견딤":H(r.E,12),"방패":H(r.B,12)},["#3f6f8f","#6b8f4f","#6b4f8a"])}<p>${(()=>{const m={"버팀":r.K/21,"견딤":r.E/12,"방패":r.B/12};const k=Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0];return k==="버팀"?"내 것을 안 놓는 쪽으로 지킨다. 고집과 끈기가 지키는 힘의 중심이다.":k==="견딤"?"참고 견디는 쪽으로 지킨다. 힘든 일과 시간 앞에서 가장 오래 간다. 참는 것도 아무렇지 않은 것도 센 존재력이다.":"남에게 안 휩쓸리는 쪽으로 지킨다. 알아듣고도 내 길을 간다."})()}</p></div>`);
+ out.push(`<div class="piebox"><h4>힘이 나가는 방향</h4>${donut(r.dir)}<p>${spread(r.dir,"방향")}</p></div>`);
+ out.push(`<div class="piebox"><h4>다섯 유형</h4>${donut(r.type)}<p>${spread(r.type,"힘이 향하는 곳")}</p></div>`);
+ out.push(`<div class="piebox"><h4>출구의 갈래</h4>${donut(r.gate)}<p>${spread(r.gate,"출구")}${r.gate["남을 돕는 일"]>=60?" 보이지 않는 출구(남을 돕는 일)가 크게 잡혀 있다. 아무도 몰라도 존재는 영향을 끼친다.":""}</p></div>`);
+ out.push(`<div class="piebox"><h4>지금의 상태</h4>${donut(st,["#9cb6c9","#d8642f","#6b8f4f"])}<p>${st["압력"]>=st["발현"]&&st["압력"]>=st["잠재"]?"지금은 압력이 가장 높다. 힘이 차 있는데 나갈 곳을 찾는 중이다. 출구 지도에서 주 출구를 보면 어디로 흘려야 할지 보인다.":st["발현"]>=st["잠재"]?"지금은 발현이 가장 높다. 힘이 바깥으로 실리고 있는 때다.":"지금은 잠재가 가장 높다. 힘이 안에서 때를 기다린다."}</p></div>`);
+ return out.join("")}
+const H=(v,m)=>m===200?v:(m?Math.round(v/m*100):0);
+const STC={"잠재":"#9cb6c9","압력":"#d8642f","발현":"#6b8f4f"};
+const ring=(p,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="none" stroke="#8a8a8a" stroke-opacity=".28" stroke-width="13"/>${p>0?`<circle cx="50" cy="50" r="41" fill="none" stroke="${c}" stroke-width="13" stroke-dasharray="${p/100*257.61} 257.61" transform="rotate(-90 50 50)"/>`:""}</svg>`;
+const rows=(o,max,col,tk=[])=>o.__weak?"":Object.entries(o).map(([k,v])=>`<div class="row ${tk.includes(k)?"top":""}"><span>${k}</span><div class="tr"><i style="width:${max?v/max*100:0}%;background:${tk.length&&!tk.includes(k)?"#b9b4a8":col}"></i></div><b>${H(v,max)}</b></div>`).join("");
+const gauge=(v,max,labs,cols)=>`<div class="gauge">${cols.map(c=>`<div style="background:${c}"></div>`).join("")}<span class="mark" style="left:${Math.min(100,v/max*100)}%">${H(v,max)}</span></div><div class="labs">${labs.map(l=>`<span>${l}</span>`).join("")}</div>`;
+function clash(r){
+  const f=first(r.t_form),L=r.t_layer,o=[];
+  if(f==="지배형"&&L==="몸·행동 쪽")o.push("끌어오는 힘이 몸과 행동으로 나가서, 같은 결의 센 사람과 만나면 부딪힘이 물리적으로 커진다. 서로 출구를 찾기 어려운 사이에서 싸움이 길어진다.");
+  else if(f==="지배형")o.push("끌어오는 힘이 세서, 나만큼 끌어오는 사람과 만나면 누가 정답인지를 두고 부딪힌다.");
+  if(f==="수용형")o.push("품는 쪽이라 센 존재력이 몰려오기 쉽다. 받아 낸 것이 안에 쌓이면 마음, 정신, 몸 순서로 내려간다.");
+  if(f==="조화형")o.push("가운데 길을 내는 쪽이라 정면으로 부딪히기보다 양쪽에 끼인다. 끼인 힘이 쌓이는 자리를 살피게 된다.");
+  if(r.LV>=135)o.push("세기가 커서 끌림과 밀림이 모두 크다. 가장 끌렸던 사람과 가장 세게 밀어내게 될 수 있다.");
+  if(first(r.t_pile)==="쌓였다 터진다"||first(r.t_pile)==="끊고 나간다")o.push("부딪힘이 바로 드러나지 않고 쌓였다가 선을 넘는 순간 크게 바뀐다. 상대는 그 전까지 모를 수 있다.");
+  return o;
+}
+function match(r){
+  const L=r.t_layer,f=first(r.t_form),o=[];
+  if(L==="정신 쪽")o.push("생각과 말이 통하는 사람과 있을 때 서로의 출구가 열린다. 정신으로 흘려보내는 사람끼리는 시원하다.");
+  if(L==="몸·행동 쪽")o.push("같이 움직이고 같이 해내는 사람과 있을 때 출구가 열린다. 말보다 함께 몸을 쓰는 사이가 맞는다.");
+  if(L==="두 층을 오감")o.push("말이 통하면서 같이 움직여 주는 사람과 출구가 넓게 열린다.");
+  o.push(f==="지배형"?"품어 주는 사람(수용형)에게 끌리고, 판을 같이 보는 사람(조화형)과 오래 간다.":f==="수용형"?"이끌어 주는 사람(지배형)에게 끌리고, 같은 결로 품는 사람과 편하다.":"양쪽 모두와 이어지고, 자기 것을 꺼내게 해 주는 사람과 있을 때 자리가 선명해진다.");
+  if(first(r.t_key)==="맞는 사람")o.push("네 출구는 사람이 열어 준다. 이해해 주고 이해시켜 주는 상대가 가장 큰 열쇠다.");
+  return o;
+}
+function card(r){
+ const W=1080,P=64,c=document.createElement("canvas");c.width=W;c.height=5200;const x=c.getContext("2d");
+ const SF='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',SR='"Noto Serif KR","Noto Sans KR","Malgun Gothic",serif';
+ const INK="#1d1f2b",MUT="#6d6a63",LINE="#ddd5c6";
+ let y=0;
+ const wrap=(t,font,col,maxW,lh,x0=P)=>{x.font=font;x.fillStyle=col;let line="";const put=()=>{x.fillText(line,x0,y);y+=lh;line=""};for(const w of String(t).split(/(?<= )/)){const tt=line+w;if(x.measureText(tt.trimEnd()).width<=maxW){line=tt;continue}if(line)put();if(x.measureText(w.trimEnd()).width<=maxW){line=w;continue}for(const ch of w){if(x.measureText(line+ch).width>maxW&&line)put();line+=ch}}if(line.trim())put()};
+ const bar=(lab,v,max,col,top)=>{x.font=(top?"700 ":"400 ")+"28px "+SF;x.fillStyle=INK;x.fillText(lab,P,y+28);const bx=P+250,bw=W-P*2-250-70;x.fillStyle=LINE;x.fillRect(bx,y+8,bw,24);x.fillStyle=top===false?"#b9b4a8":col;x.fillRect(bx,y+8,max?bw*Math.min(1,v/max):0,24);x.fillStyle=INK;x.textAlign="right";x.fillText(String(max?Math.round(v/max*100):0),W-P,y+30);x.textAlign="left";y+=48};
+ const sec=t=>{y+=26;x.fillStyle=LINE;x.fillRect(P,y,W-P*2,2);y+=56;x.font="700 34px "+SR;x.fillStyle=INK;x.fillText(t,P,y);y+=30};
+ const pills=a=>{x.font="400 28px "+SF;let cx=P;a.forEach(t=>{const w=x.measureText(t).width+44;if(cx>P&&cx+w>W-P){cx=P;y+=76}x.strokeStyle="#cbbfa9";x.lineWidth=2;x.beginPath();x.roundRect?x.roundRect(cx,y,w,56,28):x.rect(cx,y,w,56);x.stroke();x.fillStyle=INK;x.fillText(t,cx+22,y+38);cx+=w+16});y+=86};
+ const bars=(o,max,col,tk)=>o.__weak?0:Object.entries(o).forEach(([k,v])=>bar(k,v,max,col,tk?tk.includes(k):undefined));
+ const f1=r.f1,t1=r.t1;
+ const load=s=>new Promise(k=>{const i=new Image();i.onload=()=>k(i);i.onerror=()=>k(null);i.src=s});
+ return load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ART[r.T30[0]])).then(i1=>{
+  x.fillStyle="#f4efe6";x.fillRect(0,0,W,c.height);
+  const HB=430;x.fillStyle="#232848";x.fillRect(0,0,W,HB);
+  y=P+30;x.font="500 28px "+SF;x.fillStyle="#d9d3c6";x.fillText("존재력 테스트 (PQ) 버전 M",P,y);
+  const iw=250;[i1].forEach((im,n)=>{if(im){const ix=W-P-iw;x.save();x.beginPath();x.roundRect?x.roundRect(ix,P,iw,iw*im.height/im.width,16):x.rect(ix,P,iw,iw*im.height/im.width);x.clip();x.drawImage(im,ix,P,iw,iw*im.height/im.width);x.restore()}});
+  y+=90;x.font="700 66px "+SR;x.fillStyle="#fff";x.fillText(r.side+" "+r.f1,P,y);y+=82;x.fillText(r.t1,P,y);y+=56;
+  wrap(r.T30[0],"400 28px "+SF,"#d9d3c6",W-P*2,40);
+  y=HB+70;wrap(grow(r),"700 38px "+SR,INK,W-P*2,54);
+  y+=6;wrap(`${r.wave} · ${r.shape} · ${r.t_layer} 출구 · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}`,"400 26px "+SF,MUT,W-P*2,38);
+  sec("존재력의 크기");y+=20;x.font="700 72px "+SF;x.fillStyle=INK;x.fillText("PQ "+r.LV,P,y+60);const pw=x.measureText("PQ "+r.LV).width;x.font="400 28px "+SF;x.fillStyle=MUT;x.fillText(r.wave,P+pw+20,y+58);y+=96;
+  bar("드러내는 힘",r.D,21,"#c8553d");bar("지키는 힘",r.KK,21,"#2d6a8f");
+  {const m=mshape(r);if(m){sec("힘이 발산되는 모양");y+=34;wrap(m.sum,"700 28px "+SR,INK,W-P*2,42);y+=6;m.ax.forEach(a=>{x.font="400 24px "+SF;x.fillStyle=a.v>=60?INK:MUT;x.fillText(a.l,P,y+24);x.textAlign="right";x.fillStyle=a.v<=40?INK:MUT;x.fillText(a.rr,W-P,y+24);x.textAlign="left";const bx=P,bw=W-P*2;x.fillStyle=LINE;x.fillRect(bx,y+40,bw,14);x.fillStyle="#d8642f";x.beginPath();x.arc(bx+bw*a.v/100,y+47,13,0,7);x.fill();y+=78})}}sec("힘이 향하는 곳");bars(r.type,100,"#6b4f8a",r.t_type);
+  sec("힘이 나가는 방향");bars(r.dir,100,"#a8475a",r.t_dir);sec("사람 사이에서 서는 자리");bars(r.form,100,"#d8642f",r.t_form);
+  sec("출구 지도");y+=34;wrap(`${r.t_layer} · 주 출구 ${name(r.t_gate)} · ${r.t_num} · 여는 열쇠 ${name(r.t_key)}`,"400 27px "+SF,MUT,W-P*2,40);y+=4;bars(r.gate,100,"#b5763a",r.t_gate);
+  sec("흐르지 못할 때");Object.entries(r.pile).forEach(([k,v])=>bar(k,v,100,"#c8553d",r.t_pile.includes(k)));
+  sec("생각의 폭 · 요즘 · 남의 영향");Object.entries(r.think).forEach(([k,v])=>bar(k,v,100,"#2d6a8f"));bars(r.st,100,"#7a7a8c",r.t_st);bar("남의 영향",r.S,8,"#4f8a6a");bar("들이대는 힘",r.F,3,"#b5763a");bar("내려놓는 힘",r.L,3,"#6b8f4f");
+  sec("어울리는 일");y+=22;
+  const jobs=[...new Set([...r.t_type.flatMap(t=>r.t_form.flatMap(f=>JOBS[t][f])),...r.t_gate.flatMap(k=>GJOBS[k])])];
+  pills(jobs);
+  y+=30;const d=new Date();wrap(`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · 존재력은 다 다르다. 우열이 아니라 세기와 방향이다.`,"400 24px "+SF,MUT,W-P*2,34);
+  y+=P-20;const o=document.createElement("canvas");o.width=W;o.height=Math.ceil(y);o.getContext("2d").drawImage(c,0,0);return o});
+}
+
+let PNG=null,PURL="";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const FN=()=>"존재력테스트_결과_"+today()+".png";
+function makePic(r){PNG=null;PURL="";$("sm").textContent="그림 만드는 중…";(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>card(r)).then(cv=>{PURL=cv.toDataURL("image/png");$("pic").innerHTML=`<img src="${PURL}" alt="내 존재력 결과 그림">`;cv.toBlob(b=>{PNG=b},"image/png");$("sm").textContent=HINT}).catch(()=>{$("sm").textContent="그림을 만들지 못했어."})}
+const HINT="버튼이 안 되면 위 그림을 길게 누르거나(폰) 오른쪽 클릭해서(PC) 이미지 저장을 눌러.";
+
+let LASTR=null;const SHARE_BASE="https://pq.jonjaeryeok.workers.dev/";/* 공유 주소가 열리면 "https://pq.jonjaeryeok.workers.dev/" */
+const shareURL=r=>SHARE_BASE&&r?SHARE_BASE+(Object.keys(T30).indexOf(r.n30)+1)+"/"+Math.round(r.LV)+"/"+enc(r):SHARE_URL;
+const SHARE_URL="https://jidk12.github.io/pq-test/m.html";
+function loadH2C(){return window.html2canvas?Promise.resolve(window.html2canvas):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";sc.onload=()=>window.html2canvas?ok(window.html2canvas):no();sc.onerror=no;document.head.append(sc)})}
+function saveAll(){const m=$("sm");m.textContent="결과 전체를 그림으로 만드는 중이야…";const el=$("res");
+ loadH2C().then(h=>{const sc=Math.max(1,Math.min(2,14000/el.scrollHeight));return h(el,{scale:sc,backgroundColor:getComputedStyle(document.body).backgroundColor||"#f4efe6",useCORS:true,ignoreElements:e=>e.id==="pic"||e.tagName==="TEXTAREA"||(e.classList&&e.classList.contains("sharebar"))})})
+ .then(cv=>new Promise(k=>cv.toBlob(k,"image/png"))).then(b=>{if(!b)throw 0;saveImg(b,FN().replace(".png","_전체.png"))})
+ .catch(()=>{m.textContent="여기서는 결과 전체 저장이 안 돼. 요약 그림을 저장하거나 화면을 캡처해 줘."})}
+function share(){const m=$("sm");const r=LASTR;const text=r?`나는 ${r.n30}, "${r.T30[0]}"이래. 너의 존재력도 재 봐.`:"존재력 PQ 테스트";
+ const copy=()=>{const t=text+" "+shareURL(r);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{m.textContent="링크를 복사했어. 카톡이나 메시지 창에 붙여 넣으면 돼."},()=>{m.textContent="복사가 막혀 있어. 이 주소를 보내 줘: "+shareURL(r)})};
+ if(navigator.share){navigator.share({title:"존재력 PQ 테스트",text,url:shareURL(r)}).then(()=>{m.textContent="보냈어."},e=>{if(!(e&&e.name==="AbortError"))copy()})}else copy()}
+document.addEventListener("click",e=>{const id=e.target&&e.target.id;if(id==="saveall")saveAll();else if(id==="share")share()});
+function saveImg(B,F){B=B instanceof Blob?B:PNG;F=typeof F==="string"?F:FN();const m=$("sm");if(!B){m.textContent="그림을 아직 만드는 중이야.";return}const u=URL.createObjectURL(B);const a=document.createElement("a");a.href=u;a.download=F;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);m.textContent="저장했어. 다운로드 폴더를 봐."}
+const END=Infinity;
+function shut(){if(Date.now()<END)return false;$("quiz").classList.add("hide");$("res").classList.add("hide");$("end").hidden=false;return true}
+setInterval(shut,30000);
+const SV=["D","KK","K","E","B","S","F","L"],SM=[21,21,21,12,12,8,3,3],SAX=["dir","form","type","st","layer","think","gate","pile","key","num"];
+const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function axisKeys(k){return k==="dir"?DIRS:Object.values(MAP[k])}
+function enc(r){const v=[...SV.map((k,i)=>Math.round(Math.max(0,Math.min(1,r[k]/SM[i]))*100)),...SAX.flatMap(k=>axisKeys(k).map(c=>Math.max(0,Math.min(100,Math.round(r[k][c]||0)))))];
+ let bits=(Q.length>60?"0":"1")+v.map(x=>x.toString(2).padStart(7,"0")).join("");while(bits.length%6)bits+="0";
+ let o="A";for(let i=0;i<bits.length;i+=6)o+=B64[parseInt(bits.slice(i,i+6),2)];return o}
+function dec(h){const m=/^#r=([1-9]\d?)\.(0|[1-9]\d{0,2})\.([A-Za-z0-9_-]{1,200})$/.exec(h||"");if(!m)return null;const n=+m[1],q=+m[2],c=m[3];if(n>30||q>200||c[0]!=="A")return null;
+ const nk=SV.length+SAX.reduce((a,k)=>a+axisKeys(k).length,0),need=Math.ceil((1+nk*7)/6);if(c.length!==1+need)return null;
+ let bits="";for(const ch of c.slice(1))bits+=B64.indexOf(ch).toString(2).padStart(6,"0");
+ const kind=bits[0]==="0"?"deep":"normal",v=[];for(let i=0;i<nk;i++)v.push(parseInt(bits.slice(1+i*7,8+i*7),2));if(v.some(x=>!(x>=0&&x<=100)))return null;
+ const r={_seq:{}};SV.forEach((k,i)=>r[k]=v[i]/100*SM[i]);let j=SV.length;for(const k of SAX){r[k]={};for(const c2 of axisKeys(k))r[k][c2]=v[j++]}
+ fin(r);const nm=Object.keys(T30)[n-1];if(!nm)return null;const [sd,f1,t1]=nm.split(" ");Object.assign(r,{LV:q,wave:stageOf(q),n30:nm,T30:T30[nm],side:sd,f1,t1,_shared:true,_kind:kind});return r}
+function viewShared(r){result(r);const R=$("res");
+ R.insertAdjacentHTML("afterbegin",`<div class="sharedbox"><b>누군가 보낸 존재력 결과야.</b> 보낸 사람의 이름과 고른 답은 담겨 있지 않고, 점수만 들어 있어.<button class="btn main" id="mine">나도 해 보기</button></div>`);
+ R.querySelectorAll("#saveall,#share,#again,#copy,#cm,#sharenote").forEach(b=>b.remove());{const n=R.querySelector(":scope > p.note");if(n&&n.textContent.startsWith("나의 존재력"))n.textContent=n.textContent.replace("나의 존재력","보낸 사람의 존재력")}const sv=R.querySelector(".saver .note");if(sv)sv.remove();
+ R.insertAdjacentHTML("beforeend",`<div class="sharedbox" style="margin-top:20px"><b>너의 존재력은 얼마야?</b><button class="btn main" id="mine2">나도 해 보기</button></div>`);
+ const go=()=>{history.replaceState(null,"",location.pathname+location.search);R.classList.add("hide");R.innerHTML="";LASTR=null;document.body.classList.remove("qm");start(null);window.scrollTo({top:0})};
+ $("mine").addEventListener("click",go);$("mine2").addEventListener("click",go)}
+
+const MX={O:4,I:4,T:3,F:3,J:3,P:3};
+function mshape(r){if(!r.mb)return null;const b=r.mb,pc=(a,c)=>{const t=a+c;return t?Math.round(a/t*100):50};
+ const th=r.think||{},w=th["넓게 뻗음"]||0,gg=th["손에 잡힘"]||0;
+ const ax=[
+  {l:"밖으로 퍼짐",rr:"안으로 깊어짐",v:pc(b.O,b.I),a:"밖으로 퍼진다. 사람과 판 속에서 말하고 움직일 때 존재력이 채워지고, 혼자 오래 있으면 힘이 고인다.",c:"안으로 깊어진다. 혼자 있는 시간에 존재력이 채워지고, 밖으로 낼 때는 고른 곳에 모아서 낸다.",m:"안팎을 오간다. 밖에서 쓰고 안에서 채우는 흐름이 번갈아 온다."},
+  {l:"손에 잡히는 것",rr:"아직 없는 그림",v:pc(gg,w),a:"손에 잡히는 것으로 낸다. 지금 눈앞의 사실과 순서가 힘이 나가는 길이 된다.",c:"아직 없는 그림으로 낸다. 앞으로 될 모양과 숨은 뜻이 힘이 나가는 길이 된다.",m:"사실과 그림을 함께 쥔다. 눈앞의 것을 딛고 먼 그림을 본다."},
+  {l:"이치의 결",rr:"마음의 결",v:pc(b.T,b.F),a:"이치로 다듬어 낸다. 힘이 나갈 때 무엇이 맞는지의 결을 먼저 세운다.",c:"마음의 결을 따라 낸다. 힘이 나갈 때 사람 사이의 온도를 먼저 읽는다.",m:"이치와 마음을 함께 본다. 자리에 따라 어느 쪽이 앞설지가 바뀐다."},
+  {l:"정해 두고 밀고 감",rr:"열어 두고 따라감",v:pc(b.J,b.P),a:"정해 두고 밀고 간다. 끝을 정하면 힘이 한 줄로 모인다.",c:"열어 두고 따라간다. 판이 바뀔 때 힘이 새로 붙는다.",m:"정할 때와 열어 둘 때를 오간다. 일의 무게에 따라 방식이 달라진다."}];
+ ax.forEach(x=>{x.t=x.v>=60?x.a:x.v<=40?x.c:x.m;x.k=x.v>=60?x.l:x.v<=40?x.rr:"가운데"});
+ const pick=(x,p,q,m)=>x.v>=60?p:x.v<=40?q:m;
+ const sum=`네 존재력은 ${pick(ax[0],"밖으로 퍼지면서","안으로 깊어지면서","안팎을 오가면서")}, ${pick(ax[1],"손에 잡히는 것을","아직 없는 그림을","눈앞의 것과 먼 그림을")} ${pick(ax[2],"이치의 결로 다듬어","마음의 결로 다듬어","이치와 마음으로 함께 다듬어")} ${pick(ax[3],"정해 두고 밀고 가는","열어 두고 따라가는","정했다 열었다 하는")} 모양으로 발산된다.`;
+ const out=ax[0].v,dr=r.D/21*100;
+ const tie=out>=60&&dr>=50?"드러내는 힘도 밖으로 퍼지는 쪽과 같은 길을 타서, 판에 들어서면 존재가 바로 느껴진다.":out<=40&&dr>=50?"드러내는 힘은 센데 퍼지는 쪽은 안이라, 힘이 한 번에 모였다가 고른 자리에서 크게 나온다.":out>=60&&dr<50?"밖으로 퍼지는 쪽이지만 드러내는 힘은 잔잔해서, 사람 속에 섞여 있을 때 힘이 가장 편하게 흐른다.":out<=40?"안으로 깊어지는 쪽이고 드러내는 힘도 잔잔해서, 힘이 깊은 곳에서 오래 고였다가 가까운 사람에게 스며든다.":"퍼지는 쪽이 가운데라, 판에 따라 밖으로 나갔다 안으로 들어왔다 한다.";
+ const four=(ax[0].v>=50?"E":"I")+(ax[1].v>=50?"S":"N")+(ax[2].v>=50?"T":"F")+(ax[3].v>=50?"J":"P");
+ return {ax,sum,tie,_k:four}}
+function msec(r){const m=mshape(r);if(!m)return"";
+ return `<div class="sec mshape"><h3>힘이 발산되는 모양</h3><p class="sub">같은 크기의 존재력도 퍼져 나가는 모양은 사람마다 다르다. 네 힘이 어떤 길과 결로 나가는지 네 갈래로 봤어.</p>
+ <p style="font-weight:600;margin:0 0 14px">${m.sum}</p>
+ ${m.ax.map(x=>`<div class="mx"><div class="mxl"><span class="${x.v>=60?"on":""}">${x.l}</span><span class="${x.v<=40?"on":""}">${x.rr}</span></div><div class="mxb"><i style="left:${x.v}%"></i></div><p>${x.t}</p></div>`).join("")}
+ <p style="margin:12px 0 0">${m.tie}</p></div>`}
+function result(rr){
+  const r=rr||score();LASTR=rr?null:r;$("quiz").classList.add("hide");const R=$("res");R.classList.remove("hide");
+  const t1=r.t1,f1=r.f1,g=r.t_gate;
+  const WK=["출구의 층","출구의 수","여는 열쇠","쌓였을 때","생각의 폭"];const dataRows0=[["존재력 크기(PQ)",r.LV,200],...Object.entries(r.dir).map(([k,v])=>["힘이 나가는 방향 · "+k,v,100]),["드러내는 힘",r.D,21],["지키는 힘",r.KK,21],["내려놓는 힘",r.L,3],["지키는 힘 · 버팀",r.K,21],["지키는 힘 · 견딤",r.E,12],["지키는 힘 · 방패",r.B,12],["들이대는 힘",r.F,3],...Object.entries(r.type).map(([k,v])=>["유형 · "+k,v,100]),...Object.entries(r.form).map(([k,v])=>["사람 사이 · "+k,v,100]),...Object.entries(r.layer).map(([k,v])=>["출구의 층 · "+k,v,100]),...Object.entries(r.gate).map(([k,v])=>["출구의 갈래 · "+k,v,100]),...Object.entries(r.num).map(([k,v])=>["출구의 수 · "+k,v,100]),...Object.entries(r.key).map(([k,v])=>["여는 열쇠 · "+k,v,100]),...Object.entries(r.pile).map(([k,v])=>["쌓였을 때 · "+k,v,100]),...Object.entries(r.think).map(([k,v])=>["생각의 폭 · "+k,v,100]),...Object.entries(r.st).map(([k,v])=>["지금의 상태 · "+k,Math.round(v),100]),["남의 영향",r.S,8]];const dataRows=dataRows0.filter(([k])=>!WK.some(w=>k.startsWith(w)));
+  const json=JSON.stringify({유형30:r.n30,별명:r.T30[0],PQ:r.LV,방향:r.dir,D:r.D,K:r.KK,버팀:r.K,견딤:r.E,방패:r.B,들이대는힘:r.F,내려놓는힘:r.L,세기:r.wave,모양:r.shape,유형:r.type,사람사이:r.form,출구의층:r.layer,출구의갈래:r.gate,출구의수:r.num,여는열쇠:r.key,쌓였을때:r.pile,생각의폭:r.think,지금의상태:Object.fromEntries(Object.entries(r.st).map(([k,v])=>[k,Math.round(v)])),남의영향:r.S},(k,v)=>typeof v==="number"?Math.round(v*10)/10:v,1);
+  R.innerHTML=`
+  <p class="note">나의 존재력 · 버전 M 51문항</p>
+  <h2 class="big2">${r.n30}</h2>
+  <p class="line" style="margin:0 0 8px"><b>${r.T30[0]}</b></p>
+  <p style="margin:0 0 12px">${r.T30[1]}</p>
+  <p class="note" style="margin:0 0 10px">${r.side==="드러내는"?"존재를 드러내려는 힘이 유지하려는 힘보다 앞선다.":"존재를 유지하려는 힘이 드러내려는 힘보다 앞선다."} 힘이 향하는 곳은 ${r.t1}, 사람 사이에서 서는 자리는 ${r.f1}. 30가지 가운데 하나야. 세기와 출구는 아래에서 따로 봐.</p>
+  <div class="art30" role="img" aria-label="${r.T30[0]}">${ART[r.T30[0]]}</div>
+  <div class="sharebar saver"><div id="picd"><div id="pic"><p class="note">요약 그림 그리는 중…</p></div></div><div class="nav"><button class="btn main" id="saveimg">요약 그림 저장</button><button class="btn" id="saveall">결과 전체 저장</button><button class="btn" id="share">링크 보내기</button></div><p class="note" id="sharenote">링크 보내기를 누르면 내 PQ 점수와 별명이 같이 가.</p><p id="sm" class="note"></p></div>
+  <div class="sec"><h3>지금의 상태</h3><div class="stbox">${Object.entries(r.st).map(([k,v])=>{const p=Math.round(v),on=r.t_st.includes(k);return `<div${on?` class="on" style="border-color:${STC[k]}"`:""}><p>${ring(p,STC[k])}<span>${p}</span></p><b>${k}</b></div>`}).join("")}</div><p>${T.st[first(r.t_st)]} 가장 센 방향(${first(r.t_dir)})과 합치면, ${T.stdir[first(r.t_st)]}${r.LV>=135&&first(r.t_st)==="압력"?" 센 사람일수록 세게 눌리고, 펼칠 때가 오면 크게 펼친다. 지금은 눌린 쪽이라 터질 때의 폭도 크다.":r.LV>=135&&first(r.t_st)==="발현"?" 세기가 커서 끌림과 함께 질투·부딪힘도 같이 커지는 때야.":r.LV<70&&first(r.t_st)==="발현"?" 크게 출렁이지 않고 꾸준히 나가는 흐름이야.":""}</p></div>
+  <p class="line">${r.wave} · ${r.shape} · ${r.t_layer} 출구 · ${name(g)} · ${r.t_num} · 쌓이면 ${name(r.t_pile)} · 지금 ${name(r.t_st)}</p>
+  <p class="big2" style="font-size:clamp(20px,4.6vw,26px)">${grow(r)}</p>
+  <div class="sec"><h3>존재력의 크기</h3><p class="sub">드러내는 힘 + 지키는 힘. 지키는 힘은 내 것을 안 놓는 힘, 참고 견디는 힘, 남에게 안 휩쓸리는 방패를 합친 거야. 우열이 아니라 세기야. PQ는 0~200이고, 100이 세상의 가운데야. 100보다 높으면 가운데보다 센 쪽, 낮으면 잔잔한 쪽이야. 옆 사람과 견줄 때 크기가 보인다.</p>
+   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">PQ ${r.LV}</span><span class="note">${r.wave}</span></div>
+   ${gauge7(r.LV)}
+   <p>${T.wave[r.wave]}</p>${rows({"드러내는 힘":r.D,"지키는 힘":r.KK},21,"var(--d)")}<p><b>지키는 힘이 가장 센 곳: ${(()=>{const c=[["내 것을 안 놓을 때(버팀)",r.K/21],["힘든 일과 시간 앞(견딤)",r.E/12],["남의 말 앞(방패)",r.B/12]].sort((a,b)=>b[1]-a[1]);return c[0][0]})()}.</b> 버티고, 견디고, 막아 내는 건 모두 존재를 유지하려는 한 힘이야. 그 힘이 어디 앞에서 가장 세게 나오는지만 다르다. ${T.endure[r.tE]}</p><p><b>힘의 모양: ${r.shape}.</b> ${T.shape[r.shape]}</p></div>
+  ${msec(r)}
+  <div class="sec"><h3>한눈에 보는 내 존재력</h3><p class="sub">항목마다 0부터 100까지 따로 쟀어. 한 항목이 높다고 다른 항목이 깎이지 않아서, 여러 개가 함께 높게 나올 수 있어. 다른 사람과 견준 값은 아니야.</p><div class="piegrid">${deep(r)}</div></div>
+  <div class="sec"><h3>존재력의 방향</h3><p class="sub">힘이 향하는 곳(다섯 유형)과, 사람 사이에서 힘이 서는 자리(세 가지 형).</p>
+   ${rows(r.type,100,"var(--t)",r.t_type)}<p><b>${name(r.t_type)}.</b> ${r.t_type.map(k=>T.type[k]).join(" ")}</p>
+   ${rows(r.form,100,"var(--acc)",r.t_form)}<p><b>${name(r.t_form)}.</b> ${r.t_form.map(k=>T.form[k]).join(" ")}</p></div>
+  <div class="sec"><h3>힘이 나가는 방향</h3><p class="sub">무엇을 하려고 힘이 나가는지. 높고 낮음에 좋고 나쁨은 없다.</p>
+   ${rows(r.dir,100,"#a8475a",r.t_dir)}<p><b>가장 센 방향: ${name(r.t_dir)}.</b> ${r.t_dir.map(k=>T.dir[k]).join(" ")}${r.t_dir[0]==="생존"?" 지금 힘의 많은 몫이 버티기에 쓰이고 있어. 유형보다 지금의 상태를 먼저 봐.":""}${r.t_dir[0]==="인정"?" 출구가 사람의 시선 쪽으로 나 있어. 두 번째 방향이 그 시선을 어디서 받고 싶은지 알려 줘.":""}</p></div>
+  <div class="sec"><h3>출구 지도</h3><p class="sub">존재력은 어딘가로 흘러야 한다. 어느 층으로, 어느 갈래로, 몇 갈래로, 무엇이 열어 주는지.</p>
+   ${rows(r.layer,100,"var(--k)")}<p><b>${r.t_layer}.</b> ${T.layer[r.t_layer]}</p>
+   ${rows(r.gate,100,"#b5763a",g)}<p><b>주 출구: ${name(g)}.</b> ${g.map(k=>T.gate[k]).join(" ")}</p>
+   ${rows(r.num,100,"#7a7a8c")}<p><b>${r.t_num}.</b> ${T.num[r.t_num]}</p>
+   ${rows(r.key,100,"var(--s)",r.t_key)}<p><b>여는 열쇠: ${name(r.t_key)}.</b> ${r.t_key.map(k=>T.key[k]).join(" ")}</p></div>
+  <div class="sec"><h3>흐르지 못할 때</h3><p class="sub">흐르지 않으면 쌓이고, 쌓인 힘은 어딘가로 간다.</p>
+   ${rows(r.pile,100,"var(--d)",r.t_pile)}<p><b>${name(r.t_pile)}.</b> ${r.t_pile.map(k=>T.pile[k]).join(" ")}</p></div>
+  <div class="sec"><h3>생각의 폭</h3>${rows(r.think,100,"var(--k)")}<p>${T.think[r.t_think]}</p></div>
+  <div class="sec"><h3>남의 힘이 들어올 때</h3><p class="sub">남의 존재력이 나에게 올 때, 막는 방패와 물드는 정도는 따로 움직인다. 못 알아들어서 안 흔들리는 건 방패가 아니다. 알아듣고도 버티는 게 방패다. 모든 인간관계는 존재력의 작용이다. 태양이 지구를 끌고 돌듯, 존재력이 센 쪽이 약한 쪽을 끌어당긴다. 받아내는 힘이 크면 남의 힘을 받아서 내 것으로 돌리고, 작으면 그쪽으로 끌려간다.</p>
+   <p><b>방패: ${r.tB}</b></p>${gauge(r.B,12,["열린 문","고르는 방패","단단한 방패"],["#e3dcef","#b3a2cf","#6b4f8a"])}<p>${T.shield[r.tB]}</p>
+   <p><b>물드는 정도: ${r.inf}</b> (남의 기분·말·분위기)</p>${gauge(r.S,8,["덜 받는 쪽","가운데","잘 받는 쪽"],["#d7e6dc","#9cc4ab","#4f8a6a"])}<p>${T.inf[r.inf]}</p>
+   <p>${r.B>=9&&r.S>=6?"기분과 분위기는 잘 물들어도 뜻은 안 넘어간다. 마음은 흔들려도 길은 그대로 간다.":r.B<=4&&r.S<=2?"분위기에는 잘 안 물드는데, 누가 대놓고 밀어붙이면 그 뜻을 따라간다.":""}</p>
+   <p><b>들이대는 힘</b> (${H(r.F,3)}점) 흔들리지 않겠다는 고집을 먼저 들이미는 힘. ${T.sa[Math.min(3,Math.round(r.F))]}</p></div>
+  <div class="sec txt"><h3>내려놓는 힘</h3><p class="sub">고집이 나를 힘들게 한다는 걸 알아차리고, 평온을 위해 내려놓는 힘. 내려놓는 것도 존재력이 하는 일이다.</p>
+   <p><b>${H(r.L,3)}점</b> ${r.L>=3?"고집이 나를 힘들게 할 때 알아차리고 내려놓는다. 스님과 수행자가 가는 길과 같은 뿌리다. 붙잡는 힘이 센 사람일수록 내려놓을 때 크게 편해진다.":r.L>=1?"때에 따라 쥐고 때에 따라 놓는다. 무엇이 나를 지치게 하는지 알아차린 자리에서는 손을 뗀다.":"끝까지 쥐고 간다. 쥐는 힘이 그만큼 세다. 이 고집이 나를 힘들게 한다는 걸 알아차리는 때가 오면, 그 힘이 그대로 내려놓는 힘이 된다."}</p></div>
+  <div class="two">
+   <div class="sec txt"><h3>부딪힘이 커지는 자리</h3>${clash(r).map(x=>`<p>${x}</p>`).join("")}</div>
+   <div class="sec txt"><h3>출구가 열리는 상대</h3>${match(r).map(x=>`<p>${x}</p>`).join("")}</div>
+  </div>
+  <div class="sec"><h3>어울리는 일</h3>
+   <div class="jobgrp"><h4>${name(r.t_form)} ${name(r.t_type)}에게 어울리는 일</h4><div class="jobs">${[...new Set(r.t_type.flatMap(t=>r.t_form.flatMap(f=>JOBS[t][f])))].map(j=>`<span class="k">${j}</span>`).join("")}</div></div>
+   <div class="jobgrp"><h4>주 출구(${name(g)})에 어울리는 일</h4><div class="jobs">${[...new Set(g.flatMap(k=>GJOBS[k]))].map(j=>`<span>${j}</span>`).join("")}</div></div>
+   <ul class="jobnote"><li>${r.t_layer==="정신 쪽"?"정신 쪽 출구라, 이 가운데 생각·말·이해가 중심인 일에서 힘이 더 잘 흐른다.":r.t_layer==="몸·행동 쪽"?"몸·행동 쪽 출구라, 이 가운데 현장에서 몸을 쓰는 일에서 힘이 더 잘 흐른다.":"두 층을 오가서, 생각하는 일과 몸 쓰는 일이 섞인 자리가 맞다."}</li><li>${r.LV>=135?"세기가 커서 판이 크고 사람이 많은 곳이 맞고, 남의 판에 오래 갇히면 압력이 빨리 찬다.":r.LV>=70?"맞는 판을 만나면 크게 드러나는 곳이 맞다.":"깊고 오래 가는 곳, 한 사람 한 사람과 닿는 곳이 맞다."}</li><li>${r.t_num==="한 곳으로 몰림"?"출구가 한 곳으로 몰리니, 한 가지를 깊게 파는 자리에서 힘이 크게 드러난다.":r.t_num==="여러 갈래"?"출구가 여러 갈래라, 여러 일을 겹쳐 굴리는 자리가 맞다.":""}</li></ul></div>
+  <div class="sec"><h3>전체 데이터</h3><p class="sub">네가 고른 답으로 나온 모든 수치야. 다른 사람과 비교한 통계가 아니라 네 답 안에서 잰 값이고, 항목마다 따로 0~100이야. ${Q.length}문항으로 잰 모든 점수는 100점 기준이야(존재력 크기만 PQ 0~200, 가운데 100). 드러내는 힘 ${H(r.D,21)}점, 지키는 힘 ${H(r.KK,21)}점(버팀 ${H(r.K,21)}, 견딤 ${H(r.E,12)}, 방패 ${H(r.B,12)}을 합친 값), 쌓였을 때는 "${first(r.t_pile)}" 쪽이 ${Math.round(r.pile[first(r.t_pile)])}점으로 가장 높아.</p>
+   <div class="scroll"><table><thead><tr><th>항목</th><td></td><td class="v">점수</td></tr></thead><tbody>${dataRows.map(([k,v,m])=>`<tr><th>${k}</th><td class="g"><div><i style="width:${Math.min(100,v/m*100)}%"></i></div></td><td class="v">${H(v,m)}</td></tr>`).join("")}</tbody></table></div></div>
+  <p class="note">이 결과는 고른 게 아니라 모계로 내려온 존재력과 조상의 성향, 겪은 일, 사회의 집단 무의식이 지금 이 모양으로 나와 있는 거야. 알아채는 것까지 운명이고, 깨닫게 되면 정해진 흐름을 알고 사는 형태가 된다.</p>
+  <div class="nav"><button class="btn main" id="again">다시 풀기</button><span id="cm" class="note" style="margin-left:auto;align-self:center"></span><button class="btn" id="copy">결과 복사</button></div>`;
+  {const KEEP=["존재력의 크기","힘이 발산되는 모양","어울리는 일"];R.querySelectorAll(".sec").forEach(e=>{const h=e.querySelector("h3");if(!h||!KEEP.includes(h.textContent))e.remove()});
+   const cl=[...R.querySelectorAll(":scope > p.note")].pop();const box=`<div class="sec deepgo"><h3>더 깊이 들어가 보기</h3><p>심화버전은 93문항이야. 다섯 유형과 여덟 방향을 하나씩 풀어 주고, 출구 지도, 쌓였을 때 가는 곳, 남의 힘이 들어올 때, 내려놓는 힘까지 항목마다 따로 읽어 줘.</p><p>지금 이 결과가 어디서 왔는지, 내 힘이 어느 길로 흐르는지 한 겹 더 가까이 보여.</p><a class="btn main" href="./">심화버전 해 보기</a></div>`;
+   if(cl)cl.insertAdjacentHTML("beforebegin",box);else R.insertAdjacentHTML("beforeend",box)}
+  makePic(r);$("saveimg").addEventListener("click",()=>saveImg());
+  $("again").addEventListener("click",()=>{A=[];cur=0;save();show();window.scrollTo({top:0})});
+  $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`존재력 테스트 (PQ) 버전 M\n${r.n30} · ${r.T30[0]}\n${r.wave} PQ ${r.LV} (드러냄 ${H(r.D,21)}, 지킴 ${H(r.KK,21)}, ${r.shape})\n출구: ${r.t_layer}, ${name(g)}, ${r.t_num}, 여는 열쇠 ${name(r.t_key)}\n쌓이면: ${name(r.t_pile)}\n생각의 폭: ${r.t_think}\n요즘: ${name(r.t_st)}\n남의 영향: ${H(r.S,8)}점 (${r.inf})\n\n${json}`);$("cm").textContent="복사했어."}catch(e){$("cm").textContent="복사가 막혔어."}});
+}
+function start(d){if(shut())return;if((location.hash||"").startsWith("#r=")){const sr=dec(location.hash);if(sr){const here=Q.length>60?"deep":"normal";if(sr._kind!==here){location.replace((here==="deep"?"normal.html":"index.html")+location.hash);return}document.body.classList.remove("intro","qm");viewShared(sr);return}history.replaceState(null,"",location.pathname+location.search)}if(d&&Array.isArray(d.A)){A=d.A;cur=d.cur|0}else{cur=Math.min(A.length,Q.length)}document.body.classList.add(A.length?"qm":"intro");show()}
+$("start").addEventListener("click",()=>{document.body.classList.remove("intro");document.body.classList.add("qm");window.scrollTo({top:0})});
+hot?.ready?hot.ready(start):start(hot?.data??null);
+}
+</script>
+</body>
+</html>

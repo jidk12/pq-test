@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: 페이지 파일만 모으기
-        run: mkdir site && cp index.html normal.html og.png og_normal.png og_normal38.png og_deep93.png site/
+        run: mkdir site && cp index.html normal.html og.png og_normal.png og_normal38.png og_deep93.png m.html og_m.png site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
