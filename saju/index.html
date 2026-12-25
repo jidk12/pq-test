@@ -236,6 +236,7 @@ function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사
   const start=b=>'인신사해'[['인오술','신자진','사유축','해묘미'].findIndex(g=>g.includes(b))];
   const N12=[['지살','새로운 곳으로 첫발을 떼는 힘'],['진도화','네 자리에서 시선을 뚜렷이 끄는 힘, 실제로 켜진 자리'],['월살','메마른 자리에서 버티며 속을 다지는 힘'],['망신살','숨기던 것이 드러나며 이름이 알려지는 힘'],['장성살','한가운데에서 이끄는 힘'],['반안살','안장에 올라앉듯 자리를 잡는 힘'],['진역마','움직이고 옮겨 가는 힘이 실제로 켜진 자리'],['육해살','오래 묵은 것을 붙들고 예민하게 알아채는 힘'],['화개','홀로 깊어지는 예술과 영성의 힘'],['겁살','빼앗기고 빼앗으며 크게 겨루는 힘'],['재살','갇힌 듯한 자리에서 꾀를 내는 힘'],['천살','내 뜻 밖의 큰 힘 앞에 서는 자리']];
   N12.forEach(([n,d],k)=>add(n,at((b,i)=>[0,2].some(q=>q!==i&&br[q]&&BRS[(BRS.indexOf(start(br[q]))+k)%12]===b)),d));
+  {const CH='자오축미인신묘유진술사해',gg=(typeof R!=='undefined'&&R&&R.gong)||'';o.forEach(x=>{if(x[0]!=='진역마')return;const bs=x[3].map(i=>br[i]);if(bs.some(b=>{const k=CH.indexOf(b),op=CH[k^1];return br.includes(op)}))x[2]+='. 맞은편 글자와 부딪혀서 움직임이 켜져 있어';if(bs.some(b=>gg.includes(b)))x[2]+='. 이 자리는 비어 있어서 움직여도 손에 쥐는 것보다 흘려보내는 쪽이야'})}
   {const has=n=>new Set(o.filter(x=>x[0]===n).flatMap(x=>x[3]));const jd=has('진도화'),jy=has('진역마');add('도화살',at((b,i)=>'자오묘유'.includes(b)&&!jd.has(i)),'시선을 끄는 힘이 은은하게 도는 자리');add('역마살',at((b,i)=>'인신사해'.includes(b)&&!jy.has(i)),'움직이는 힘이 은은하게 도는 자리')}
   // 일주와 글자 짝
   const pil=L=>[0,1,2,3].filter(i=>br[i]&&L.split(' ').includes(st[i]+br[i]));
@@ -270,6 +271,7 @@ function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사
   add('진신',pil('갑자 갑오 기유 기묘').filter(i=>i===2),'앞으로 나아가는 힘');add('퇴신',pil('임진 임술 정축 정미').filter(i=>i===2),'물러나서 나누는 힘');
   add('복덕수기',pil('을사 을유 을축 정사 정유 정축 기사 기유 기축 신사 신유 신축 계사 계유 계축').filter(i=>i===2),'맑고 부드러운 총기');
   add('사관',pil(({갑:'경인',을:'신묘',병:'을사',정:'무오',무:'정사',기:'경오',경:'임신',신:'계유',임:'계해',계:'임술'})[D]||'x'),'글과 배움이 이름을 얻는 힘');
+  add('천문성',[0,1,2,3].filter(i=>br[i]&&'묘미술해'.includes(br[i])&&[i-1,i+1].some(j=>br[j]&&'묘미술해'.includes(br[j]))),'하늘 문이 열려 보이지 않는 것을 알아채는 힘');
   if(br.includes('술')&&br.includes('해'))add('천라(천라지망)',at(b=>'술해'.includes(b)),'하늘 쪽 그물, 보이지 않는 것을 깊이 파고드는 힘');if(br.includes('진')&&br.includes('사'))add('지망(천라지망)',at(b=>'진사'.includes(b)),'땅 쪽 그물, 현실의 틀 안에서 깊이 파고드는 힘');
   return o}
 // 신살 풀이: 큰 줄기에 색을 입히는 정도로. 힘이 어느 문으로 새어 나오는지
@@ -283,7 +285,7 @@ function starRead(L){if(!L.length)return'<p class="note" style="margin-top:8px">
     ['배우고 말하고 쓰는 문',['문창','문곡','학당','관귀','천의','삼기','복덕','사관'],'안에 쌓인 것이 글과 말과 공부, 돌보는 손으로 나와.'],
     ['사람의 눈길을 끄는 문',['진도화','도화','홍염','홍란','천희','망신'],'가만히 있어도 눈길이 모이고, 드러나는 데서 힘이 붙어.'],
     ['움직이고 옮겨 가는 문',['진역마','역마','지살','겁살','진신','피마'],'머물 때보다 옮기고 떠나고 새로 시작할 때 힘이 통해.'],
-    ['홀로 깊어지는 문',['화개','고신','과숙','고란','귀문','월살','월공','천라','지망','효신','천살','의부','팔전','퇴신','사폐'],'사람들 속보다 혼자 있는 시간에 힘이 모이고, 느낌과 직감이 깊어져.'],
+    ['홀로 깊어지는 문',['화개','고신','과숙','고란','귀문','월살','월공','천라','지망','천문','효신','천살','의부','팔전','퇴신','사폐'],'사람들 속보다 혼자 있는 시간에 힘이 모이고, 느낌과 직감이 깊어져.'],
     ['날을 세워 밀고 가는 문',['양인','백호','괴강','현침','비인','장성','간여','탕화','반안','금신','혈인'],'부드럽게 돌아가기보다 한 번에 세게, 끝까지 가는 쪽으로 힘이 나와.'],
     ['밀고 당기며 맞춰 가는 문',['원진','음양','격각','급각','낙정','십악','재살','육해','단교','유하','구추','천전'],'어긋남과 멈춤을 겪으면서 결이 다듬어져.']];
   const door=x=>G.find(g=>g[1].some(k=>x[0].startsWith(k)))||G[6];
@@ -296,7 +298,7 @@ function starRead(L){if(!L.length)return'<p class="note" style="margin-top:8px">
   if(rep.length)h+=`<p style="margin-top:12px">${rep.slice(0,3).join(', ')}처럼 여러 자리에 겹쳐 앉은 힘은 삶의 여러 장면에서 같은 색으로 되풀이돼.</p>`;
   const cw=[0,1,2,3].map(i=>L.filter(x=>x[3].includes(i)).length),mw=cw.indexOf(Math.max(...cw));
   h+=`<p style="margin-top:12px">가장 많이 모인 곳은 ${W[mw]} 쪽이야. 거기서 이 색들이 제일 짙게 보여.</p>`;
-  return h+`<details><summary>신살 ${L.length}가지 하나씩 보기</summary>${rows(L,'')}</details>`}
+  return h+`<details><summary>신살 ${L.length}가지 하나씩 보기</summary>${rows(L,'')}<p class="note" style="margin-top:8px">신살은 책마다 기준이 다른 것이 있어. 여기서는 가장 널리 쓰는 기준 하나로 골랐어.</p></details>`}
 const jo2=w=>((w.charCodeAt(w.length-1)-44032)%28?'이 여기에 들어':'가 여기에 들어');
 const rows=(L,none)=>L.length?`<ul class="rel">${L.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]}</span></li>`).join('')}</ul>`:`<p class="note" style="margin-top:8px">${none}</p>`;
 function table(){
@@ -423,7 +425,7 @@ ${mbsH}
 <p>${nowd.l.dir>0?'지금은 힘이 밖으로 펼쳐지는 때야. 더 밀지 않아도 때가 이미 그 일을 하고 있어. 그걸 알아차리면 서두름이 조금 가벼워져.':nowd.l.dir<0?'지금은 힘이 안으로 모이는 때야. 겉이 조용하다고 아무 일도 없는 게 아니야. 억지로 바로잡으려 할 때 어그러지고, 그대로 둘 때 제자리를 찾는 것들이 있어.':'지금은 힘이 어느 쪽으로도 크게 기울지 않는 때야. 기울지 않는 자리에서는 네가 무엇을 바라보는지가 더 또렷이 보여.'}</p>
 <p class="last">${M.T?'정리하면, 일어난 일은 옳고 그름이 아니라 힘이 움직인 결과야. 그 구조가 보이면 같은 일이 다르게 보여.':'네 삶에 일어난 일은 잘잘못이 아니라, 네 힘이 제 길을 찾아 움직인 자국이야.'}</p></div></section>
 <section id="kd0"><div class="wrap"><details id="kind"><summary>사주를 공부하는 사람을 위한 자리</summary><p>여기는 사주 용어 그대로야. 용신론에서 사주를 나누는 ${KINDS.L.length}가지 모양 가운데 ${ks.length}가지가 보여. 용신은 ${EN[y]}(${E.REL[r]}), 희신 ${EN[c.hee]}, 기신 ${EN[c.gi]}${c.yak!==null?', 약신 '+EN[c.yak]:''}.</p><ul class="kd">${ks.map(k=>`<li><b>${k.n}</b>${k.d}${k.why?' '+k.why:''}</li>`).join('')}</ul>${[...new Set(KINDS.L.map(k=>k[0]))].map(g=>`<h3 style="margin-top:22px">${g}</h3><ul class="kd">${KINDS.L.map((k,i)=>k[0]===g?`<li class="${ks.some(x=>x.i===i)?'on':''}"><b>${k[1]}</b>${k[2]}</li>`:'').join('')}</ul>`).join('')}</details></div></section>
-<section id="bt"><div class="wrap"><h2 class="nwo">보내기</h2><p class="sub nwo">해석만 보내면 생년월일·여덟 글자·나이는 빠져</p><div class="nwo" style="margin-bottom:10px"><label for="snm">보낼 때 보일 이름이나 별명</label><input id="snm" maxlength="12" placeholder="안 적어도 돼" value="${nm}"></div><div class="btns"><button type="button" id="so" class="nwo">해석만 링크</button><button type="button" id="sg" class="nwo">해석만 그림</button><button type="button" id="sa" class="nwo">전체 링크</button><button type="button" id="cp">풀이 글 복사</button></div><p class="note" id="cps" role="status" style="margin-top:10px"></p><button type="button" id="again" class="re" style="margin-top:10px">날짜 다시 입력</button></div></section>`;
+<section id="bt"><div class="wrap"><h2 class="nwo">보내기</h2><p class="sub nwo">해석만 보내면 생년월일·여덟 글자·나이는 빠져</p><div class="nwo" style="margin-bottom:10px"><label for="snm">보낼 때 보일 이름이나 별명</label><input id="snm" maxlength="12" placeholder="안 적어도 돼" value="${nm}"></div><div class="btns"><button type="button" id="so" class="nwo">생년월일 빼고 링크</button><button type="button" id="sg" hidden style="display:none"></button><button type="button" id="sa" class="nwo">전체 링크</button><button type="button" id="cp">풀이 글 복사</button></div><p class="note" id="cps" role="status" style="margin-top:10px"></p><button type="button" id="again" class="re" style="margin-top:10px">날짜 다시 입력</button></div></section>`;
   $('chart').after($('man'));$('man').classList.remove('in');void $('man').offsetWidth;$('man').classList.add('in');clearTimeout(AT);document.body.classList.remove('still');AT=setTimeout(()=>document.body.classList.add('still'),1200);const o=$('out'),ord=['pw','el','key','luck','yr1','mbs',...(M.T?['why','me']:['me','why']),'fin','kd0','bt'];ord.forEach(i=>$(i)&&o.append($(i)));
   $('out').hidden=false;
   const y0=new Date().getFullYear();sel=Math.max(0,R.dw.findIndex(d=>y0>=d.y&&y0<d.y+10));ysel=Math.max(0,Math.min(9,y0-R.dw[sel].y));drawLuck();
