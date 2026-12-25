@@ -323,30 +323,31 @@ function starRead(L){if(!L.length)return'<p class="note" style="margin-top:8px">
   const W=['바깥과 어린 시절','일터와 사회','나와 가까운 사람 사이','속마음과 앞날'],C=['연주','월주','일주','시주'];
   const G=SG;
   const door=x=>(sgOf(x[0])||[null])[0];
-  let h=`<p style="margin-top:8px">신살은 큰 줄기에 색을 입히는 정도로 보면 돼. 이름은 많아도 읽는 눈은 열두 갈래야. 같은 갈래가 여러 개 겹칠수록 그 힘이 세.</p>`;
+  let h=`<p style="margin-top:8px">아래 이름들은 타고난 힘에 덧붙는 작은 색깔이야. 이름은 많아도 열두 갈래로 묶여. 같은 갈래가 여러 개 겹칠수록 그 힘이 세.</p>`,fold='';
   G.map(g=>[g,L.filter(x=>door(x)===g).sort((p,q)=>sgOf(p[0])[1]-sgOf(q[0])[1])]).filter(d=>d[1].length).sort((p,q)=>q[1].length-p[1].length).forEach(([g,a])=>{
-    h+=`<p style="margin-top:12px"><b>${g[0]}</b> <span class="note">${a.length}가지${a.length>=3?' · 여러 겹':''}</span></p><div class="sg-names">${a.slice(0,5).map(x=>`<span>${x[0]}</span>`).join('')}${a.length>5?`<span>+${a.length-5}</span>`:''}</div><p>${g[2]}${a.length>=3?' 여러 개가 겹쳐서 이 힘이 센 편이야.':''}</p>`});
+    h+=`<p style="margin-top:12px"><b>${g[0]}</b> <span class="note">${a.length}가지${a.length>=3?' · 여러 겹':''}</span></p><div class="sg-names">${a.slice(0,5).map(x=>`<span>${x[0]}</span>`).join('')}${a.length>5?`<span>+${a.length-5}</span>`:''}</div>`;fold+=`<p style="margin-top:10px"><b>${g[0]}</b><br>${g[2]}${a.length>=3?' 여러 개가 겹쳐서 이 힘이 센 편이야.':''}</p>`});
+  const vis=h;h='';
   const rep=L.filter(x=>x[3].length>1).map(x=>x[0]);
   if(rep.length)h+=`<p style="margin-top:12px">${rep.slice(0,3).join(', ')}처럼 여러 자리에 겹쳐 앉은 힘은 삶의 여러 장면에서 같은 색으로 되풀이돼.</p>`;
   {const has=k=>L.filter(x=>x[0].startsWith(k)),cnt=k=>new Set(has(k).flatMap(x=>x[3])).size,B=(R&&R.br||[]).filter(Boolean),S=(R&&R.st)||[],w=[];
     const bh=cnt('백호살'),gg=cnt('괴강살'),dh=cnt('진도화')+cnt('도화살'),ym=cnt('진역마')+cnt('역마살'),h1=['인','사','신'].filter(x=>B.includes(x)).length,h2=['축','술','미'].filter(x=>B.includes(x)).length;
     const pg=S.some((x,i)=>x&&i!==2&&E.tenGod(S[2],x)==='편관')||B.some(x=>E.tenGod(S[2],x,true)==='편관');
-    const pw=(set)=>{const ps=[0,1,2,3].filter(i=>R.br[i]&&set.includes(R.br[i]));if(!ps.length)return'';const k=ps.length>=2||ps.includes(0)?'강':ps.includes(2)?'준':'약';return` 세기는 ${k==='강'?'강한 편이야':k==='준'?'중간쯤이야':'은은한 편이야'}(${ps.length>=2?'글자가 '+ps.length+'개':ps.includes(0)?'뿌리 자리인 연지':ps.includes(2)?'나의 자리인 일지':'월지나 시지'}).`};
-    if(bh)w.push('백호살은 한 번에 크게 터지는 힘이야. 몸을 쓰거나, 칼과 권한을 쥐고 사람을 살리고 지키는 일처럼 남들이 버거워하는 자리로 힘이 나가.');
-    if(gg)w.push('괴강살은 몸과 기술을 단련해서 힘으로 밀고 가는 길이야. 버티고 겨루는 자리에서 힘이 붙어.');
-    if(bh&&gg)w.push('둘이 같이 있어서 세고 거친 일을 감당하는 힘이 두 겹이야.');
-    if(dh)w.push(dh>=2?'도화가 두 자리 넘게 있어서 시선이 크게 모여. 사람들 앞에 서고 보이는 일로 힘이 나가.':'도화는 사람들 앞에 서고 보이는 일 쪽으로 힘이 나가는 길이야.');if(dh)w[w.length-1]+=pw('자오묘유');
-    if(ym)w.push('역마는 먼 곳, 다른 나라, 낯선 사람과 닿는 쪽으로 힘이 나가는 길이야.'+(has('진역마').some(x=>x[3].includes(0))||(B[0]&&'인신사해'.includes(R.br[0]))?'':''));
+    const pw=(set)=>{const ps=[0,1,2,3].filter(i=>R.br[i]&&set.includes(R.br[i]));if(!ps.length)return'';const k=ps.length>=2||ps.includes(0)?'강':ps.includes(2)?'준':'약';return` 이 힘은 ${k==='강'?'센 편이야':k==='준'?'중간쯤이야':'은은한 편이야'}. ${ps.length>=2?'여러 자리에 겹쳐 있거든':ps.includes(0)?'어릴 때부터 밴 뿌리 자리에 있거든':ps.includes(2)?'나 자신의 자리에 있거든':'일터나 속마음 쪽 자리에 하나 있거든'}.`};
+    if(bh)w.push('한 번에 크게 터지는 힘(백호살)이 있어. 몸을 쓰거나, 칼과 권한을 쥐고 사람을 살리고 지키는 일처럼 남들이 버거워하는 자리로 힘이 나가.');
+    if(gg)w.push('몸과 기술을 단련해서 힘으로 밀고 가는 힘(괴강살)이 있어. 버티고 겨루는 자리에서 힘이 붙어.');
+    if(bh&&gg)w.push('이 둘이 같이 있어서 세고 거친 일을 감당하는 힘이 두 겹이야.');
+    if(dh)w.push(dh>=2?'시선을 끄는 힘(도화)이 두 자리 넘게 있어서 시선이 크게 모여. 사람들 앞에 서고 보이는 일로 힘이 나가.':'시선을 끄는 힘(도화)이 있어. 사람들 앞에 서고 보이는 일 쪽으로 힘이 나가.');if(dh)w[w.length-1]+=pw('자오묘유');
+    if(ym)w.push('옮겨 다니는 힘(역마)이 있어. 먼 곳, 다른 나라, 낯선 사람과 닿는 쪽으로 힘이 나가.'+(has('진역마').some(x=>x[3].includes(0))||(B[0]&&'인신사해'.includes(R.br[0]))?'':''));
     if(ym)w[w.length-1]+=pw('인신사해');
-    if(B.some(x=>'진술축미'.includes(x)))w.push('화개는 안으로 파고드는 힘이야. 믿음과 공부, 예술, 보이지 않는 것을 다루는 쪽으로 힘이 나가.'+pw('진술축미'));
-    if(h1>=3)w.push('인, 사, 신 세 글자가 다 모여 서로 다그치는 힘이 있어. 법과 규칙, 다툼을 가르고 바로잡는 일 쪽으로 힘이 나가.');
-    if(h2>=3)w.push('축, 술, 미 세 글자가 다 모여 안으로 다그치는 힘이 있어. 믿음과 영성, 보이지 않는 것을 다루는 쪽으로 힘이 나가.');
+    if(B.some(x=>'진술축미'.includes(x)))w.push('안으로 파고드는 힘(화개)이 있어. 믿음과 공부, 예술, 보이지 않는 것을 다루는 쪽으로 힘이 나가.'+pw('진술축미'));
+    if(h1>=3)w.push('서로 다그치는 세 힘이 다 모여 있어(인사신 삼형). 법과 규칙, 다툼을 가르고 바로잡는 일 쪽으로 힘이 나가.');
+    if(h2>=3)w.push('안으로 다그치는 세 힘이 다 모여 있어(축술미 삼형). 믿음과 영성, 보이지 않는 것을 다루는 쪽으로 힘이 나가.');
     const lay=[bh,gg,pg,h1>=3||h2>=3].filter(Boolean).length;
     if(lay>=3)w.push('센 힘이 여러 겹으로 겹쳐 있어. 버거운 자리일수록 힘이 붙고, 조직의 위쪽으로 올라가는 길이 나 있어.');
     if(w.length)h+=`<p style="margin-top:12px"><b>힘이 나가는 길</b><br>${w.join(' ')}</p>`}
   const cw=[0,1,2,3].map(i=>L.filter(x=>x[3].includes(i)).length),mw=cw.indexOf(Math.max(...cw));
   h+=`<p style="margin-top:12px">가장 많이 모인 곳은 ${W[mw]} 쪽이야. 거기서 이 색들이 제일 짙게 보여.</p>`;
-  return h+`<details><summary>신살 ${L.length}가지 하나씩 보기</summary>${rows(L,'')}<p class="note" style="margin-top:8px">신살은 책마다 기준이 다른 것이 있어. 여기서는 가장 널리 쓰는 기준 하나로 골랐어.</p></details>`}
+  return vis+`<details><summary>신살 풀이 보기</summary>${fold}${h}</details><details><summary>신살 ${L.length}가지 하나씩 보기</summary>${rows(L,'')}<p class="note" style="margin-top:8px">신살은 책마다 기준이 다른 것이 있어. 여기서는 가장 널리 쓰는 기준 하나로 골랐어.</p></details>`}
 const jo2=w=>((w.charCodeAt(w.length-1)-44032)%28?'이 여기에 들어':'가 여기에 들어');
 const rows=(L,none)=>L.length?`<ul class="rel">${L.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]}</span></li>`).join('')}</ul>`:`<p class="note" style="margin-top:8px">${none}</p>`;
 function table(){
@@ -363,10 +364,10 @@ function table(){
 <table class="pil"><caption hidden>사주 여덟 글자</caption><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">시주</th><th scope="col">일주</th><th scope="col">월주</th><th scope="col">연주</th></tr></thead><tbody>
 ${row('십신',i=>i===2?'나':E.tenGod(D,st[i]))}<tr>${O.map(i=>z(st[i],0,i)).join('')}</tr><tr>${O.map(i=>z(br[i],1,i)).join('')}</tr>
 ${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(x=>x[0]).join(''),'hid')}${row('12운성',i=>un(D,br[i]))}${row('공망',i=>R.gong.includes(br[i])?'공망':'-')}<tr class="ss tt">${O.map(i=>`<td>${st[i]?tie(i):''}</td>`).join('')}</tr><tr class="ss">${O.map(i=>`<td>${st[i]?(a=>a.slice(0,3).map(x=>`<span${x[0].length>6?' class="lg"':''}>${x[0]}</span>`).join('')+(a.length>3?`<button type="button" class="more" aria-expanded="false" aria-label="${POS[i]} 신살 ${a.length-3}개 더 보기">+${a.length-3}</button><div class="rest" hidden>${a.slice(3).map(x=>`<span${x[0].length>6?' class="lg"':''}>${x[0]}</span>`).join('')}</div>`:''))(SS.filter(x=>x[3].includes(i)).map((x,k)=>[x,k]).sort((p,q)=>(pr(p[0][0])-pr(q[0][0]))||p[1]-q[1]).map(x=>x[0])):''}</td>`).join('')}</tr></tbody></table>
-<h3>대운 <span class="note">${R.dw[0].age}살부터 10년마다 (세는나이)</span></h3>${lk(dw,x=>x.age+'세',x=>y0>=x.y&&y0<x.y+10,'대운')}
-<h3>세운 <span class="note">${y0-1}년부터 ${y0+7}년까지</span></h3>${lk(yr,x=>x.y,x=>x.y===y0,'세운')}
-<h3>월운 <span class="note">${my}년, 달마다 5일 앞뒤 절기에 바뀌어</span></h3>${lk(mo.slice(0,6),x=>x.m+'월',x=>x.now,'월운 2월부터 7월')}${lk(mo.slice(6),x=>x.m+'월',x=>x.now,'월운 8월부터 다음 해 1월')}
-<h3>합과 충</h3>${rows(TT,'서로 묶이거나 부딪치는 글자가 없어.')}<div id="srd"><h3>신살 풀이</h3>${starRead(SS)}</div>`;rd($('srd'),'y','star');
+<h3>10년 흐름 <span class="note">대운 · ${R.dw[0].age}살부터 10년마다 (세는나이)</span></h3>${lk(dw,x=>x.age+'세',x=>y0>=x.y&&y0<x.y+10,'대운')}
+<h3>해마다 흐름 <span class="note">세운 · ${y0-1}년부터 ${y0+7}년까지</span></h3>${lk(yr,x=>x.y,x=>x.y===y0,'세운')}
+<h3>달마다 흐름 <span class="note">월운 · ${my}년, 달마다 5일 앞뒤 절기에 바뀌어</span></h3>${lk(mo.slice(0,6),x=>x.m+'월',x=>x.now,'월운 2월부터 7월')}${lk(mo.slice(6),x=>x.m+'월',x=>x.now,'월운 8월부터 다음 해 1월')}
+<h3>글자끼리 당기고 부딪히는 힘 <span class="note">합과 충</span></h3>${rows(TT,'서로 묶이거나 부딪치는 글자가 없어.')}<div id="srd"><h3>신살 풀이</h3>${starRead(SS)}</div>`;rd($('srd'),'y','star');
   $('man').querySelectorAll('.more').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
   $('man').hidden=false;
 }
