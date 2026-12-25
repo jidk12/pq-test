@@ -52,7 +52,7 @@ details{margin-top:14px}summary::before{content:'+';font-size:22px;margin-right:
 <div class="c6 h"><label for="nm">이름이나 별명</label><input id="nm" maxlength="12" placeholder="안 적어도 돼"></div>
 <fieldset class="c6 h"><legend>성별</legend><div class="seg"><label><input type="radio" name="sx" id="sxm" value="male" checked><span>남</span></label><label><input type="radio" name="sx" id="sxf" value="female"><span>여</span></label></div></fieldset>
 <div class="c7"><div class="dt"><div><label for="yr">태어난 해</label><input id="yr" maxlength="14" placeholder="예: 1983년" value="1990년" aria-describedby="bdr"></div><div><label for="md">월일</label><input id="md" maxlength="10" placeholder="예: 1월16일" value="5월 15일" aria-describedby="bdr"></div><fieldset><legend>달력</legend><div class="seg"><label><input type="radio" name="cal" id="cals" value="s" checked><span>양력</span></label><label><input type="radio" name="cal" id="call" value="l"><span>음력</span></label></div></fieldset></div><p class="note" id="bdr" role="status"></p><label class="chk" id="leapw" hidden><input type="checkbox" id="leap">윤달이야</label></div>
-<div class="c5"><label for="tm">태어난 시간 (직접 써 줘)</label><div class="tm"><select id="ap" aria-label="오전 오후"><option value="am">오전</option><option value="pm" selected>오후</option></select><input id="tm" inputmode="numeric" maxlength="12" placeholder="예: 0230" value="2:30" aria-describedby="tmr"></div><p class="note" id="tmr" role="status"></p><label class="chk"><input type="checkbox" id="nt">시간을 몰라</label></div>
+<div class="c5"><label for="si">태어난 시간</label><select id="si" aria-describedby="tmr"><option value="0">자시 (23시~1시)</option><option value="1">축시 (1시~3시)</option><option value="2">인시 (3시~5시)</option><option value="3">묘시 (5시~7시)</option><option value="4">진시 (7시~9시)</option><option value="5">사시 (9시~11시)</option><option value="6">오시 (11시~13시)</option><option value="7" selected>미시 (13시~15시)</option><option value="8">신시 (15시~17시)</option><option value="9">유시 (17시~19시)</option><option value="10">술시 (19시~21시)</option><option value="11">해시 (21시~23시)</option><option value="x">분까지 직접 쓰기</option></select><div class="tm" id="tmw" hidden style="margin-top:8px"><select id="ap" aria-label="오전 오후"><option value="am">오전</option><option value="pm" selected>오후</option></select><input id="tm" inputmode="numeric" maxlength="12" placeholder="예: 0230" value="2:30" aria-describedby="tmr"></div><p class="note" id="tmr" role="status"></p><label class="chk"><input type="checkbox" id="nt">시간을 몰라</label></div>
 <div class="c12"><label for="ct">태어난 곳</label><select id="ct"><option value="126.978">서울·경기·인천</option><option value="127.385">대전·충청</option><option value="126.852">광주·전라</option><option value="128.601">대구·경북</option><option value="129.075">부산·울산·경남</option><option value="128.876">강릉·강원 동쪽</option><option value="126.531">제주</option><option value="135">지역 시간 보정 안 함</option></select><p class="note" style="margin-top:6px">시계 시간과 해의 시간이 다른 만큼(서울은 약 32분) 맞춰. 옛 서머타임도 같이 풀어.</p></div>
 <p id="err" class="c12" role="alert"></p><button class="go c12">풀이 보기</button><p class="note c12"><span id="ex">지금 적힌 날짜는 예시야. </span>적은 내용은 이 기기 밖으로 나가지 않아.</p></form></div>
 <div id="man" class="wrap" hidden></div><div id="out" hidden></div></main>
@@ -75,7 +75,7 @@ function day8(){const y=$('yr').value.match(/\d+/g)||[],m=$('md').value.match(/\
   else if(m.length>1)[M,D]=m;else if(m[0]&&m[0].length>2&&m[0].length<5){M=m[0].slice(0,-2);D=m[0].slice(-2)}
   if(a.length===2)a=(+a>new Date().getFullYear()%100?'19':'20')+a;
   return a.length===4&&+M>0&&+M<13&&+D>0&&+D<32?a+String(+M).padStart(2,'0')+String(+D).padStart(2,'0'):''}
-const read=()=>({nm:$('nm').value.trim(),sx:$('sxf').checked?'female':'male',l:$('call').checked,leap:$('leap').checked,bd:day8(),tm:time24(),nt:$('nt').checked,ct:$('ct').value});
+const read=()=>({nm:$('nm').value.trim(),sx:$('sxf').checked?'female':'male',l:$('call').checked,leap:$('leap').checked,bd:day8(),si:$('si').value,tm:$('si').value==='x'?time24():String(+$('si').value*2).padStart(2,'0')+':00',nt:$('nt').checked,ct:$('ct').value});
 function calc(q){
   const n=q.bd.replace(/\D/g,'');if(n.length!==8)throw Error('태어난 해와 월일을 적어 줘. 1983년, 1월16일이나 1983, 0116처럼 쓰면 돼.');
   const y=+n.slice(0,4),m=+n.slice(4,6),d=+n.slice(6);if(y<1900||y>new Date().getFullYear())throw Error('1900년부터 올해까지 태어난 날만 볼 수 있어.');
@@ -83,7 +83,7 @@ function calc(q){
   const[h,mi]=q.nt?[12,0]:q.tm.split(':').map(Number);let r,plain;
   const base={year:y,month:m,day:d,hour:h,minute:mi,isLunar:q.l,isLeapMonth:q.l&&q.leap,gender:q.sx,dayBoundary:'jasi'};
   const run=lon=>MS.calculateFourPillars({...base,trueSolarTime:{longitude:lon,applyEquationOfTime:false}});
-  try{r=run(q.nt?135:+q.ct);plain=run(135)}catch(e){throw Error(q.l?'그 음력 날짜는 없어. 날짜나 윤달 표시를 다시 봐 줘.':'그 날짜는 없어. 다시 봐 줘.')}
+  const bySi=q.si!==undefined&&q.si!=='x';try{r=run(q.nt||bySi?135:+q.ct);plain=run(135)}catch(e){throw Error(q.l?'그 음력 날짜는 없어. 날짜나 윤달 표시를 다시 봐 줘.':'그 날짜는 없어. 다시 봐 줘.')}
   const P=[r.year,r.month,r.day,q.nt?null:r.hour],st=P.map(p=>p&&p.heavenlyStem),br=P.map(p=>p&&p.earthlyBranch),c=E.analyze(st,br);
   const so=q.l?MS.lunarToSolar(y,m,d,base.isLeapMonth):{year:y,month:m,day:d};
   const dw=r.luckPillars.pillars.slice(0,9).map(p=>({age:p.age,y:so.year+p.age-1,s:p.pillar.heavenlyStem,b:p.pillar.earthlyBranch}));
@@ -137,7 +137,7 @@ function table(){
   // 월운은 오늘의 월주를 만세력에서 찾아 그해 인월(2월)부터 열두 달을 센다
   const t=new Date(),T0=MS.calculateFourPillars({year:t.getFullYear(),month:t.getMonth()+1,day:t.getDate(),hour:12,minute:0}),mi=(E.BR.indexOf(T0.month.earthlyBranch)+10)%12,ys=T0.year.heavenlyStem,my=ys===E.ganji(y0)[0]?y0:y0-1,s0=(E.ST.indexOf(ys)%5)*2+2;
   const mo=Array.from({length:12},(_,i)=>({m:(i+1)%12+1,s:E.ST[(s0+i)%10],b:E.BR[(i+2)%12],now:i===mi}));
-  $('man').innerHTML=`<h2>만세력</h2><p class="note" style="margin-top:6px">양력 ${so.year}년 ${so.month}월 ${so.day}일 · 음력 ${lu.year}년 ${lu.isLeapMonth?'윤':''}${lu.month}월 ${lu.day}일 · ${q.nt?'시간 모름':q.tm} · ${q.sx==='male'?'남':'여'}${R.shift?` · 지역 시간을 보정하지 않으면 ${R.shift}`:''}</p>
+  $('man').innerHTML=`<h2>만세력</h2><p class="note" style="margin-top:6px">양력 ${so.year}년 ${so.month}월 ${so.day}일 · 음력 ${lu.year}년 ${lu.isLeapMonth?'윤':''}${lu.month}월 ${lu.day}일 · ${q.nt?'시간 모름':q.si!==undefined&&q.si!=='x'?E.BR[+q.si]+'시':q.tm} · ${q.sx==='male'?'남':'여'}${R.shift?` · 지역 시간을 보정하지 않으면 ${R.shift}`:''}</p>
 <table class="pil"><caption hidden>사주 여덟 글자</caption><colgroup><col><col><col><col><col></colgroup><thead><tr><td></td><th scope="col">시주</th><th scope="col">일주</th><th scope="col">월주</th><th scope="col">연주</th></tr></thead><tbody>
 ${row('십신',i=>i===2?'나':E.tenGod(D,st[i]))}<tr><th scope="row">천간</th>${O.map(i=>z(st[i],0,i)).join('')}</tr><tr><th scope="row">지지</th>${O.map(i=>z(br[i],1,i)).join('')}</tr>
 ${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(x=>x[0]).join(' '))}${row('12운성',i=>un(D,br[i]))}${row('공망',i=>R.gong.includes(br[i])?'공망':'-')}</tbody></table>
@@ -231,10 +231,10 @@ ${q.nt?'<p class="note" style="margin-top:14px">시간 자리가 비어 있어�
 }
 const save=()=>{try{localStorage.setItem('obong1',JSON.stringify(read()))}catch{}};
 function live(){try{R=calc(read());scene(R.c);table();return true}catch(e){$('man').hidden=true;return e.message}}
-function put(q){$('nm').value=q.nm||'';$(q.sx==='female'?'sxf':'sxm').checked=true;$(q.l?'call':'cals').checked=true;$('leap').checked=!!q.leap;{const n=q.bd.replace(/\D/g,'');$('yr').value=n.slice(0,4)+'년';$('md').value=+n.slice(4,6)+'월 '+ +n.slice(6)+'일'}{const[h,m]=/^\d\d:\d\d/.test(q.tm)?q.tm.split(':').map(Number):[NaN];$('tm').value=h>=0?(h%12||12)+':'+String(m).padStart(2,'0'):'';$('ap').value=h>=12?'pm':'am'}$('nt').checked=!!q.nt;$('ct').value=q.ct;sync()}
-function sync(){const b=day8();$('ex').hidden=b!=='19900515';$('bdr').textContent=b?`${+b.slice(0,4)}년 ${+b.slice(4,6)}월 ${+b.slice(6)}일로 읽었어`:$('yr').value&&$('md').value?'날짜를 읽지 못했어. 1983년, 1월16일처럼 써 줘':'';$('leapw').hidden=!$('call').checked;const nt=$('nt').checked,x=hm($('tm').value);['tm','ap'].forEach(i=>$(i).disabled=nt);
+function put(q){$('si').value=q.si===undefined?'x':q.si;$('nm').value=q.nm||'';$(q.sx==='female'?'sxf':'sxm').checked=true;$(q.l?'call':'cals').checked=true;$('leap').checked=!!q.leap;{const n=q.bd.replace(/\D/g,'');$('yr').value=n.slice(0,4)+'년';$('md').value=+n.slice(4,6)+'월 '+ +n.slice(6)+'일'}{const[h,m]=/^\d\d:\d\d/.test(q.tm)?q.tm.split(':').map(Number):[NaN];$('tm').value=h>=0?(h%12||12)+':'+String(m).padStart(2,'0'):'';$('ap').value=h>=12?'pm':'am'}$('nt').checked=!!q.nt;$('ct').value=q.ct;sync()}
+function sync(){$('tmw').hidden=$('si').value!=='x';$('si').disabled=$('nt').checked;const b=day8();$('ex').hidden=b!=='19900515';$('bdr').textContent=b?`${+b.slice(0,4)}년 ${+b.slice(4,6)}월 ${+b.slice(6)}일로 읽었어`:$('yr').value&&$('md').value?'날짜를 읽지 못했어. 1983년, 1월16일처럼 써 줘':'';$('leapw').hidden=!$('call').checked;const nt=$('nt').checked,x=hm($('tm').value);['tm','ap'].forEach(i=>$(i).disabled=nt);
   if(x&&(x[0]>12||x[0]===0))$('ap').value=x[0]?'pm':'am';
-  const t=time24();$('tmr').textContent=nt||!$('tm').value?'':t?`${+t.slice(0,2)<12?'오전':'오후'} ${+t.slice(0,2)%12||12}시 ${+t.slice(3)}분으로 읽었어`:'시간을 읽지 못했어. 2:30이나 1430처럼 써 줘'}
+  const t=time24();$('tmr').textContent=nt?'':$('si').value!=='x'?'시로 고르면 지역 시간 보정 없이 그 시로 봐':!$('tm').value?'':t?`${+t.slice(0,2)<12?'오전':'오후'} ${+t.slice(0,2)%12||12}시 ${+t.slice(3)}분으로 읽었어`:'시간을 읽지 못했어. 2:30이나 1430처럼 써 줘'}
 // 0616처럼 0으로 시작하는 네 자리는 오전으로 맞춰 둔다. 그 뒤에 오후를 누르면 오후가 이긴다
 $('tm').addEventListener('input',e=>{if(/^\s*0\d\D?\d\d/.test(e.target.value))$('ap').value='am';if(/오전|오후/.test(e.target.value))$('ap').value=/오후/.test(e.target.value)?'pm':'am'});
 $('f').addEventListener('input',()=>{sync();$('err').textContent='';const o=$('out').hidden,p=R;const ok=live();if(ok!==true)R=p;else if(!o)$('out').hidden=true});
