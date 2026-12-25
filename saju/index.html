@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="청명의 울트라 사주">
 <meta property="og:title" content="청명의 울트라 사주">
 <meta property="og:description" content="생년월일로 읽는 내 힘의 출구와 10년의 흐름. 만세력과 풀이를 한 장에.">
-<meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og5.png">
+<meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og6.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,10 +16,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="청명의 울트라 사주">
-<meta name="twitter:image" content="https://saju.jonjaeryeok.workers.dev/og5.png">
+<meta name="twitter:image" content="https://saju.jonjaeryeok.workers.dev/og6.png">
 <meta name="color-scheme" content="only light">
 <meta name="claude:search" content="생년월일시를 넣으면 사주 여덟 글자와 대운을 뽑고, 용신(열쇠 글자)과 일주 기질, 10년 운의 흐름을 풀어 주는 한국어 사주 웹앱. 만세력, 사주풀이, 용신 찾기, 오행 분석. 일월오봉도처럼 해와 달과 다섯 봉우리 그림으로 오행의 크기를 보여 준다.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:only light;--bg:#ffffff;--ink:#14213a;--sub:#4c5a72;--line:#d4dce7;--soft:#eef3f8;
 --sky:#111418;--card:#f5f6f8;--sh:0 6px 24px rgba(0,0,0,.06);--red:#d93a26;--redt:#c02d1b;--e0:#23794f;--e1:#c9341f;--e2:#8f6400;--e3:#5b6675;--e4:#1f57a8}
@@ -61,8 +61,29 @@ details{margin-top:14px}summary::before{content:'+';font-size:22px;margin-right:
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btns button{height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:8px;background:transparent;font-weight:500}
 @media(max-width:640px){.kd{grid-template-columns:minmax(0,1fr)}form{padding:18px 16px}.c5,.c7{grid-column:1/-1}.dt{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr)}.dt input:not([type=radio]){padding-left:9px;padding-right:4px}.two{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr)}.keybox .wrap{grid-template-columns:minmax(0,1fr)}.p8{gap:6px}.ch u{left:18%;right:18%}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* 버전 1.2 디자인팀 지침: 흰 카드, 큰 글자, 그래프 */
+:root{--ink:#111418;--sub:#6b7280;--line:#eceef1;--red:#e0473a;--redt:#c9382c;--g0:#3f9a5f;--g1:#e0473a;--g2:#e3b23c;--g3:#9aa3ad;--g4:#3f7fd0}
+body{line-height:1.8;color:#111418}p{max-width:none}
+#man,#out>section{background:#fff;border:1px solid #eceef1;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.05);margin:12px auto 0;padding:20px;width:calc(100% - 24px);max-width:680px}
+#out>section+section{border-top:1px solid #eceef1}#out{padding-bottom:28px}#out>section>.wrap{padding:0;max-width:none}
+#out h2,#man h2{font:700 19px/1.4 'IBM Plex Sans KR',sans-serif;margin:0}#out h2+p.sub{font-size:13px;color:#6b7280;margin:2px 0 14px}
+#out h3,#man h3{font:700 16px/1.5 'IBM Plex Sans KR',sans-serif;margin:18px 0 6px}#out p{margin-top:8px}
+#chart .bd{font-size:13px;color:#6b7280;margin:0}#chart .ttl{font:700 26px/1.35 'IBM Plex Sans KR',sans-serif;margin:6px 0 0}#chart .sum{font-size:15px;color:#6b7280;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.chips span{background:#f5f6f8;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.pil td.z.me{box-shadow:inset 0 0 0 3px #111418}.pil .z{border-radius:10px}
+.two{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
+.keybox .wrap,#out>.keybox>.wrap{background:none;box-shadow:none;border-radius:0;width:auto;max-width:none;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start}.keybox .big{font-size:64px;line-height:1.1}
+.gb{display:grid;gap:10px;margin-top:6px}.gb div{display:grid;grid-template-columns:36px 1fr 44px;gap:10px;align-items:center;font-size:14px}.gb i{display:block;height:12px;border-radius:99px;background:#f5f6f8;overflow:hidden}.gb u{display:block;height:100%;border-radius:99px}.gb span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#6b7280}
+svg.g{display:block;width:100%;height:auto;max-width:520px;margin:4px auto 0}svg.g .pt{cursor:pointer;outline:none}svg.g .pt:focus-visible rect{stroke:#111418;stroke-width:1.5}svg.g text{font-family:'IBM Plex Sans KR',sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:#6b7280;margin-top:6px}
+#lt,#yt{margin-top:12px;border-top:1px solid #eceef1;padding-top:6px}
+.go{height:56px;border-radius:12px;font-weight:700}.re{height:48px;border:0;background:#f5f6f8;font-size:15px;margin-top:-8px;border-radius:12px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}.btns button{height:52px;font-size:16px;font-weight:700;border-radius:12px;padding:0 8px}#cp{background:#111418;color:#fff;border:0}#again{background:#fff;border:1.5px solid #111418}
+#kind{margin-top:0}.kd{grid-template-columns:minmax(0,1fr)}
+.keybox .wrap,#out>.keybox>.wrap{display:block}.keybox .big{float:left;margin:0 14px 0 0}.keybox h2{padding-top:14px;min-height:72px}.keybox p{clear:both}
 </style></head><body>
-<div class="sky"><header class="wrap"><h1>청명의 울트라 사주 <small class="ver">버전 1.1</small></h1></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
+<div class="sky"><header class="wrap"><h1>청명의 울트라 사주 <small class="ver">버전 1.2</small></h1></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
 <main><div class="wrap"><form id="f" autocomplete="off">
 <div class="c6 h"><label for="nm">이름이나 별명</label><input id="nm" maxlength="12" placeholder="안 적어도 돼"></div>
 <fieldset class="c6 h"><legend>성별</legend><div class="seg"><label><input type="radio" name="sx" id="sxm" value="male" checked><span>남</span></label><label><input type="radio" name="sx" id="sxf" value="female"><span>여</span></label></div></fieldset>
@@ -173,7 +194,7 @@ const rows=(L,none)=>L.length?`<ul class="rel">${L.map(x=>`<li><b>${x[0]}</b><sp
 function table(){
   const{c,st,br,q,so}=R,k=c.key,D=st[2],O=[3,2,1,0],y0=new Date().getFullYear();
   const z=(ch,b,i)=>{if(!ch)return'<td class="z q"><i>?</i><small>모름</small></td>';const e=b?E.be(ch):E.se(ch),key=k&&k.pos===i&&(k.kind==='천간'&&!b||k.kind==='지지'&&b);
-    return`<td class="z${key?' key':''}" style="background:var(--e${e})"><i>${HJ[(b?'b':'s')+ch]}</i>${i===undefined?'':`<small>${ch} ${EL2[e]}</small>`}</td>`};
+    return`<td class="z${key?' key':''}${i===2?' me':''}" style="background:var(--e${e})"><i>${HJ[(b?'b':'s')+ch]}</i>${i===undefined?'':`<small>${ch} ${EL2[e]}</small>`}</td>`};
   const row=(t,f)=>`<tr><th scope="row">${t}</th>${O.map(i=>st[i]?`<td>${f(i)}</td>`:'<td>-</td>').join('')}</tr>`;
   const lk=(L,h,now,cap)=>`<table class="lk"><caption hidden>${cap}</caption><thead><tr>${L.map(x=>`<th scope="col" class="${now(x)?'now':''}">${h(x)}</th>`).join('')}</tr></thead><tbody><tr>${L.map(x=>`<td>${E.tenGod(D,x.s)}</td>`).join('')}</tr><tr>${L.map(x=>z(x.s)).join('')}</tr><tr>${L.map(x=>z(x.b,1)).join('')}</tr><tr>${L.map(x=>`<td>${E.tenGod(D,x.b,true)}</td>`).join('')}</tr></tbody></table>`;
   const lu=MS.solarToLunar(so.year,so.month,so.day),dw=R.dw.slice().reverse(),yr=Array.from({length:9},(_,i)=>{const y=y0-1+i,g=E.ganji(y);return{y,s:g[0],b:g[1]}}).reverse();
@@ -187,7 +208,6 @@ ${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(
 <h3>대운 <span class="note">${R.dw[0].age}살부터 10년마다 (세는나이)</span></h3>${lk(dw,x=>x.age+'세',x=>y0>=x.y&&y0<x.y+10,'대운')}
 <h3>세운 <span class="note">${y0-1}년부터 ${y0+7}년까지</span></h3>${lk(yr,x=>x.y,x=>x.y===y0,'세운')}
 <h3>월운 <span class="note">${my}년, 달마다 5일 앞뒤 절기에 바뀌어</span></h3>${lk(mo.slice(0,6),x=>x.m+'월',x=>x.now,'월운 2월부터 7월')}${lk(mo.slice(6),x=>x.m+'월',x=>x.now,'월운 8월부터 다음 해 1월')}
-<h3>오행 비율</h3><div class="bars">${[0,1,2,3,4].map(e=>`<div class="bar"><span>${EN[e]} ${E.REL[c.R(e)]}</span><div><u style="width:${Math.min(100,c.v[e]*1.6)}%;background:var(--e${e})"></u></div><span>${Math.round(c.v[e])}% · ${[...st.map(x=>x&&E.se(x)),...br.map(x=>x&&E.be(x))].filter(x=>x===e).length}개</span></div>`).join('')}</div><p class="note" style="margin-top:8px">비율은 태어난 달과 땅속 글자까지 무게를 달아 셈했고, 개수는 겉에 보이는 글자 수야.</p>
 <h3>합과 충</h3>${rows(ties(st,br),'서로 묶이거나 부딪치는 글자가 없어.')}<h3>신살</h3>${rows(stars(st,br),'눈에 띄는 신살이 없어.')}`;
   $('man').hidden=false;
 }
@@ -214,12 +234,14 @@ const seat=a=>a<20?'뿌리':a<40?'사회와 부모':a<60?'나 자신':'앞날';
 function years(x){return Array.from({length:10},(_,i)=>{const y=x.y+i,g=E.ganji(y);return{y,s:g[0],b:g[1],l:E.luck(R.c,g[0],g[1],x.b)}})}
 function drawLuck(){
   const y=new Date().getFullYear(),x=R.dw[sel],Y=years(x);
-  $('dw').innerHTML=flow(R.dw,sel,(d,i)=>y>=d.y&&y<d.y+10,d=>d.age+'세');
+  const cl=v=>Math.max(-5,Math.min(5,v)),X=i=>20+i*37.5,Yc=d=>75-cl(d.l.dir)*12,ni=R.dw.findIndex(d=>y>=d.y&&y<d.y+10);
+  $('dw').innerHTML=`<svg class="g" viewBox="0 0 340 150" role="group" aria-label="10년마다 바뀌는 흐름"><path d="M20 75H320" stroke="#eceef1" stroke-width="1.5"/><path d="M20 75${R.dw.map((d,i)=>`L${X(i)} ${Yc(d)}`).join('')}L${X(R.dw.length-1)} 75Z" fill="#111418" opacity=".06"/><path d="${R.dw.map((d,i)=>`${i?'L':'M'}${X(i)} ${Yc(d)}`).join('')}" fill="none" stroke="#111418" stroke-width="2.5" stroke-linejoin="round"/>${R.dw.map((d,i)=>`<g class="pt" data-i="${i}" tabindex="0" role="button" aria-pressed="${i===sel}" aria-label="${d.age}세부터, ${dirW(d.l.dir)}"><rect x="${X(i)-18}" y="0" width="36" height="150" fill="${i===sel?'#f5f6f8':'transparent'}" rx="8"/><circle cx="${X(i)}" cy="${Yc(d)}" r="${i===ni?6:3.5}" fill="${i===ni?'#e0473a':'#111418'}"/><text x="${X(i)}" y="144" text-anchor="middle" font-size="11" font-weight="${i===sel?700:400}" fill="${i===sel?'#111418':'#6b7280'}">${d.age}세</text></g>`).join('')}</svg>`;
   $('lt').innerHTML=`<h3>${x.age}살부터 ${x.age+9}살의 흐름 (${x.y}~${x.y+9})</h3>${luckP(x).map(t=>`<p>${t}</p>`).join('')}<p>${x.age<20?'사람의 삶에서 이 나이는 밝게 자라고 뻗는 때야.':x.age<40?'사람의 삶에서 이 나이는 크게 타오르고 터뜨리는 때야.':x.age<60?'사람의 삶에서 이 나이는 신중하게 고르고 거두는 때야.':'사람의 삶에서 이 나이는 누구의 말보다 스스로 판단하는 때야.'} 그 위에 ${seat(x.age)}의 자리가 가장 크게 움직여.</p>`;
-  $('sw').innerHTML=flow(Y,ysel,d=>d.y===y,d=>d.y);
+  $('sw').innerHTML=`<svg class="g" viewBox="0 0 340 148" role="group" aria-label="한 해 한 해의 흐름"><path d="M8 75H332" stroke="#eceef1" stroke-width="1.5"/>${Y.map((d,i)=>{const v=cl(d.l.dir),h=Math.max(3,Math.abs(v)*12),xx=14+i*32;return`<g class="pt" data-i="${i}" tabindex="0" role="button" aria-pressed="${i===ysel}" aria-label="${d.y}년, ${dirW(d.l.dir)}"><rect x="${xx-5}" y="0" width="30" height="148" fill="${i===ysel?'#f5f6f8':'transparent'}" rx="8"/><rect x="${xx}" y="${v>=0?75-h:75}" width="20" height="${h}" rx="3" fill="${v>=0?'#e0473a':'#3f7fd0'}" opacity="${d.y===y?1:.55}"/><text x="${xx+10}" y="144" text-anchor="middle" font-size="9.5" font-weight="${i===ysel?700:400}" fill="${i===ysel?'#111418':'#6b7280'}">${d.y}</text></g>`}).join('')}</svg>`;
   $('yt').innerHTML=`<h3>${Y[ysel].y}년</h3><p>${luckP(Y[ysel]).join(' ')}</p>`;
-  $('dw').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;const j=y-R.dw[sel].y;ysel=j>=0&&j<10?j:0;drawLuck();$('dw').querySelectorAll('button')[sel].focus({preventScroll:true})});
-  $('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{ysel=+b.dataset.i;drawLuck();$('sw').querySelectorAll('button')[ysel].focus({preventScroll:true})});
+  const tap=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
+  $('dw').querySelectorAll('.pt').forEach(b=>tap(b,()=>{sel=+b.dataset.i;const j=y-R.dw[sel].y;ysel=j>=0&&j<10?j:0;drawLuck()}));
+  $('sw').querySelectorAll('.pt').forEach(b=>tap(b,()=>{ysel=+b.dataset.i;drawLuck()}));
 }
 function steps(){ // 책의 순서대로 찾은 과정을 힘과 에너지의 말로
   const{c}=R,o=[],e=c.yong,k=c.key;
@@ -258,26 +280,37 @@ function result(){
     mb[1]==='N'?`너는 눈앞의 일보다 그 너머의 뜻이 먼저 보이는 사람이야. 그래서 왜 하는지가 흐려지면 힘이 쭉 빠졌을 거야. 네 삶은 ${T.stem[st[2]][0]}의 모양이고, ${EN[y]} 에너지가 그 그림을 살아 움직이게 해.`:`너는 손에 잡히고 눈에 보여야 마음이 놓이는 사람이야. 그래서 뜬구름 같은 말에는 힘이 실리지 않았을 거야. 네 출구를 장면으로 말하면 이래. ${SE[y]}. 그런 때에 네 힘이 통해.`,
     mb[2]==='T'?`너는 까닭이 맞아야 받아들이는 사람이야. 그래서 이유 없이 "그냥 그래"라는 말이 제일 답답했을 거야. 까닭은 이래. ${c.sp?'네 힘이 한쪽으로 크게 쏠려 있고, 그 큰 흐름을 따라가는 길 위에':c.strong?'네 안에 힘이 가득 차 있어서 그 힘이 나갈 길이 필요하고, 그 자리에':'바깥의 힘이 네 힘보다 커서 너를 채워 줄 힘이 필요하고, 그 자리에'} ${EN[y]} 에너지가 있어. 느낌이 아니라 힘의 크기를 재서 나온 거야. 남의 마음은 잘 안 읽히는 글자 같을 때가 있을 거야. 사람 사이의 일도 "누가 무엇이 필요해서 그렇게 움직였나"로 보이면 그때 이해가 돼.`:`너는 남의 마음이 먼저 들어오는 사람이야. 그래서 네 힘을 쓰기 전에 남의 자리부터 살폈을 거야. ${c.strong?'안에 가득 찬 것을 다 꺼내지 못해 답답했던 날':'받쳐 주는 것 없이 혼자 버틴다고 느낀 날'}은 네가 모자라서가 아니라, ${EN[y]} 에너지가 닿지 않던 때라서 그랬어.`,
     mb[3]==='J'?`너는 앞이 보여야 마음이 놓이는 사람이야. 뜻대로 안 된 날에는 그 불안이 더 커졌을 거야. 아래 10년 흐름에는 힘이 펼쳐지는 때와 모이는 때가 차례로 놓여 있어. 지금은 ${dirW(nowd.l.dir)}.`:`너는 머리가 빨리 돌아서 그때그때 길을 찾아내는 사람이야. 묶이는 자리에서는 네 힘이 금방 답답해졌을 거야. 아래 10년 흐름은 계획표보다 날씨에 가까워. 지금은 ${dirW(nowd.l.dir)}.`]:null;
-  $('out').innerHTML=`<section id="chart"><div class="wrap"><h2>${nm?nm+', ':''}${head}</h2><p class="lead">${M.T?`결론부터. 네 힘이 통하는 출구는 ${EN[y]} 에너지야. 까닭과 구조는 아래에 차례로 있어.`:`네 힘이 통하는 출구는 ${EN[y]} 에너지야.`}</p>
+  const big5=[0,1,2,3,4].sort((a,b)=>c.v[b]-c.v[a])[0],hp=Math.round(c.help),ga=Math.PI*(1-Math.max(2,Math.min(98,hp))/100),gx=(170+120*Math.cos(ga)).toFixed(1),gy=(150-120*Math.sin(ga)).toFixed(1);
+  const mbsH=MB?`<section id="mbs"><div class="wrap"><h2>${mb}의 말로 풀었어</h2><p class="sub">아래 풀이는 모두 ${M.T?'까닭과 구조와 결과가 보이는 말':'마음과 관계가 보이는 말'}, ${M.S?'눈앞의 장면':'큰 그림과 뜻'}으로 적었어.</p>${MB.map(t=>`<p>${tz(t)}</p>`).join('')}<p class="note">성향은 힘이 받쳐 줄 때 제 모양으로 나와. 그래서 같은 ${mb}라도 힘의 크기에 따라 다르게 보여.</p></div></section>`:'';
+  $('out').before($('man'));
+  $('out').innerHTML=`<section id="chart"><div class="wrap"><p class="bd">양력 ${R.so.year}년 ${R.so.month}월 ${R.so.day}일 · ${q.nt?'시간 모름':E.BR[+q.si%12]+'시'}${nm?' · '+nm:''}</p><h2 class="ttl">${head}</h2><p class="sum">${M.T?`결론부터. 네 힘이 통하는 출구는 ${EN[y]} 에너지야. 까닭과 구조는 아래에 차례로 있어.`:`네 힘이 통하는 출구는 ${EN[y]} 에너지야.`}</p>
+<div class="chips"><span>${c.sp?'힘이 한쪽으로 쏠림':c.strong?'힘이 안에 참':'밖에서 힘을 받음'}</span><span>${EN[big5]} 에너지 많음</span><span>출구는 ${EN[y]}</span></div>
 ${q.nt?'<p class="note" style="margin-top:14px">태어난 시간을 몰라서 시간 없이 읽었어. 시간을 알면 풀이가 달라질 수도 있어.</p>':''}</div></section>
-${MB?`<section id="mbs"><div class="wrap"><h2>${mb}의 말로 풀었어</h2><p class="note" style="margin-top:8px">아래 풀이는 모두 ${M.T?'까닭과 구조와 결과가 보이는 말':'마음과 관계가 보이는 말'}, ${M.S?'눈앞의 장면':'큰 그림과 뜻'}으로 적었어.</p>${MB.map(t=>`<p style="margin-top:12px">${tz(t)}</p>`).join('')}<p class="note" style="margin-top:12px">성향은 힘이 받쳐 줄 때 제 모양으로 나와. 그래서 같은 ${mb}라도 힘의 크기에 따라 다르게 보여.</p></div></section>`:''}
+<section id="pw"><div class="wrap"><h2>내 힘의 저울</h2><p class="sub">나를 받쳐 주는 힘이 전체에서 얼마나 되는지야</p>
+<svg class="g" viewBox="0 0 340 190" role="img" aria-label="나를 받쳐 주는 힘 ${hp}퍼센트"><path d="M 50,150 A 120,120 0 0 1 290,150" fill="none" stroke="#f1f2f4" stroke-width="22" stroke-linecap="round"/><path d="M 50,150 A 120,120 0 0 1 ${gx},${gy}" fill="none" stroke="#111418" stroke-width="22" stroke-linecap="round"/><path d="M170 8V16" stroke="#6b7280" stroke-width="2"/><text x="170" y="126" text-anchor="middle" font-size="34" font-weight="700" fill="#111418">${hp}%</text><text x="170" y="150" text-anchor="middle" font-size="13" fill="#6b7280">나를 받쳐 주는 힘</text><text x="50" y="184" text-anchor="middle" font-size="12" fill="#6b7280">밖에서 받음</text><text x="290" y="184" text-anchor="middle" font-size="12" fill="#6b7280">안에 참</text></svg>
+<p>${c.sp?'힘이 한쪽으로 크게 쏠려 있어서, 저울보다 그 큰 흐름을 따라 읽었어.':c.strong?'저울이 안쪽으로 기울어 있어. 힘이 안에 가득 차 있어서 나갈 출구가 필요한 모양이야.':'저울이 바깥쪽으로 기울어 있어. 바깥의 힘이 더 커서 너를 채워 주는 힘이 필요한 모양이야.'}</p></div></section>
+<section id="el"><div class="wrap"><h2>다섯 에너지의 크기</h2><p class="sub">태어난 달과 속에 든 힘까지 무게를 달아 셈했어</p>
+<div class="gb">${[0,1,2,3,4].map(e=>`<div><span>${EN[e]}</span><i><u style="width:${Math.min(100,c.v[e]*2.5)}%;background:var(--g${e})"></u></i><span>${Math.round(c.v[e])}%</span></div>`).join('')}</div></div></section>
+${mbsH}
 <section id="me"><div class="wrap"><h2>${M.T?'네 힘의 구조':'너는 이런 사람이야'}</h2><p class="lead">${tz(T.stem[st[2]][1])}</p>
 <div class="two"><div><h3>${M.T?'밖에서 힘을 쓰는 방식':'세상에 나가는 방식'}</h3><p>${tz(T.ten[Tm][2]+' '+T.branch[br[1]])}</p></div>
 <div><h3>${M.T?'기본 성질':'타고난 결'}</h3><p>${tz(lec||T.branch[br[2]]+' '+T.ten[Td][1])}</p></div>
 <div><h3>${M.T?'생각이 실행으로 가는 길':'생각과 몸'}</h3><p>${body}${pull}${group}</p></div>
 <div><h3>${none.length||cnt.includes(0)?(M.T?'비어 있는 힘과 그 결과':'네 안에 잘 안 보이는 힘'):'고루 있는 힘'}</h3>${none.length?none.map(x=>`<p>${T.none[x][0]}. ${tz(T.none[x][1])}</p>`).join(''):cnt.includes(0)?`<p>${T.noneEl[cnt.indexOf(0)]}</p>`:'<p>다섯 가지 에너지가 다 있어. 어느 하나가 없어서 매달리는 일은 적고, 대신 무엇을 먼저 쓸지 고르는 데 힘이 들어.</p>'}${none.length||cnt.includes(0)?'<p>안 보이는 힘에는 간절함이 생겨. 그래서 오히려 그쪽을 오래 바라보게 돼.</p>':''}${many.length?`<p>${many.map(e=>T.many[e]).join(' ')} 많다고 해서 그만큼 움직인다는 뜻은 아니야. 넘치면 오히려 그 안에 머물게 돼.</p>`:''}</div>
 <div><h3>${M.T?'결과가 늦게 나오는 자리':'비워 둔 자리'}</h3><p>${tz(gr.map(x=>T.gong[x]).join(' '))} ${gp.map(i=>T.gongPos[i]).join(' ')}</p><p>${M.T?'비어 있음 = 손실이 아니라, 결과가 나오기 전의 준비 구간이야.':'비어 있다는 건 잃는다는 뜻이 아니라, 결과가 나오기 전에 준비하고 단련하는 시간이라는 뜻이야.'}</p></div></div></div></section>
-<section id="key" class="keybox"><div class="wrap"><div class="big" aria-hidden="true" style="color:var(--e${y})">${EH[y]}</div><div><h2>네게 필요한 에너지는 ${EN[y]}, ${T.use[r][0]}</h2><p><b>${M.T?'왜 이 에너지냐면: ':'왜 이 에너지일까. '}</b>${need}${already}</p><p>${M.T?`원리는 단순해. 힘은 나갈 길이 없으면 쌓이고, 쌓이면 눌려. ${EN[y]} 에너지가 그 길을 여는 자리에 있어.`:'힘은 안에만 머물면 쌓이고 답답해져. 이건 네 힘이 통하게 해 주는 출구야.'}</p><p>${T.use[r][1]}</p><p>${M.S?`장면으로 보면 이래. ${SE[y]}.`:M.N?`큰 그림으로 보면, ${EN[y]} 에너지는 네 삶이라는 그림을 살아 움직이게 하는 조각이야.`:T.useEl[y]}</p>${M.E?'<p>이 출구는 사람들과 주고받는 자리에서 먼저 열려.</p>':M.I?'<p>이 출구는 혼자 깊이 들어가는 시간 속에서 먼저 열려.</p>':''}<p>${M.T?`넓히는 것: ${EN[c.hee]} 에너지. 좁히는 것: ${EN[c.gi]} 에너지.${c.yak!==null?` 막힌 데를 푸는 것: ${EN[c.yak]} 에너지.`:''}`:`${EN[c.hee]} 에너지는 이 출구를 넓혀 주고, ${EN[c.gi]} 에너지는 이 출구를 좁혀.${c.yak!==null?` 막힌 데를 풀어 주는 건 ${EN[c.yak]} 에너지야.`:''}`}</p>
+<section id="key" class="keybox"><div class="wrap"><div class="big" aria-hidden="true" style="color:var(--g${y})">${EH[y]}</div><div><h2>네게 필요한 에너지는 ${EN[y]}, ${T.use[r][0]}</h2><p><b>${M.T?'왜 이 에너지냐면: ':'왜 이 에너지일까. '}</b>${need}${already}</p><p>${M.T?`원리는 단순해. 힘은 나갈 길이 없으면 쌓이고, 쌓이면 눌려. ${EN[y]} 에너지가 그 길을 여는 자리에 있어.`:'힘은 안에만 머물면 쌓이고 답답해져. 이건 네 힘이 통하게 해 주는 출구야.'}</p><p>${T.use[r][1]}</p><p>${M.S?`장면으로 보면 이래. ${SE[y]}.`:M.N?`큰 그림으로 보면, ${EN[y]} 에너지는 네 삶이라는 그림을 살아 움직이게 하는 조각이야.`:T.useEl[y]}</p>${M.E?'<p>이 출구는 사람들과 주고받는 자리에서 먼저 열려.</p>':M.I?'<p>이 출구는 혼자 깊이 들어가는 시간 속에서 먼저 열려.</p>':''}<p>${M.T?`넓히는 것: ${EN[c.hee]} 에너지. 좁히는 것: ${EN[c.gi]} 에너지.${c.yak!==null?` 막힌 데를 푸는 것: ${EN[c.yak]} 에너지.`:''}`:`${EN[c.hee]} 에너지는 이 출구를 넓혀 주고, ${EN[c.gi]} 에너지는 이 출구를 좁혀.${c.yak!==null?` 막힌 데를 풀어 주는 건 ${EN[c.yak]} 에너지야.`:''}`}</p>
 <p>다르게 보면 ${EN[c.alt]} 에너지가 출구로 읽히기도 해. 그때는 ${T.use[c.R(c.alt)][0]} 쪽에서 길이 열려.</p></div></div></section>
 <section id="why"><div class="wrap"><h2>${M.T?'까닭: 네 힘이 흐르는 구조':'네 힘이 흐르는 모양'}</h2>
 <ol class="steps">${steps().map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol></div></section>
-<section id="luck"><div class="wrap"><h2>10년마다 바뀌는 흐름</h2><p class="lead">${M.J?'차례가 먼저 보이게 놓았어. 힘이 펼쳐지는 때와 모이는 때가 10년 단위로 이어져. ':M.P?'계획표보다 날씨에 가까운 흐름이야. ':''}흐름은 되풀이되지만 똑같이 오지는 않아. 칸을 누르면 그 시기의 풀이가 나와. 붉은 테두리가 지금이야.</p>
-<div class="axis"><span><i class="sw" style="background:var(--e1)"></i>위로: 힘이 밖으로 펼쳐짐</span><span><i class="sw" style="background:var(--e4)"></i>아래로: 힘이 안으로 모임</span><span>아래 다섯 칸: 자극의 세기</span></div>
-<div id="dw"></div><div id="lt"></div><h3 style="margin-top:34px">그 안의 한 해 한 해</h3><div id="sw"></div><div id="yt"></div>
-<p style="margin-top:22px">안으로 모이는 때는 쌓고 파고드는 힘이 크고, 밖으로 펼쳐지는 때는 드러내는 힘이 커. 필요한 에너지가 들어와도 하려는 것이 없으면 대개 조용히 지나가. 움직이던 것이 있을 때 크게 열려.</p>
-<div class="btns"><button type="button" id="cp">풀이 글 복사</button><button type="button" id="again">날짜 다시 입력</button></div><p class="note" id="cps" role="status" style="margin-top:8px"></p>
-<details id="kind"><summary>사주를 공부하는 사람을 위한 자리</summary><p>여기는 사주 용어 그대로야. 용신론에서 사주를 나누는 ${KINDS.L.length}가지 모양 가운데 ${ks.length}가지가 보여. 용신은 ${EN[y]}(${E.REL[r]}), 희신 ${EN[c.hee]}, 기신 ${EN[c.gi]}${c.yak!==null?', 약신 '+EN[c.yak]:''}.</p><ul class="kd">${ks.map(k=>`<li><b>${k.n}</b>${k.d}${k.why?' '+k.why:''}</li>`).join('')}</ul>${[...new Set(KINDS.L.map(k=>k[0]))].map(g=>`<h3 style="margin-top:22px">${g}</h3><ul class="kd">${KINDS.L.map((k,i)=>k[0]===g?`<li class="${ks.some(x=>x.i===i)?'on':''}"><b>${k[1]}</b>${k[2]}</li>`:'').join('')}</ul>`).join('')}</details></div></section>`;
-  if(mb&&mb[2]==='T'){$('mbs').after($('why'));$('why').after($('key'))}
+<section id="luck"><div class="wrap"><h2>10년마다 바뀌는 흐름</h2><p class="sub">점을 누르면 그 시기의 풀이가 나와. 빨간 점이 지금이야</p>
+<div id="dw"></div><div class="lg"><span>선이 위로: 힘이 밖으로 펼쳐짐</span><span>선이 아래로: 힘이 안으로 모임</span></div><div id="lt"></div>
+<p>${M.J?'차례가 먼저 보이게 놓았어. ':M.P?'계획표보다 날씨에 가까운 흐름이야. ':''}흐름은 되풀이되지만 똑같이 오지는 않아. 안으로 모이는 때는 쌓고 파고드는 힘이 크고, 밖으로 펼쳐지는 때는 드러내는 힘이 커.</p></div></section>
+<section id="yr1"><div class="wrap"><h2>그 안의 한 해 한 해</h2><p class="sub">막대를 누르면 그 해의 풀이가 나와. 진한 막대가 올해야</p>
+<div id="sw"></div><div class="lg"><span>위로: 힘이 밖으로 펼쳐짐</span><span>아래로: 힘이 안으로 모임</span></div><div id="yt"></div>
+<p>필요한 에너지가 들어와도 하려는 것이 없으면 대개 조용히 지나가. 움직이던 것이 있을 때 크게 열려.</p></div></section>
+<section id="kd0"><div class="wrap"><details id="kind"><summary>사주를 공부하는 사람을 위한 자리</summary><p>여기는 사주 용어 그대로야. 용신론에서 사주를 나누는 ${KINDS.L.length}가지 모양 가운데 ${ks.length}가지가 보여. 용신은 ${EN[y]}(${E.REL[r]}), 희신 ${EN[c.hee]}, 기신 ${EN[c.gi]}${c.yak!==null?', 약신 '+EN[c.yak]:''}.</p><ul class="kd">${ks.map(k=>`<li><b>${k.n}</b>${k.d}${k.why?' '+k.why:''}</li>`).join('')}</ul>${[...new Set(KINDS.L.map(k=>k[0]))].map(g=>`<h3 style="margin-top:22px">${g}</h3><ul class="kd">${KINDS.L.map((k,i)=>k[0]===g?`<li class="${ks.some(x=>x.i===i)?'on':''}"><b>${k[1]}</b>${k[2]}</li>`:'').join('')}</ul>`).join('')}</details></div></section>
+<section id="bt"><div class="wrap"><div class="btns"><button type="button" id="cp">풀이 글 복사</button><button type="button" id="again">날짜 다시 입력</button></div><p class="note" id="cps" role="status"></p></div></section>`;
+  $('chart').after($('man'));const o=$('out'),ord=['pw','el','key','luck','yr1','mbs',...(M.T?['why','me']:['me','why']),'kd0','bt'];ord.forEach(i=>$(i)&&o.append($(i)));
   $('out').hidden=false;
   const y0=new Date().getFullYear();sel=Math.max(0,R.dw.findIndex(d=>y0>=d.y&&y0<d.y+10));ysel=Math.max(0,Math.min(9,y0-R.dw[sel].y));drawLuck();
   $('again').onclick=reset;
@@ -285,13 +318,14 @@ ${MB?`<section id="mbs"><div class="wrap"><h2>${mb}의 말로 풀었어</h2><p c
     const t=`${R.head}\n${st.map((a,i)=>a?a+br[i]+['년','월','일','시'][i]:'').join(' ')}\n\n${s}\n\n${x.age}살부터 ${x.age+9}살의 흐름 (${x.y}~${x.y+9})\n${luckP(x).join(' ')}`;
     try{await navigator.clipboard.writeText(t);$('cps').textContent='복사했어. 붙여 넣으면 돼.'}catch{$('cps').textContent='여기서는 복사가 막혀 있어. 글을 길게 눌러서 복사해 줘.'}};
 }
-function reset(){['nm','yr','md'].forEach(i=>$(i).value='');$('leap').checked=false;$('cals').checked=true;$('si').value='7';$('mb').value='';$('err').textContent='';R=null;$('out').hidden=true;$('man').hidden=true;scene(null);sync();try{localStorage.removeItem('obong1')}catch{}scrollTo(0,0);$('yr').focus({preventScroll:true})}
+function reset(){['nm','yr','md'].forEach(i=>$(i).value='');$('leap').checked=false;$('cals').checked=true;$('si').value='7';$('mb').value='';$('err').textContent='';R=null;hideOut();$('man').hidden=true;scene(null);sync();try{localStorage.removeItem('obong1')}catch{}scrollTo(0,0);$('yr').focus({preventScroll:true})}
+const hideOut=()=>{$('out').before($('man'));$('out').hidden=true};
 const save=()=>{try{localStorage.setItem('obong1',JSON.stringify(read()))}catch{}};
 function live(){try{R=calc(read());scene(R.c);table();return true}catch(e){$('man').hidden=true;return e.message}}
 function put(q){$('nm').value=q.nm||'';$(q.sx==='female'?'sxf':'sxm').checked=true;$(q.l?'call':'cals').checked=true;$('leap').checked=!!q.leap;{const n=q.bd.replace(/\D/g,'');$('yr').value=n.slice(0,4)+'년';$('md').value=+n.slice(4,6)+'월 '+ +n.slice(6)+'일'}{let v=q.si;if(q.nt)v='n';else if(!/^\d+$/.test(v||'')){const a=/^(\d\d):(\d\d)/.exec(q.tm||''),t=a?+a[1]*60+ +a[2]:NaN;v=isNaN(t)?'7':t<90?'0':t>=1410?'12':String(Math.floor((t-90)/120)+1)}$('si').value=v}$('mb').value=/^[EI][NS][TF][JP]$/.test(q.mb||'')?q.mb:'';sync()}
 function sync(){const b=day8();$('ex').hidden=b!=='19900515';$('bdr').textContent=b?`${+b.slice(0,4)}년 ${+b.slice(4,6)}월 ${+b.slice(6)}일로 읽었어`:$('yr').value&&$('md').value?'날짜를 읽지 못했어. 1983년, 1월16일처럼 써 줘':'';$('leapw').hidden=!$('call').checked;const v=$('si').value;$('tmr').textContent=v==='n'?'시간 없이 여섯 글자로 풀어':v==='12'?'밤 11시 반이 지나면 다음 날로 넘어가는 자시로 봐':'시계에 찍힌 시간으로 고르면 돼'}
-$('f').addEventListener('input',()=>{sync();$('err').textContent='';const o=$('out').hidden,p=R;const ok=live();if(ok!==true)R=p;else if(!o)$('out').hidden=true});
-$('f').addEventListener('submit',e=>{e.preventDefault();const ok=live();if(ok!==true){$('err').textContent=ok;$('out').hidden=true;return}save();result();$('out').scrollIntoView()});
+$('f').addEventListener('input',()=>{sync();$('err').textContent='';const o=$('out').hidden,p=R;const ok=live();if(ok!==true)R=p;else if(!o)hideOut()});
+$('f').addEventListener('submit',e=>{e.preventDefault();const ok=live();if(ok!==true){$('err').textContent=ok;hideOut();return}save();result();$('out').scrollIntoView()});
 $('rst').addEventListener('click',reset);
 let q0=null;try{q0=JSON.parse(localStorage.getItem('obong1'))}catch{}
 if(q0&&q0.bd)put(q0);sync();live();
