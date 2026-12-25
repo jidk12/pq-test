@@ -14,7 +14,7 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 'IBM Plex Sans KR',
 h1,h2,h3{font-family:Hahmlet,serif;line-height:1.25;margin:0;text-wrap:balance}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}p{margin:0;max-width:64ch}
 .wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
 .sky{background:#fff;color:var(--ink);overflow:hidden}
-.sky header{padding-top:12px;text-align:center}.sky h1{font-size:clamp(24px,3.4vw,32px)}
+.sky header{padding-top:12px;text-align:center}.sky h1{font-size:clamp(24px,3.4vw,32px)}.ver{font:500 13px/1 'IBM Plex Sans KR',sans-serif;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 9px;vertical-align:middle;white-space:nowrap;margin-left:4px}
 #scene{display:block;width:100%;height:clamp(132px,18vw,180px)}
 form{position:relative;margin:-16px auto 40px;max-width:760px;background:var(--bg);border:0;box-shadow:var(--sh);border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 14px}
 label,legend{display:block;font-weight:600;font-size:15px;margin-bottom:6px;padding:0}fieldset{border:0;margin:0;padding:0}
@@ -47,7 +47,7 @@ details{margin-top:14px}summary::before{content:'+';font-size:22px;margin-right:
 @media(max-width:640px){.kd{grid-template-columns:minmax(0,1fr)}form{padding:18px 16px}.c5,.c7{grid-column:1/-1}.dt{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr)}.dt input:not([type=radio]){padding-left:9px;padding-right:4px}.two{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr)}.keybox .wrap{grid-template-columns:minmax(0,1fr)}.p8{gap:6px}.ch u{left:18%;right:18%}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
-<div class="sky"><header class="wrap"><h1>청명의 울트라 사주</h1></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
+<div class="sky"><header class="wrap"><h1>청명의 울트라 사주 <small class="ver">버전 1.0</small></h1></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
 <main><div class="wrap"><form id="f" autocomplete="off">
 <div class="c6 h"><label for="nm">이름이나 별명</label><input id="nm" maxlength="12" placeholder="안 적어도 돼"></div>
 <fieldset class="c6 h"><legend>성별</legend><div class="seg"><label><input type="radio" name="sx" id="sxm" value="male" checked><span>남</span></label><label><input type="radio" name="sx" id="sxf" value="female"><span>여</span></label></div></fieldset>
