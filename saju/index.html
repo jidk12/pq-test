@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="color-scheme" content="only light"><title>청명의 울트라 사주</title>
 <meta name="claude:search" content="생년월일시를 넣으면 사주 여덟 글자와 대운을 뽑고, 용신(열쇠 글자)과 일주 기질, 10년 운의 흐름을 풀어 주는 한국어 사주 웹앱. 만세력, 사주풀이, 용신 찾기, 오행 분석. 일월오봉도처럼 해와 달과 다섯 봉우리 그림으로 오행의 크기를 보여 준다.">
-<meta property="og:type" content="website"><meta property="og:title" content="청명의 울트라 사주"><meta property="og:description" content="생년월일로 찾는 내 용신과 10년의 흐름. 만세력, 용신, 대운을 한 장에."><meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://saju.jonjaeryeok.workers.dev/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="생년월일로 찾는 내 용신과 10년의 흐름. 만세력, 용신, 대운을 한 장에.">
+<meta property="og:type" content="website"><meta property="og:title" content="청명의 울트라 사주"><meta property="og:description" content="생년월일로 찾는 내 용신과 10년의 흐름. 만세력, 용신, 대운을 한 장에."><meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og3.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://saju.jonjaeryeok.workers.dev/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="생년월일로 찾는 내 용신과 10년의 흐름. 만세력, 용신, 대운을 한 장에.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
@@ -93,22 +93,14 @@ function calc(q){
   return{q,c,st,br,so,dw,gong:r.voidBranches,shift};
 }
 /* 그림: 일월오봉도. 봉우리 높이 = 오행의 크기 */
-function scene(c){
-  const el=$('scene'),W=el.clientWidth||700,H=el.clientHeight||320,v=c?c.v:[20,20,20,20,20],ord=[4,0,2,1,3],base=H*.84,n=5,gap=Math.min(W,1080)/5.2,x0=W/2-gap*2,sm=W<600;
+function scene(c){ // 디자인팀 그림(흰 하늘, 파스텔 봉우리). 봉우리 높이만 오행 비율을 따른다
+  const el=$('scene'),W=el.clientWidth||700,H=el.clientHeight||180,v=c?c.v:[20,20,20,20,20],ord=[4,0,2,1,3],base=H*.92,gap=Math.min(W,1080)/5.4,x0=W/2-gap*2,sm=W<600,w=gap*.8;
   const yang=c?c.chars.concat({ch:c.st[2],k:'st'}).filter(x=>x.k==='st'?'갑병무경임'.includes(x.ch):'인진사신술해'.includes(x.ch)).length/8:.5;
-  let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>`+PEAK.map((p,i)=>`<linearGradient id="pk${i}" x1="0" y1="0" x2="1" y2=".6"><stop offset=".35" stop-color="${p}" stop-opacity=".3"/><stop offset=".75" stop-color="${SH[i]}" stop-opacity=".38"/></linearGradient>`).join('')+`</defs><rect width="${W}" height="${H}" fill="url(#sk)"/>`;
-  const rs=(sm?9:14)+yang*(sm?9:14),rm=(sm?9:14)+(1-yang)*(sm?9:14);
-  s+=`<circle cx="${W*.93}" cy="${rs+4}" r="${rs}" fill="#fbe3df"/><circle cx="${W*.07}" cy="${rm+4}" r="${rm}" fill="#eceef1"/>`;
-  s+=`<path d="M0 ${H*.72}Q${W*.12} ${H*.5} ${W*.25} ${H*.68}T${W*.5} ${H*.62}T${W*.75} ${H*.66}T${W} ${H*.58}V${H}H0Z" fill="#f5f6f8"/>`;
-  const items=ord.map((e,i)=>({e,x:x0+i*gap,h:H*(.12+Math.min(v[e],52)/52*.4)})).sort((a,b)=>b.h-a.h);
-  const hump=(x,b,w,h)=>`M${x-w} ${b}C${x-w*.75} ${b-h*.35} ${x-w*.55} ${b-h*.5} ${x-w*.42} ${b-h*.72}C${x-w*.3} ${b-h*.98} ${x-w*.12} ${b-h} ${x} ${b-h}C${x+w*.14} ${b-h} ${x+w*.3} ${b-h*.95} ${x+w*.42} ${b-h*.7}C${x+w*.56} ${b-h*.45} ${x+w*.78} ${b-h*.3} ${x+w} ${b}Z`;
-  for(const{e,x,h}of items){const w=gap*.78,k=c&&c.yong===e;
-    s+=`<path d="${hump(x,base,w,h)}" fill="url(#pk${e})" stroke="${SH[e]}" stroke-opacity=".35" stroke-width="1"/>`;
-    for(const f of[.66])s+=`<path d="${hump(x,base,w*f*.92,h*f)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>`}
-  for(const{e,x,h}of items){const k=c&&c.yong===e;
-    s+=`<text x="${x}" y="${base-h-7}" text-anchor="middle" fill="#6b7280" font-size="${sm?14:16}" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">${EN[e]}${c?' '+Math.round(v[e])+'%':''}</text>`;
-  }
-  const wv=sm?34:52;{let d='';const yy=base-4;for(let x=-wv;x<W+wv;x+=wv)d+=`M${x} ${yy+14}a${wv/2} ${wv/2.6} 0 0 1 ${wv} 0`;s+=`<rect y="${yy+13}" width="${W}" height="${H}" fill="#fff"/><path d="${d}" fill="#fff" stroke="#f1f2f4" stroke-width="2"/>`}
+  const rs=(sm?9:13)+yang*(sm?8:12),rm=(sm?9:13)+(1-yang)*(sm?8:12),COL=['#7fc4a0','#f29a8a','#f2cf7a','#d5dbe3','#8fb6e6'];
+  let s=`<rect width="${W}" height="${H}" fill="#fff"/><circle cx="${W*.92}" cy="${rs+6}" r="${rs}" fill="#e2402b" opacity=".85"/><circle cx="${W*.08}" cy="${rm+6}" r="${rm}" fill="#e9edf3"/>`;
+  const hump=(x,h)=>`M${x-w} ${base}C${x-w*.5} ${base-h*.4} ${x-w*.3} ${base-h} ${x} ${base-h}C${x+w*.3} ${base-h} ${x+w*.5} ${base-h*.4} ${x+w} ${base}Z`;
+  ord.map((e,i)=>({e,x:x0+i*gap,h:H*(.2+Math.min(v[e],52)/52*.5)})).sort((a,b)=>b.h-a.h).forEach(({e,x,h})=>s+=`<path d="${hump(x,h)}" fill="${COL[e]}" opacity=".85"/>`);
+  s+=`<rect y="${base-2}" width="${W}" height="${H}" fill="#f1f2f4"/>`;
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s;
 }
 /* 만세력 표. 전통대로 오른쪽이 연주, 왼쪽이 시주 */
