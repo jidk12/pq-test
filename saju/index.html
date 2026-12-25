@@ -123,7 +123,7 @@ details{padding:0;background:none}summary{list-style:none;background:#EFEAFD;col
 #rv{max-width:680px;margin:0 auto;padding:8px 20px 32px;border-bottom:8px solid #F5F6F8}#rv .ttl{font:700 30px/1.25 'IBM Plex Sans KR',sans-serif;letter-spacing:-.03em;margin-top:4px}#rv h3{font:700 22px/1.4 'IBM Plex Sans KR',sans-serif;margin-top:32px}#rv h4{font:700 16px/1.5 'IBM Plex Sans KR',sans-serif;margin:18px 0 0}#rv p{margin-top:8px;max-width:none}#rv .go{margin-top:28px}
 #so,#sg{background:#A8C5F0;color:#13305C;border:0}#sa,#cp{background:#F5F6F8;color:#111418;border:0}#bt h2+p.sub{margin-bottom:14px}
 html:not(.nw) .nwo{display:none}#rv:not([hidden])~#man{display:none}
-.tag{color:#6A58C9}.pil .ss span{font-size:12px;padding:2px 5px}.pil .ss .more{display:block;margin:0 auto 3px;border:0;border-radius:99px;background:#EFEAFD;color:#5B47C4;font:700 12px/1.5 'IBM Plex Sans KR',sans-serif;padding:2px 10px;min-height:24px}.pil .hid td{font-size:12px;font-weight:500;color:#6b7280;letter-spacing:0}
+.tag{color:#6A58C9}.pil .ss span{font-size:12px;padding:2px 5px}.pil .ss span{white-space:normal;word-break:keep-all;text-align:center;overflow:visible}.pil .ss .more{display:block;margin:0 auto 3px;border:0;border-radius:99px;background:#EFEAFD;color:#5B47C4;font:700 12px/1.5 'IBM Plex Sans KR',sans-serif;padding:2px 10px;min-height:24px}.pil .hid td{font-size:12px;font-weight:500;color:#6b7280;letter-spacing:0}
 .still #out>section,.still .gb u,.still .pwb i,.still #man .pil td.z{animation:none!important}
 html .sky header{padding-top:12px}html .sky h1{font-size:clamp(26px,7.6vw,36px)}html .tag{margin-top:4px}html #scene{height:clamp(40px,7vh,110px)}
 html form{gap:8px 10px;padding-top:0;margin-bottom:20px}html label,html legend{font-size:13px;margin-bottom:3px;color:#5B6270}html .seg label{margin:0;color:inherit}
@@ -216,7 +216,7 @@ function ties(st,br){const o=[],P=['연','월','일','시'];
     for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(A[i]&&A[j]&&(L.includes(A[i]+A[j])||L.includes(A[j]+A[i])))o.push([n,`${P[i]}${up?'간':'지'} ${A[i]} · ${P[j]}${up?'간':'지'} ${A[j]}`,m,i,j,up])}
   R.c.combos.forEach(k=>o.push([k.full?(k.sam?'삼합':'방합'):'반합',[...k.set].join(' · '),`${EN[k.e]} 기운으로 ${k.full?'뭉쳐':'반쯤 모여'}`]));return o}
 /* 신살. 겁주는 말 없이 힘의 모양으로만 */
-function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사회','나·가까운 사람','속마음·앞날'],BRS='자축인묘진사오미신유술해',add=(n,i,m)=>i.length&&o.push([n,[...new Set(i)].sort().map(x=>P[x]).join(', '),m,[...new Set(i)].sort()]),at=f=>[0,1,2,3].filter(i=>br[i]&&f(br[i],i)),sat=f=>[0,1,2,3].filter(i=>st[i]&&f(st[i],i));
+function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사회','나·가까운 사람','속마음·앞날'],BRS='자축인묘진사오미신유술해',FN={'홍염':'홍염살','백호':'백호살','괴강':'괴강살','원진':'원진살','화개':'화개살','도화 (년살)':'도화살','역마':'역마살','양인':'양인살','금여':'금여록','삼기':'삼기귀인','일덕':'일덕귀인','십악대패':'십악대패살','천라지망':'천라지망살'},add=(n,i,m)=>i.length&&o.push([FN[n]||n,[...new Set(i)].sort().map(x=>P[x]).join(', '),m,[...new Set(i)].sort()]),at=f=>[0,1,2,3].filter(i=>br[i]&&f(br[i],i)),sat=f=>[0,1,2,3].filter(i=>st[i]&&f(st[i],i));
   const map=(keys,vals)=>Object.fromEntries([...keys].map((k,i)=>[k,vals[i]])),ST='갑을병정무기경신임계';
   const dm=(vals)=>at(b=>map(ST,vals)[D]===b);
   // 귀인과 일간 기준 신살
