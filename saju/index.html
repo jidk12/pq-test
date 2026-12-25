@@ -79,7 +79,9 @@ const HJ=Object.fromEntries([...'갑을병정무기경신임계'].map((c,i)=>['s
 const EH='木火土金水',EL2='목화토금수',EN=['나무','불','흙','쇠','물'],POS=['연주','월주','일주','시주'],PEAK=['#2f8f63','#d93a26','#e0a526','#c9d3df','#3f7fd0'],SH=['#1f6b49','#a82618','#b27c10','#93a1b3','#285b9e'];
 // 받침에 맞춰 조사 고르기
 const jo=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
-let R=null,sel=0,ysel=0;
+let R=null,sel=0,ysel=0,M={};
+// 고른 성향의 말로: T는 까닭과 구조와 결과, F는 마음. 짐작하는 문장(…을 거야)은 T에게는 뺀다
+const tz=t=>M.T?t.split(/(?<=[.])\s+/).filter(x=>!/을 거야\.$/.test(x)).join(' '):t;
 // 직접 쓴 날을 "YYYYMMDD"로. 해 칸은 1983년, 1983, 83. 월일 칸은 1월16일, 1/16, 0116, 116. 해 칸에 19830616을 다 써도 된다
 function day8(){const y=$('yr').value.match(/\d+/g)||[],m=$('md').value.match(/\d+/g)||[];let a=y[0]||'',M,D;
   if(y.length>2)[,M,D]=y;else if(a.length===8){M=a.slice(4,6);D=a.slice(6);a=a.slice(0,4)}
@@ -151,6 +153,20 @@ function stars(st,br){const o=[],D=st[2],P=['연주','월주','일주','시주']
   add('귀문관살',pair(['자유','축오','인미','묘신','진해','사술']),'남다른 직감과 깊은 몰입의 힘');add('원진',pair(['자미','축오','인유','묘신','진해','사술']),'가까울수록 밀고 당기는 힘');
   if(br[0]){const g=['해자축','인묘진','사오미','신유술'].findIndex(x=>x.includes(br[0]));add('고신살',at((b,i)=>i&&b==='인사신해'[g]),'홀로 서는 시간이 긴 힘');add('과숙살',at((b,i)=>i&&b==='술축진미'[g]),'홀로 지키는 시간이 긴 힘')}
   const hc=[...sat(a=>'갑신'.includes(a)),...at(b=>'묘오신'.includes(b))];if(hc.length>=3)add('현침살',hc,'바늘처럼 뾰족하고 정밀한 손과 말의 힘');
+  // 정보부가 모은 것 가운데 규칙이 하나로 모이는 것
+  add('문곡귀인',dm('해자인묘인묘사오신유'),'글과 예술 쪽으로 결이 고운 힘');add('관귀학관',dm('사사신신해해인인신신'),'배움이 자격과 자리로 이어지는 힘');add('천주귀인',dm('사오사오신유해자인묘'),'먹이고 대접하는 살림의 힘');
+  add('비인살',at(b=>({갑:'유',병:'자',무:'자',경:'묘',임:'오'})[D]===b),'날이 바깥을 향하는 힘');add('낙정관살',dm('사자신술묘사자신술묘'),'발밑을 한 번 더 살피게 되는 자리');
+  if(br[1]){const th=map('인묘진사오미신유술해자축',['s임','b사','s정','s병','b인','s기','s무','b해','s신','s경','b신','s을'])[br[1]],wd=['인오술','신자진','해묘미','사유축'].findIndex(g=>g.includes(br[1])),sn=['인묘진','사오미','신유술','해자축'].findIndex(g=>g.includes(br[1]));
+    add('천덕합',th[0]==='s'?sat(a=>a===th[1]):at(b=>b===th[1]),'하늘의 덕과 짝을 이루는 힘');add('월덕합',sat(a=>a==='신정기을'[wd]),'달의 덕과 짝을 이루는 힘');add('월공',sat(a=>a==='임병경갑'[wd]),'비워서 맑아지는 힘');
+    add('급각살',at((b,i)=>i!==1&&['해자','묘미','인술','축진'][sn].includes(b)),'걸음이 한 번 멈추는 자리');
+    if(br[2]&&['무인','갑오','무신','갑자'][sn]===st[2]+br[2])add('천사일',[2],'묵은 것이 한 번 풀리는 힘')}
+  if(['갑무경','을병정','임계신'].some(g=>[...g].every(x=>st.includes(x))))add('삼기',[0,1,2,3].filter(i=>st[i]),'남다른 재주와 기획의 힘');
+  add('일덕',pil('갑인 병진 무진 경진 임술').filter(i=>i===2),'마음이 넉넉해 덕이 쌓이는 힘');add('일귀',pil('정유 정해 계사 계묘').filter(i=>i===2),'단정해서 사람이 따르는 힘');
+  add('효신살',pil('갑자 을해 병인 정묘 무오 기사 경진 경술 신축 신미 임신 계유').filter(i=>i===2),'품어 주는 힘이 깊고 무겁게 깔린 자리');add('음양차착살',pil('병자 병오 정축 정미 신묘 신유 임진 임술 계사 계해 무인 무신').filter(i=>i===2),'어긋남을 거쳐 맞춰 가는 인연의 힘');
+  add('십악대패',pil('갑진 을사 병신 정해 무술 기축 경진 신사 임신 계해').filter(i=>i===2),'비운 자리에서 다시 쌓는 힘');add('간여지동',pil('갑인 을묘 병오 정사 무진 무술 기축 기미 경신 신유 임자 계해').filter(i=>i===2),'내 주관이 두 겹으로 선 힘');
+  if(br[0]){const h=BRS[(15-BRS.indexOf(br[0]))%12];add('홍란성',at((b,i)=>i&&b===h),'짝과 경사가 다가오는 힘');add('천희성',at((b,i)=>i&&b===BRS[(BRS.indexOf(h)+6)%12]),'기쁜 소식이 닿는 힘')}
+  if(br[2]){const tw={인:'사신',오:'진오축',축:'오술미'}[br[2]];if(tw)add('탕화살',at((b,i)=>i!==2&&tw.includes(b)).length?[2]:[],'뜨겁게 끓어오르는 감정의 힘');
+    if(br[3]&&[2,10].includes((BRS.indexOf(br[3])-BRS.indexOf(br[2])+12)%12))add('격각살',[2,3],'사이가 한 칸 벌어지는 자리')}
   if(br.includes('술')&&br.includes('해'))add('천라지망',at(b=>'술해'.includes(b)),'그물 안에서 깊이 파고드는 힘');if(br.includes('진')&&br.includes('사'))add('천라지망',at(b=>'진사'.includes(b)),'그물 안에서 깊이 파고드는 힘');
   return o}
 const rows=(L,none)=>L.length?`<ul class="rel">${L.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]}</span></li>`).join('')}</ul>`:`<p class="note" style="margin-top:8px">${none}</p>`;
@@ -180,7 +196,7 @@ const dirW=d=>d>2.6?'힘이 밖으로 크게 펼쳐지는 때야':d>.7?'힘이 �
 const powW=p=>p>=4?'자극이 아주 세':p>=3?'자극이 센 편이야':p>=2?'자극은 중간이야':'자극은 잔잔해';
 function luckP(x,span){ // 운 한 칸을 글로. 사주 용어 없이 힘과 에너지의 말로
   const l=x.l,o=[];
-  o.push(`마음에는 ${jo(T.luckMind[l.ts],'이','가')} 들어오고, 현실에서는 ${jo(T.luckLife[l.tb],'이','가')} 생겨.`);
+  o.push(M.T?`들어오는 것. 마음 쪽: ${T.luckMind[l.ts]}. 현실 쪽: ${T.luckLife[l.tb]}.`:`마음에는 ${jo(T.luckMind[l.ts],'이','가')} 들어오고, 현실에서는 ${jo(T.luckLife[l.tb],'이','가')} 생겨.`);
   o.push(l.rs===l.rb?(l.rs==='etc'?'마음과 현실 둘 다 네 출구와는 거리를 둔 힘이야.':`마음과 현실 둘 다 ${jo(rw(l.rs),'이','가')} 들어와.`):`마음 쪽으로는 ${rw(l.rs)}, 현실 쪽으로는 ${jo(rw(l.rb),'이','가')} 들어와.`);
   for(const n of l.n){const[k,a]=n.split(':');
     if(k==='rise')o.push('안에 숨어 있던 네 에너지가 밖으로 올라와. 사람들 눈에 보이기 시작하는 때야.');
@@ -191,7 +207,7 @@ function luckP(x,span){ // 운 한 칸을 글로. 사주 용어 없이 힘과 �
     if(k==='hapme')o.push('너 자신과 손을 잡는 힘이라 사람이나 일이 가까이 붙어.');
     if(k==='chung')o.push(['뿌리 자리','사회와 일의 자리','나와 짝의 자리','앞날의 자리'][a]+'가 흔들려서 변화와 이동이 생겨.');
     if(k==='sam')o.push(`세 힘이 한데 모여 ${EN[a[3]]} 에너지가 크게 뭉쳐.`)}
-  o.push(`${powW(l.pow)}. ${dirW(l.dir)}.`);return o;
+  o.push(M.T?`자극의 세기는 다섯 칸 중 ${Math.max(1,Math.round(l.pow))}칸. 방향: ${dirW(l.dir)}.`:`${powW(l.pow)}. ${dirW(l.dir)}.`);return o;
 }
 const flow=(L,on,nowf,lab)=>`<div class="flow" style="--n:${L.length}">${L.map((x,i)=>{const h=Math.max(3,Math.abs(x.l.dir)*12.5),p=Math.round(x.l.pow);return`<button type="button" data-i="${i}" aria-pressed="${i===on}" class="${nowf(x,i)?'now':''}" aria-label="${lab(x)} ${x.s}${x.b}, ${dirW(x.l.dir)}, 세기 ${p}"><span>${lab(x)}</span><span class="ch"><u class="${x.l.dir>=0?'up':''}" style="height:${h}px;${x.l.dir>=0?'bottom':'top'}:50%"></u></span><strong>${x.s}${x.b}</strong><span class="dots">${[1,2,3,4,5].map(n=>`<i${n<=p?' class="f"':''}></i>`).join('')}</span></button>`}).join('')}</div>`;
 const seat=a=>a<20?'뿌리':a<40?'사회와 부모':a<60?'나 자신':'앞날';
@@ -231,32 +247,35 @@ function result(){
   const act=[1,2,3].some(x=>br.some((b,i)=>b&&i!==2&&c.R(E.be(b))===x)||c.R(E.be(br[2]))===x),think=[1,2,3].some(x=>st.some((a,i)=>a&&i!==2&&c.R(E.se(a))===x));
   const body=act?'하고 싶은 것을 몸으로 옮기는 힘이 현실에 닿아 있어. 그래서 네가 움직이면 일이 생겨.':think?'하고 싶은 것과 해야 할 것이 머릿속에는 또렷해. 그런데 몸이 움직이기까지는 시간이 걸려. 누가 불러 주거나 맡겨 주면 잘 해내.':'움직임을 만드는 힘이 겉으로는 잘 안 보여. 그래서 스스로 시작하기보다 바람이 불어 줄 때 그 바람을 타고 가.';
   const pull=[1,3].some(i=>st[i]&&E.isHap(st[i],st[2]))?' 가만히 있어도 사람이 먼저 다가오는 힘이 있어.':'',group=c.combos.some(x=>x.full)?' 사람들과 한데 모일 때 힘이 커지는 모양도 있어.':'';
-  const mb=/^[EI][NS][TF][JP]$/.test(q.mb||'')?q.mb:'',u0=T.use[r][0],nowd=R.dw[Math.max(0,R.dw.findIndex(d=>new Date().getFullYear()>=d.y&&new Date().getFullYear()<d.y+10))];
+  const mb=/^[EI][NS][TF][JP]$/.test(q.mb||'')?q.mb:'';M=mb?{T:mb[2]==='T',S:mb[1]==='S',N:mb[1]==='N',E:mb[0]==='E',I:mb[0]==='I',J:mb[3]==='J',P:mb[3]==='P'}:{};
+  const u0=T.use[r][0],nowd=R.dw[Math.max(0,R.dw.findIndex(d=>new Date().getFullYear()>=d.y&&new Date().getFullYear()<d.y+10))];
+  const hot=c.season===1&&y===4,cold=c.season===3&&y===1,ylist=(c.pres[y]&&c.pres[y].list||[]),tied=ylist.some(x=>x.kind==='천간'&&x.bound),inner=!k||k.kind!=='천간';
+  const need=hot?'한여름의 열기 속에 태어나서, 그 열을 식혀 줄 물이 먼저 필요해.':cold?'한겨울의 찬 기운 속에 태어나서, 그 추위를 데워 줄 불이 먼저 필요해.':c.sp?'네 힘이 한쪽으로 크게 쏠려 있어서, 그 큰 흐름이 가는 쪽에 있는 에너지가 필요해.':c.strong?['','네 안에 힘이 가득 차 있어서, 그 힘을 밖으로 꺼내 줄 길이 필요해.','네 안에 힘이 가득 차 있어서, 그 힘이 쓰일 곳이 필요해.','네 안에 힘이 가득 차 있어서, 그 힘을 잡아 줄 틀이 필요해.','네 안에 힘이 가득 차 있어서, 그 힘을 고르게 받아 줄 자리가 필요해.'][r]||'네 안에 가득 찬 힘이 흐를 길이 필요해.':r===4?'바깥의 힘이 네 힘보다 커서, 너를 채워 주는 힘이 필요해.':r===0?'바깥의 힘이 네 힘보다 커서, 곁에서 같이 서 주는 힘이 필요해.':'바깥의 힘과 네 힘 사이를 이어 줄 길이 필요해.';
+  const already=cnt[y]>=2?` ${EN[y]} 에너지가 이미 ${cnt[y]}개나 보이는데 왜 또 필요하냐면, 있는 것과 쓰이는 것이 달라서야.${tied?' 겉에 드러난 것은 다른 힘과 손을 잡고 묶여 있어서 제 일을 다 못 해.':''}${inner?' 나머지는 안쪽에 숨어 있어서 평소에는 꺼내 쓰기 어려워.':''}${hot||cold?(hot?' 거기에 계절의 열기가 그 물을 계속 말려.':' 거기에 계절의 찬 기운이 그 불을 계속 식혀.'):''} 그래서 많아 보여도 필요한 자리에 닿는 양은 모자라.`:'';
   const SE=['새 일을 시작하는 날, 무언가를 키우고 가르치는 시간','사람 앞에 서는 날, 나를 드러내 보이는 시간','한자리에 머무는 날, 사람과 사람을 이어 주는 시간','하나를 끝까지 다듬는 날, 맺고 정리하는 시간','혼자 깊이 생각하는 날, 돌아보고 흘려보내는 시간'];
   const MB=mb?[
     mb[0]==='E'?`너는 힘을 사람에게, 밖으로 풀어야 하는 사람이야. 그래서 혼자 남겨진 시간에는 힘이 갈 곳을 잃고 외로움이 먼저 왔을 거야. ${u0} 같은 네 출구도 사람들과 주고받는 자리에서 먼저 열려.`:`너는 힘을 네 안에서 푸는 사람이야. 그래서 사람들 사이에 오래 있으면 네 힘이 새는 것 같았을 거야. ${u0} 같은 네 출구도 혼자 깊이 들어가는 시간 속에서 먼저 열려.`,
     mb[1]==='N'?`너는 눈앞의 일보다 그 너머의 뜻이 먼저 보이는 사람이야. 그래서 왜 하는지가 흐려지면 힘이 쭉 빠졌을 거야. 네 삶은 ${T.stem[st[2]][0]}의 모양이고, ${EN[y]} 에너지가 그 그림을 살아 움직이게 해.`:`너는 손에 잡히고 눈에 보여야 마음이 놓이는 사람이야. 그래서 뜬구름 같은 말에는 힘이 실리지 않았을 거야. 네 출구를 장면으로 말하면 이래. ${SE[y]}. 그런 때에 네 힘이 통해.`,
-    mb[2]==='T'?`너는 까닭이 맞아야 받아들이는 사람이야. 그래서 이유 없이 "그냥 그래"라는 말이 제일 답답했을 거야. 까닭은 이래. ${c.sp?'네 힘이 한쪽으로 크게 쏠려 있고, 그 큰 흐름을 따라가는 길 위에':c.strong?'네 안에 힘이 가득 차 있어서 그 힘이 나갈 길이 필요하고, 그 자리에':'바깥의 힘이 네 힘보다 커서 너를 채워 줄 힘이 필요하고, 그 자리에'} ${EN[y]} 에너지가 있어. 느낌이 아니라 힘의 크기를 재서 나온 거야.`:`너는 남의 마음이 먼저 들어오는 사람이야. 그래서 네 힘을 쓰기 전에 남의 자리부터 살폈을 거야. ${c.strong?'안에 가득 찬 것을 다 꺼내지 못해 답답했던 날':'받쳐 주는 것 없이 혼자 버틴다고 느낀 날'}은 네가 모자라서가 아니라, ${EN[y]} 에너지가 닿지 않던 때라서 그랬어.`,
-    mb[3]==='J'?`너는 앞이 보여야 마음이 놓이는 사람이야. 뜻대로 안 된 날에는 그 불안이 더 커졌을 거야. 아래 10년 흐름에는 힘이 펼쳐지는 때와 모이는 때가 차례로 놓여 있어. 지금은 ${dirW(nowd.l.dir)}.`:`너는 그때그때 길을 찾아내는 사람이야. 묶이는 자리에서는 네 힘이 금방 답답해졌을 거야. 아래 10년 흐름은 계획표보다 날씨에 가까워. 지금은 ${dirW(nowd.l.dir)}.`]:null;
-  $('out').innerHTML=`<section id="chart"><div class="wrap"><h2>${nm?nm+', ':''}${head}</h2><p class="lead">네 힘이 통하는 출구는 ${EN[y]} 에너지야.</p>
+    mb[2]==='T'?`너는 까닭이 맞아야 받아들이는 사람이야. 그래서 이유 없이 "그냥 그래"라는 말이 제일 답답했을 거야. 까닭은 이래. ${c.sp?'네 힘이 한쪽으로 크게 쏠려 있고, 그 큰 흐름을 따라가는 길 위에':c.strong?'네 안에 힘이 가득 차 있어서 그 힘이 나갈 길이 필요하고, 그 자리에':'바깥의 힘이 네 힘보다 커서 너를 채워 줄 힘이 필요하고, 그 자리에'} ${EN[y]} 에너지가 있어. 느낌이 아니라 힘의 크기를 재서 나온 거야. 남의 마음은 잘 안 읽히는 글자 같을 때가 있을 거야. 사람 사이의 일도 "누가 무엇이 필요해서 그렇게 움직였나"로 보이면 그때 이해가 돼.`:`너는 남의 마음이 먼저 들어오는 사람이야. 그래서 네 힘을 쓰기 전에 남의 자리부터 살폈을 거야. ${c.strong?'안에 가득 찬 것을 다 꺼내지 못해 답답했던 날':'받쳐 주는 것 없이 혼자 버틴다고 느낀 날'}은 네가 모자라서가 아니라, ${EN[y]} 에너지가 닿지 않던 때라서 그랬어.`,
+    mb[3]==='J'?`너는 앞이 보여야 마음이 놓이는 사람이야. 뜻대로 안 된 날에는 그 불안이 더 커졌을 거야. 아래 10년 흐름에는 힘이 펼쳐지는 때와 모이는 때가 차례로 놓여 있어. 지금은 ${dirW(nowd.l.dir)}.`:`너는 머리가 빨리 돌아서 그때그때 길을 찾아내는 사람이야. 묶이는 자리에서는 네 힘이 금방 답답해졌을 거야. 아래 10년 흐름은 계획표보다 날씨에 가까워. 지금은 ${dirW(nowd.l.dir)}.`]:null;
+  $('out').innerHTML=`<section id="chart"><div class="wrap"><h2>${nm?nm+', ':''}${head}</h2><p class="lead">${M.T?`결론부터. 네 힘이 통하는 출구는 ${EN[y]} 에너지야. 까닭과 구조는 아래에 차례로 있어.`:`네 힘이 통하는 출구는 ${EN[y]} 에너지야.`}</p>
 ${q.nt?'<p class="note" style="margin-top:14px">태어난 시간을 몰라서 시간 없이 읽었어. 시간을 알면 풀이가 달라질 수도 있어.</p>':''}</div></section>
-${MB?`<section id="mbs"><div class="wrap"><h2>${mb}인 네 눈으로 보면</h2>${MB.map(t=>`<p style="margin-top:12px">${t}</p>`).join('')}<p class="note" style="margin-top:12px">성향은 힘이 받쳐 줄 때 제 모양으로 나와. 그래서 같은 ${mb}라도 힘의 크기에 따라 다르게 보여.</p></div></section>`:''}
-<section id="me"><div class="wrap"><h2>너는 이런 사람이야</h2><p class="lead">${T.stem[st[2]][1]}</p>
-<div class="two"><div><h3>세상에 나가는 방식</h3><p>${T.ten[Tm][2]} ${T.branch[br[1]]}</p></div>
-<div><h3>타고난 결</h3><p>${lec||T.branch[br[2]]+' '+T.ten[Td][1]}</p></div>
-<div><h3>생각과 몸</h3><p>${body}${pull}${group}</p></div>
-<div><h3>${none.length||cnt.includes(0)?'네 안에 잘 안 보이는 힘':'고루 있는 힘'}</h3>${none.length?none.map(x=>`<p>${T.none[x][0]}. ${T.none[x][1]}</p>`).join(''):cnt.includes(0)?`<p>${T.noneEl[cnt.indexOf(0)]}</p>`:'<p>다섯 가지 에너지가 다 있어. 어느 하나가 없어서 매달리는 일은 적고, 대신 무엇을 먼저 쓸지 고르는 데 힘이 들어.</p>'}${none.length||cnt.includes(0)?'<p>안 보이는 힘에는 간절함이 생겨. 그래서 오히려 그쪽을 오래 바라보게 돼.</p>':''}${many.length?`<p>${many.map(e=>T.many[e]).join(' ')} 많다고 해서 그만큼 움직인다는 뜻은 아니야. 넘치면 오히려 그 안에 머물게 돼.</p>`:''}</div>
-<div><h3>비워 둔 자리</h3><p>${gr.map(x=>T.gong[x]).join(' ')} ${gp.map(i=>T.gongPos[i]).join(' ')}</p><p>비어 있다는 건 잃는다는 뜻이 아니라, 결과가 나오기 전에 준비하고 단련하는 시간이라는 뜻이야.</p></div></div></div></section>
-<section id="key" class="keybox"><div class="wrap"><div class="big" aria-hidden="true">${EH[y]}</div><div><h2>네게 필요한 에너지는 ${EN[y]}, ${T.use[r][0]}</h2><p>힘은 안에만 머물면 쌓이고 답답해져. 이건 네 힘이 통하게 해 주는 출구야.</p><p>${T.use[r][1]}</p><p>${T.useEl[y]}</p><p>${EN[c.hee]} 에너지는 이 출구를 넓혀 주고, ${EN[c.gi]} 에너지는 이 출구를 좁혀.${c.yak!==null?` 막힌 데를 풀어 주는 건 ${EN[c.yak]} 에너지야.`:''}</p>
+${MB?`<section id="mbs"><div class="wrap"><h2>${mb}의 말로 풀었어</h2><p class="note" style="margin-top:8px">아래 풀이는 모두 ${M.T?'까닭과 구조와 결과가 보이는 말':'마음과 관계가 보이는 말'}, ${M.S?'눈앞의 장면':'큰 그림과 뜻'}으로 적었어.</p>${MB.map(t=>`<p style="margin-top:12px">${tz(t)}</p>`).join('')}<p class="note" style="margin-top:12px">성향은 힘이 받쳐 줄 때 제 모양으로 나와. 그래서 같은 ${mb}라도 힘의 크기에 따라 다르게 보여.</p></div></section>`:''}
+<section id="me"><div class="wrap"><h2>${M.T?'네 힘의 구조':'너는 이런 사람이야'}</h2><p class="lead">${tz(T.stem[st[2]][1])}</p>
+<div class="two"><div><h3>${M.T?'밖에서 힘을 쓰는 방식':'세상에 나가는 방식'}</h3><p>${tz(T.ten[Tm][2]+' '+T.branch[br[1]])}</p></div>
+<div><h3>${M.T?'기본 성질':'타고난 결'}</h3><p>${tz(lec||T.branch[br[2]]+' '+T.ten[Td][1])}</p></div>
+<div><h3>${M.T?'생각이 실행으로 가는 길':'생각과 몸'}</h3><p>${body}${pull}${group}</p></div>
+<div><h3>${none.length||cnt.includes(0)?(M.T?'비어 있는 힘과 그 결과':'네 안에 잘 안 보이는 힘'):'고루 있는 힘'}</h3>${none.length?none.map(x=>`<p>${T.none[x][0]}. ${tz(T.none[x][1])}</p>`).join(''):cnt.includes(0)?`<p>${T.noneEl[cnt.indexOf(0)]}</p>`:'<p>다섯 가지 에너지가 다 있어. 어느 하나가 없어서 매달리는 일은 적고, 대신 무엇을 먼저 쓸지 고르는 데 힘이 들어.</p>'}${none.length||cnt.includes(0)?'<p>안 보이는 힘에는 간절함이 생겨. 그래서 오히려 그쪽을 오래 바라보게 돼.</p>':''}${many.length?`<p>${many.map(e=>T.many[e]).join(' ')} 많다고 해서 그만큼 움직인다는 뜻은 아니야. 넘치면 오히려 그 안에 머물게 돼.</p>`:''}</div>
+<div><h3>${M.T?'결과가 늦게 나오는 자리':'비워 둔 자리'}</h3><p>${tz(gr.map(x=>T.gong[x]).join(' '))} ${gp.map(i=>T.gongPos[i]).join(' ')}</p><p>${M.T?'비어 있음 = 손실이 아니라, 결과가 나오기 전의 준비 구간이야.':'비어 있다는 건 잃는다는 뜻이 아니라, 결과가 나오기 전에 준비하고 단련하는 시간이라는 뜻이야.'}</p></div></div></div></section>
+<section id="key" class="keybox"><div class="wrap"><div class="big" aria-hidden="true" style="color:var(--e${y})">${EH[y]}</div><div><h2>네게 필요한 에너지는 ${EN[y]}, ${T.use[r][0]}</h2><p><b>${M.T?'왜 이 에너지냐면: ':'왜 이 에너지일까. '}</b>${need}${already}</p><p>${M.T?`원리는 단순해. 힘은 나갈 길이 없으면 쌓이고, 쌓이면 눌려. ${EN[y]} 에너지가 그 길을 여는 자리에 있어.`:'힘은 안에만 머물면 쌓이고 답답해져. 이건 네 힘이 통하게 해 주는 출구야.'}</p><p>${T.use[r][1]}</p><p>${M.S?`장면으로 보면 이래. ${SE[y]}.`:M.N?`큰 그림으로 보면, ${EN[y]} 에너지는 네 삶이라는 그림을 살아 움직이게 하는 조각이야.`:T.useEl[y]}</p>${M.E?'<p>이 출구는 사람들과 주고받는 자리에서 먼저 열려.</p>':M.I?'<p>이 출구는 혼자 깊이 들어가는 시간 속에서 먼저 열려.</p>':''}<p>${M.T?`넓히는 것: ${EN[c.hee]} 에너지. 좁히는 것: ${EN[c.gi]} 에너지.${c.yak!==null?` 막힌 데를 푸는 것: ${EN[c.yak]} 에너지.`:''}`:`${EN[c.hee]} 에너지는 이 출구를 넓혀 주고, ${EN[c.gi]} 에너지는 이 출구를 좁혀.${c.yak!==null?` 막힌 데를 풀어 주는 건 ${EN[c.yak]} 에너지야.`:''}`}</p>
 <p>다르게 보면 ${EN[c.alt]} 에너지가 출구로 읽히기도 해. 그때는 ${T.use[c.R(c.alt)][0]} 쪽에서 길이 열려.</p></div></div></section>
-<section id="why"><div class="wrap"><h2>네 힘이 흐르는 모양</h2>
+<section id="why"><div class="wrap"><h2>${M.T?'까닭: 네 힘이 흐르는 구조':'네 힘이 흐르는 모양'}</h2>
 <ol class="steps">${steps().map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol></div></section>
-<section id="luck"><div class="wrap"><h2>10년마다 바뀌는 흐름</h2><p class="lead">흐름은 되풀이되지만 똑같이 오지는 않아. 칸을 누르면 그 시기의 풀이가 나와. 붉은 테두리가 지금이야.</p>
+<section id="luck"><div class="wrap"><h2>10년마다 바뀌는 흐름</h2><p class="lead">${M.J?'차례가 먼저 보이게 놓았어. 힘이 펼쳐지는 때와 모이는 때가 10년 단위로 이어져. ':M.P?'계획표보다 날씨에 가까운 흐름이야. ':''}흐름은 되풀이되지만 똑같이 오지는 않아. 칸을 누르면 그 시기의 풀이가 나와. 붉은 테두리가 지금이야.</p>
 <div class="axis"><span><i class="sw" style="background:var(--e1)"></i>위로: 힘이 밖으로 펼쳐짐</span><span><i class="sw" style="background:var(--e4)"></i>아래로: 힘이 안으로 모임</span><span>아래 다섯 칸: 자극의 세기</span></div>
 <div id="dw"></div><div id="lt"></div><h3 style="margin-top:34px">그 안의 한 해 한 해</h3><div id="sw"></div><div id="yt"></div>
 <p style="margin-top:22px">안으로 모이는 때는 쌓고 파고드는 힘이 크고, 밖으로 펼쳐지는 때는 드러내는 힘이 커. 필요한 에너지가 들어와도 하려는 것이 없으면 대개 조용히 지나가. 움직이던 것이 있을 때 크게 열려.</p>
 <div class="btns"><button type="button" id="cp">풀이 글 복사</button><button type="button" id="again">날짜 다시 입력</button></div><p class="note" id="cps" role="status" style="margin-top:8px"></p>
-<details><summary>이 풀이는 어떻게 만들어졌어?</summary><p>뼈대는 「사주명리 용신론 플러스」의 순서(세기, 계절, 글자끼리의 끌림, 특별한 모양)를 규칙으로 옮긴 거야. 타고난 결과 비워 둔 자리와 출구의 모양은 이동헌 선생님 관법을 우리 말로 풀었어.</p><p style="margin-top:8px">${lec?ilju+' 일주는 선생님이 강의에서 직접 풀어 준 내용을 바탕으로 했어.':ilju+' 일주는 아직 배운 강의가 없어서 '+st[2]+' 일간과 '+br[2]+' 글자와 십신을 합쳐 읽었어.'}</p><p style="margin-top:8px">책에 실린 사주 100개로 맞춰 봤어. 규칙을 고를 때 보여 주지 않은 사주에서는 책과 같은 용신을 100개 중 61개, 두 번째 후보까지 치면 77개에서 골랐어. 사람마다 용신을 다르게 잡는 학문이라 하나의 읽기로 봐 줘.</p></details>
 <details id="kind"><summary>사주를 공부하는 사람을 위한 자리</summary><p>여기는 사주 용어 그대로야. 용신론에서 사주를 나누는 ${KINDS.L.length}가지 모양 가운데 ${ks.length}가지가 보여. 용신은 ${EN[y]}(${E.REL[r]}), 희신 ${EN[c.hee]}, 기신 ${EN[c.gi]}${c.yak!==null?', 약신 '+EN[c.yak]:''}.</p><ul class="kd">${ks.map(k=>`<li><b>${k.n}</b>${k.d}${k.why?' '+k.why:''}</li>`).join('')}</ul>${[...new Set(KINDS.L.map(k=>k[0]))].map(g=>`<h3 style="margin-top:22px">${g}</h3><ul class="kd">${KINDS.L.map((k,i)=>k[0]===g?`<li class="${ks.some(x=>x.i===i)?'on':''}"><b>${k[1]}</b>${k[2]}</li>`:'').join('')}</ul>`).join('')}</details></div></section>`;
   if(mb&&mb[2]==='T'){$('mbs').after($('why'));$('why').after($('key'))}
   $('out').hidden=false;
