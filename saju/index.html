@@ -162,7 +162,7 @@ html form>.c5{grid-column:span 7}html form>.c12:has(#mb){grid-column:span 5}html
 <div class="c12" hidden><label for="ct">태어난 곳</label><select id="ct"><option value="126.978">서울·경기·인천</option><option value="127.385">대전·충청</option><option value="126.852">광주·전라</option><option value="128.601">대구·경북</option><option value="129.075">부산·울산·경남</option><option value="128.876">강릉·강원 동쪽</option><option value="126.531">제주</option><option value="135">지역 시간 보정 안 함</option></select><p class="note" style="margin-top:6px">시계 시간과 해의 시간이 다른 만큼(서울은 약 32분) 맞춰. 옛 서머타임도 같이 풀어.</p></div>
 <p id="err" class="c12" role="alert"></p><button class="go c12">풀이 보기</button><button type="button" id="rst" class="c12 re">날짜 다시 입력</button><p class="note c12">적은 내용은 이 기기 밖으로 나가지 않아.</p></form></div>
 <div id="man" class="wrap" hidden></div><div id="out" hidden></div></main>
-<script src="manseryeok.js"></script><script src="engine.js"></script><script src="text.js"></script><script src="kinds.js"></script>
+<script src="manseryeok.js" onerror="var s=document.createElement('script');s.src='manseryeok.js?r=1';document.head.appendChild(s)"></script><script src="engine.js"></script><script src="text.js"></script><script src="kinds.js"></script>
 <script>{
 const $=i=>document.getElementById(i),E=ENGINE,T=TEXT,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const HJ=Object.fromEntries([...'갑을병정무기경신임계'].map((c,i)=>['s'+c,'甲乙丙丁戊己庚辛壬癸'[i]]).concat([...'자축인묘진사오미신유술해'].map((c,i)=>['b'+c,'子丑寅卯辰巳午未申酉戌亥'[i]])));
@@ -184,10 +184,11 @@ function calc(q){
   const n=q.bd.replace(/\D/g,'');if(n.length!==8)throw Error('태어난 해와 월일을 숫자로 적어 줘. 해는 1983, 월일은 0116처럼.');
   const y=+n.slice(0,4),m=+n.slice(4,6),d=+n.slice(6);if(y<1900||y>new Date().getFullYear())throw Error('1900년부터 올해까지 태어난 날만 볼 수 있어.');
   if(!q.nt&&!/^\d\d:\d\d/.test(q.tm))throw Error('태어난 시간을 골라 줘.');
-  const[h,mi]=q.nt?[12,0]:q.tm.split(':').map(Number);let r,plain;
+  const[h,mi]=q.nt?[12,0]:[+q.tm.slice(0,2),+q.tm.slice(3,5)];let r,plain;
+  if(typeof MS==='undefined'){const sc=document.createElement('script');sc.src='manseryeok.js?r='+Date.now();document.head.appendChild(sc);throw Error('계산 도구를 다 받아 오지 못했어. 잠깐 뒤에 풀이 보기를 다시 눌러 줘. 그래도 안 되면 새로 고침을 눌러 줘.')}
   const base={year:y,month:m,day:d,hour:h,minute:mi,isLunar:q.l,isLeapMonth:q.l&&q.leap,gender:q.sx,dayBoundary:'jasi'};
   const run=lon=>MS.calculateFourPillars({...base,trueSolarTime:{longitude:lon,applyEquationOfTime:false}});
-  try{r=plain=run(135)}catch(e){throw Error(q.l?'그 음력 날짜는 없어. 날짜나 윤달 표시를 다시 봐 줘.':'그 날짜는 없어. 다시 봐 줘.')}
+  try{r=plain=run(135)}catch(e){const dt=new Date(y,m-1,d),real=dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d;if(q.l)throw Error('그 음력 날짜는 없어. 날짜나 윤달 표시를 다시 봐 줘.');if(!real)throw Error('그 날짜는 없어. 다시 봐 줘.');throw Error('계산하다 걸렸어. 새로 고침을 눌러 보고, 또 그러면 이 글을 보여 줘: '+String(e&&e.message||e).slice(0,70))}
   const P=[r.year,r.month,r.day,q.nt?null:r.hour],st=P.map(p=>p&&p.heavenlyStem),br=P.map(p=>p&&p.earthlyBranch),c=E.analyze(st,br);
   const so=q.l?MS.lunarToSolar(y,m,d,base.isLeapMonth):{year:y,month:m,day:d};
   const dw=r.luckPillars.pillars.slice(0,9).map(p=>({age:p.age,y:so.year+p.age-1,s:p.pillar.heavenlyStem,b:p.pillar.earthlyBranch}));
