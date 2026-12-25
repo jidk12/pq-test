@@ -82,6 +82,8 @@ svg.g{display:block;width:100%;height:auto;max-width:520px;margin:4px auto 0}svg
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}.btns button{height:52px;font-size:16px;font-weight:700;border-radius:12px;padding:0 8px}#cp{background:#111418;color:#fff;border:0}#again{background:#fff;border:1.5px solid #111418}
 #kind{margin-top:0}.kd{grid-template-columns:minmax(0,1fr)}
 .keybox .wrap,#out>.keybox>.wrap{display:block}.keybox .big{float:left;margin:0 14px 0 0}.keybox h2{padding-top:14px;min-height:72px}.keybox p{clear:both}
+#man .bl{white-space:nowrap;font-size:clamp(10.5px,3.35vw,13px);letter-spacing:-.5px}
+#man table.lk th{white-space:nowrap;font-size:clamp(10px,2.95vw,13px);letter-spacing:-.5px;overflow:visible}
 </style></head><body>
 <div class="sky"><header class="wrap"><h1>청명의 울트라 사주 <small class="ver">버전 1.2</small></h1></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
 <main><div class="wrap"><form id="f" autocomplete="off">
@@ -195,15 +197,15 @@ function table(){
   const{c,st,br,q,so}=R,k=c.key,D=st[2],O=[3,2,1,0],y0=new Date().getFullYear();
   const z=(ch,b,i)=>{if(!ch)return'<td class="z q"><i>?</i><small>모름</small></td>';const e=b?E.be(ch):E.se(ch),key=k&&k.pos===i&&(k.kind==='천간'&&!b||k.kind==='지지'&&b);
     return`<td class="z${key?' key':''}${i===2?' me':''}" style="background:var(--e${e})"><i>${HJ[(b?'b':'s')+ch]}</i>${i===undefined?'':`<small>${ch} ${EL2[e]}</small>`}</td>`};
-  const row=(t,f)=>`<tr><th scope="row">${t}</th>${O.map(i=>st[i]?`<td>${f(i)}</td>`:'<td>-</td>').join('')}</tr>`;
+  const row=(t,f)=>`<tr>${O.map(i=>st[i]?`<td>${f(i)}</td>`:'<td>-</td>').join('')}</tr>`;
   const lk=(L,h,now,cap)=>`<table class="lk"><caption hidden>${cap}</caption><thead><tr>${L.map(x=>`<th scope="col" class="${now(x)?'now':''}">${h(x)}</th>`).join('')}</tr></thead><tbody><tr>${L.map(x=>`<td>${E.tenGod(D,x.s)}</td>`).join('')}</tr><tr>${L.map(x=>z(x.s)).join('')}</tr><tr>${L.map(x=>z(x.b,1)).join('')}</tr><tr>${L.map(x=>`<td>${E.tenGod(D,x.b,true)}</td>`).join('')}</tr></tbody></table>`;
   const lu=MS.solarToLunar(so.year,so.month,so.day),dw=R.dw.slice().reverse(),yr=Array.from({length:9},(_,i)=>{const y=y0-1+i,g=E.ganji(y);return{y,s:g[0],b:g[1]}}).reverse();
   // 월운은 오늘의 월주를 만세력에서 찾아 그해 인월(2월)부터 열두 달을 센다
   const t=new Date(),T0=MS.calculateFourPillars({year:t.getFullYear(),month:t.getMonth()+1,day:t.getDate(),hour:12,minute:0}),mi=(E.BR.indexOf(T0.month.earthlyBranch)+10)%12,ys=T0.year.heavenlyStem,my=ys===E.ganji(y0)[0]?y0:y0-1,s0=(E.ST.indexOf(ys)%5)*2+2;
   const mo=Array.from({length:12},(_,i)=>({m:(i+1)%12+1,s:E.ST[(s0+i)%10],b:E.BR[(i+2)%12],now:i===mi}));
-  $('man').innerHTML=`<h2>만세력</h2><p class="note" style="margin-top:6px">양력 ${so.year}년 ${so.month}월 ${so.day}일 · 음력 ${lu.year}년 ${lu.isLeapMonth?'윤':''}${lu.month}월 ${lu.day}일 · ${q.nt?'시간 모름':E.BR[+q.si%12]+'시'} · ${q.sx==='male'?'남':'여'}${R.shift?` · 지역 시간을 보정하지 않으면 ${R.shift}`:''}</p>
-<table class="pil"><caption hidden>사주 여덟 글자</caption><colgroup><col><col><col><col></colgroup><thead><tr><td class="vh"></td><th scope="col">시주</th><th scope="col">일주</th><th scope="col">월주</th><th scope="col">연주</th></tr></thead><tbody>
-${row('십신',i=>i===2?'나':E.tenGod(D,st[i]))}<tr><th scope="row">천간</th>${O.map(i=>z(st[i],0,i)).join('')}</tr><tr><th scope="row">지지</th>${O.map(i=>z(br[i],1,i)).join('')}</tr>
+  $('man').innerHTML=`<h2>만세력</h2><p class="note bl" style="margin-top:6px">양력 ${String(so.year).slice(2)}년 ${so.month}월 ${so.day}일 · 음력 ${String(lu.year).slice(2)}년 ${lu.isLeapMonth?'윤':''}${lu.month}월 ${lu.day}일 · ${q.nt?'시간 모름':E.BR[+q.si%12]+'시'} · ${q.sx==='male'?'남':'여'}${R.shift?` · 지역 시간을 보정하지 않으면 ${R.shift}`:''}</p>
+<table class="pil"><caption hidden>사주 여덟 글자</caption><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">시주</th><th scope="col">일주</th><th scope="col">월주</th><th scope="col">연주</th></tr></thead><tbody>
+${row('십신',i=>i===2?'나':E.tenGod(D,st[i]))}<tr>${O.map(i=>z(st[i],0,i)).join('')}</tr><tr>${O.map(i=>z(br[i],1,i)).join('')}</tr>
 ${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(x=>x[0]).join(' '))}${row('12운성',i=>un(D,br[i]))}${row('공망',i=>R.gong.includes(br[i])?'공망':'-')}</tbody></table>
 <h3>대운 <span class="note">${R.dw[0].age}살부터 10년마다 (세는나이)</span></h3>${lk(dw,x=>x.age+'세',x=>y0>=x.y&&y0<x.y+10,'대운')}
 <h3>세운 <span class="note">${y0-1}년부터 ${y0+7}년까지</span></h3>${lk(yr,x=>x.y,x=>x.y===y0,'세운')}
