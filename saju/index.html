@@ -37,7 +37,7 @@ input:not([type=radio],[type=checkbox]),select{width:100%;height:48px;font:inher
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg label{margin:0;font-weight:500;position:relative}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}.seg span{display:grid;place-items:center;height:46px;background:var(--soft)}.seg input:checked+span{background:var(--sky);color:#fff}
 .c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c12{grid-column:1/-1}.dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:10px}.dt fieldset{min-width:0}#bdr{margin-top:6px}#tmr{margin-top:6px}.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:400;margin:0}.chk input{width:20px;height:20px;accent-color:var(--sky)}
-button{font:inherit;cursor:pointer;color:inherit}.go{height:54px;width:100%;border:0;border-radius:8px;background:var(--sky);color:#fff;font-weight:600;font-size:18px}
+button{font:inherit;cursor:pointer;color:inherit}.re{height:48px;width:100%;border:1px solid var(--ink);border-radius:8px;background:transparent;font-weight:500}.go{height:54px;width:100%;border:0;border-radius:8px;background:var(--sky);color:#fff;font-weight:600;font-size:18px}
 :focus-visible,.seg input:focus-visible+span{outline:3px solid #f0b429;outline-offset:2px}
 .note{font-size:14px;color:var(--sub)}#err{color:var(--redt);font-weight:500}#err:empty{display:none}
 section{padding-block:clamp(32px,5vw,60px)}section+section{border-top:1px solid var(--line)}
@@ -70,7 +70,7 @@ details{margin-top:14px}summary::before{content:'+';font-size:22px;margin-right:
 <div class="c5"><label for="si">태어난 시간</label><select id="si" aria-describedby="tmr"><option value="0">자시 00:00~01:30</option><option value="1">축시 01:30~03:30</option><option value="2">인시 03:30~05:30</option><option value="3">묘시 05:30~07:30</option><option value="4">진시 07:30~09:30</option><option value="5">사시 09:30~11:30</option><option value="6">오시 11:30~13:30</option><option value="7" selected>미시 13:30~15:30</option><option value="8">신시 15:30~17:30</option><option value="9">유시 17:30~19:30</option><option value="10">술시 19:30~21:30</option><option value="11">해시 21:30~23:30</option><option value="12">자시 23:30~24:00 (밤)</option><option value="n">시간을 몰라</option></select><p class="note" id="tmr" role="status"></p></div>
 <div class="c12"><label for="mb">MBTI (안 골라도 돼)</label><select id="mb" aria-describedby="mbr"><option value="">안 고를래</option><option>INFP</option><option>INFJ</option><option>INTP</option><option>INTJ</option><option>ISFP</option><option>ISFJ</option><option>ISTP</option><option>ISTJ</option><option>ENFP</option><option>ENFJ</option><option>ENTP</option><option>ENTJ</option><option>ESFP</option><option>ESFJ</option><option>ESTP</option><option>ESTJ</option></select><p class="note" id="mbr" style="margin-top:6px">고르면 그 성향의 눈높이에서 한 번 더 풀어 줘.</p></div>
 <div class="c12" hidden><label for="ct">태어난 곳</label><select id="ct"><option value="126.978">서울·경기·인천</option><option value="127.385">대전·충청</option><option value="126.852">광주·전라</option><option value="128.601">대구·경북</option><option value="129.075">부산·울산·경남</option><option value="128.876">강릉·강원 동쪽</option><option value="126.531">제주</option><option value="135">지역 시간 보정 안 함</option></select><p class="note" style="margin-top:6px">시계 시간과 해의 시간이 다른 만큼(서울은 약 32분) 맞춰. 옛 서머타임도 같이 풀어.</p></div>
-<p id="err" class="c12" role="alert"></p><button class="go c12">풀이 보기</button><p class="note c12"><span id="ex">지금 적힌 날짜는 예시야. </span>적은 내용은 이 기기 밖으로 나가지 않아.</p></form></div>
+<p id="err" class="c12" role="alert"></p><button class="go c12">풀이 보기</button><button type="button" id="rst" class="c12 re">날짜 다시 입력</button><p class="note c12"><span id="ex">지금 적힌 날짜는 예시야. </span>적은 내용은 이 기기 밖으로 나가지 않아.</p></form></div>
 <div id="man" class="wrap" hidden></div><div id="out" hidden></div></main>
 <script src="manseryeok.js"></script><script src="engine.js"></script><script src="text.js"></script><script src="kinds.js"></script>
 <script>{
@@ -231,23 +231,25 @@ ${MB?`<section id="mbs"><div class="wrap"><h2>${mb}인 네 눈으로 보면</h2>
 <div class="axis"><span><i class="sw" style="background:var(--e1)"></i>위로: 힘이 밖으로 펼쳐짐</span><span><i class="sw" style="background:var(--e4)"></i>아래로: 힘이 안으로 모임</span><span>아래 다섯 칸: 자극의 세기</span></div>
 <div id="dw"></div><div id="lt"></div><h3 style="margin-top:34px">그 안의 한 해 한 해</h3><div id="sw"></div><div id="yt"></div>
 <p style="margin-top:22px">안으로 모이는 때는 쌓고 파고드는 힘이 크고, 밖으로 펼쳐지는 때는 드러내는 힘이 커. 필요한 에너지가 들어와도 하려는 것이 없으면 대개 조용히 지나가. 움직이던 것이 있을 때 크게 열려.</p>
-<div class="btns"><button type="button" id="cp">풀이 글 복사</button><button type="button" id="again">다른 사람 보기</button></div><p class="note" id="cps" role="status" style="margin-top:8px"></p>
+<div class="btns"><button type="button" id="cp">풀이 글 복사</button><button type="button" id="again">날짜 다시 입력</button></div><p class="note" id="cps" role="status" style="margin-top:8px"></p>
 <details><summary>이 풀이는 어떻게 만들어졌어?</summary><p>뼈대는 「사주명리 용신론 플러스」의 순서(세기, 계절, 글자끼리의 끌림, 특별한 모양)를 규칙으로 옮긴 거야. 타고난 결과 비워 둔 자리와 출구의 모양은 이동헌 선생님 관법을 우리 말로 풀었어.</p><p style="margin-top:8px">${lec?ilju+' 일주는 선생님이 강의에서 직접 풀어 준 내용을 바탕으로 했어.':ilju+' 일주는 아직 배운 강의가 없어서 '+st[2]+' 일간과 '+br[2]+' 글자와 십신을 합쳐 읽었어.'}</p><p style="margin-top:8px">책에 실린 사주 100개로 맞춰 봤어. 규칙을 고를 때 보여 주지 않은 사주에서는 책과 같은 용신을 100개 중 61개, 두 번째 후보까지 치면 77개에서 골랐어. 사람마다 용신을 다르게 잡는 학문이라 하나의 읽기로 봐 줘.</p></details>
 <details id="kind"><summary>사주를 공부하는 사람을 위한 자리</summary><p>여기는 사주 용어 그대로야. 용신론에서 사주를 나누는 ${KINDS.L.length}가지 모양 가운데 ${ks.length}가지가 보여. 용신은 ${EN[y]}(${E.REL[r]}), 희신 ${EN[c.hee]}, 기신 ${EN[c.gi]}${c.yak!==null?', 약신 '+EN[c.yak]:''}.</p><ul class="kd">${ks.map(k=>`<li><b>${k.n}</b>${k.d}${k.why?' '+k.why:''}</li>`).join('')}</ul>${[...new Set(KINDS.L.map(k=>k[0]))].map(g=>`<h3 style="margin-top:22px">${g}</h3><ul class="kd">${KINDS.L.map((k,i)=>k[0]===g?`<li class="${ks.some(x=>x.i===i)?'on':''}"><b>${k[1]}</b>${k[2]}</li>`:'').join('')}</ul>`).join('')}</details></div></section>`;
   if(mb&&mb[2]==='T'){$('mbs').after($('why'));$('why').after($('key'))}
   $('out').hidden=false;
   const y0=new Date().getFullYear();sel=Math.max(0,R.dw.findIndex(d=>y0>=d.y&&y0<d.y+10));ysel=Math.max(0,Math.min(9,y0-R.dw[sel].y));drawLuck();
-  $('again').onclick=()=>{scrollTo(0,0);$('yr').focus({preventScroll:true});$('yr').select()};
+  $('again').onclick=reset;
   $('cp').onclick=async()=>{const s=[...(MB?['mbs']:[]),'me','key','why'].map(i=>$(i).innerText).join('\n\n'),x=R.dw[sel];
     const t=`${R.head}\n${st.map((a,i)=>a?a+br[i]+['년','월','일','시'][i]:'').join(' ')}\n\n${s}\n\n${x.age}살부터 ${x.age+9}살의 흐름 (${x.y}~${x.y+9})\n${luckP(x).join(' ')}`;
     try{await navigator.clipboard.writeText(t);$('cps').textContent='복사했어. 붙여 넣으면 돼.'}catch{$('cps').textContent='여기서는 복사가 막혀 있어. 글을 길게 눌러서 복사해 줘.'}};
 }
+function reset(){['nm','yr','md'].forEach(i=>$(i).value='');$('leap').checked=false;$('cals').checked=true;$('si').value='7';$('mb').value='';$('err').textContent='';R=null;$('out').hidden=true;$('man').hidden=true;scene(null);sync();try{localStorage.removeItem('obong1')}catch{}scrollTo(0,0);$('yr').focus({preventScroll:true})}
 const save=()=>{try{localStorage.setItem('obong1',JSON.stringify(read()))}catch{}};
 function live(){try{R=calc(read());scene(R.c);table();return true}catch(e){$('man').hidden=true;return e.message}}
 function put(q){$('nm').value=q.nm||'';$(q.sx==='female'?'sxf':'sxm').checked=true;$(q.l?'call':'cals').checked=true;$('leap').checked=!!q.leap;{const n=q.bd.replace(/\D/g,'');$('yr').value=n.slice(0,4)+'년';$('md').value=+n.slice(4,6)+'월 '+ +n.slice(6)+'일'}{let v=q.si;if(q.nt)v='n';else if(!/^\d+$/.test(v||'')){const a=/^(\d\d):(\d\d)/.exec(q.tm||''),t=a?+a[1]*60+ +a[2]:NaN;v=isNaN(t)?'7':t<90?'0':t>=1410?'12':String(Math.floor((t-90)/120)+1)}$('si').value=v}$('mb').value=/^[EI][NS][TF][JP]$/.test(q.mb||'')?q.mb:'';sync()}
 function sync(){const b=day8();$('ex').hidden=b!=='19900515';$('bdr').textContent=b?`${+b.slice(0,4)}년 ${+b.slice(4,6)}월 ${+b.slice(6)}일로 읽었어`:$('yr').value&&$('md').value?'날짜를 읽지 못했어. 1983년, 1월16일처럼 써 줘':'';$('leapw').hidden=!$('call').checked;const v=$('si').value;$('tmr').textContent=v==='n'?'시간 없이 여섯 글자로 풀어':v==='12'?'밤 11시 반이 지나면 다음 날로 넘어가는 자시로 봐':'시계에 찍힌 시간으로 고르면 돼'}
 $('f').addEventListener('input',()=>{sync();$('err').textContent='';const o=$('out').hidden,p=R;const ok=live();if(ok!==true)R=p;else if(!o)$('out').hidden=true});
 $('f').addEventListener('submit',e=>{e.preventDefault();const ok=live();if(ok!==true){$('err').textContent=ok;$('out').hidden=true;return}save();result();$('out').scrollIntoView()});
+$('rst').addEventListener('click',reset);
 let q0=null;try{q0=JSON.parse(localStorage.getItem('obong1'))}catch{}
 if(q0&&q0.bd)put(q0);sync();live();
 const ro=new ResizeObserver(()=>scene(R&&R.c));ro.observe($('scene'));
