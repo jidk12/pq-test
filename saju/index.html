@@ -394,11 +394,11 @@ ${mbsH}
 <p>${nowd.l.dir>0?'지금은 힘이 밖으로 펼쳐지는 때야. 더 밀지 않아도 때가 이미 그 일을 하고 있어. 그걸 알아차리면 서두름이 조금 가벼워져.':nowd.l.dir<0?'지금은 힘이 안으로 모이는 때야. 겉이 조용하다고 아무 일도 없는 게 아니야. 억지로 바로잡으려 할 때 어그러지고, 그대로 둘 때 제자리를 찾는 것들이 있어.':'지금은 힘이 어느 쪽으로도 크게 기울지 않는 때야. 기울지 않는 자리에서는 네가 무엇을 바라보는지가 더 또렷이 보여.'}</p>
 <p class="last">${M.T?'정리하면, 일어난 일은 옳고 그름이 아니라 힘이 움직인 결과야. 그 구조가 보이면 같은 일이 다르게 보여.':'네 삶에 일어난 일은 잘잘못이 아니라, 네 힘이 제 길을 찾아 움직인 자국이야.'}</p></div></section>
 <section id="kd0"><div class="wrap"><details id="kind"><summary>사주를 공부하는 사람을 위한 자리</summary><p>여기는 사주 용어 그대로야. 용신론에서 사주를 나누는 ${KINDS.L.length}가지 모양 가운데 ${ks.length}가지가 보여. 용신은 ${EN[y]}(${E.REL[r]}), 희신 ${EN[c.hee]}, 기신 ${EN[c.gi]}${c.yak!==null?', 약신 '+EN[c.yak]:''}.</p><ul class="kd">${ks.map(k=>`<li><b>${k.n}</b>${k.d}${k.why?' '+k.why:''}</li>`).join('')}</ul>${[...new Set(KINDS.L.map(k=>k[0]))].map(g=>`<h3 style="margin-top:22px">${g}</h3><ul class="kd">${KINDS.L.map((k,i)=>k[0]===g?`<li class="${ks.some(x=>x.i===i)?'on':''}"><b>${k[1]}</b>${k[2]}</li>`:'').join('')}</ul>`).join('')}</details></div></section>
-<section id="bt"><div class="wrap"><h2 class="nwo">보내기</h2><p class="sub nwo">해석만 보내면 생년월일·여덟 글자·나이는 빠져</p><div class="btns"><button type="button" id="so" class="nwo">해석만 링크</button><button type="button" id="sg" class="nwo">해석만 그림</button><button type="button" id="sa" class="nwo">전체 링크</button><button type="button" id="cp">풀이 글 복사</button></div><p class="note" id="cps" role="status" style="margin-top:10px"></p><button type="button" id="again" class="re" style="margin-top:10px">날짜 다시 입력</button></div></section>`;
+<section id="bt"><div class="wrap"><h2 class="nwo">보내기</h2><p class="sub nwo">해석만 보내면 생년월일·여덟 글자·나이는 빠져</p><div class="nwo" style="margin-bottom:10px"><label for="snm">보낼 때 보일 이름이나 별명</label><input id="snm" maxlength="12" placeholder="안 적어도 돼" value="${nm}"></div><div class="btns"><button type="button" id="so" class="nwo">해석만 링크</button><button type="button" id="sg" class="nwo">해석만 그림</button><button type="button" id="sa" class="nwo">전체 링크</button><button type="button" id="cp">풀이 글 복사</button></div><p class="note" id="cps" role="status" style="margin-top:10px"></p><button type="button" id="again" class="re" style="margin-top:10px">날짜 다시 입력</button></div></section>`;
   $('chart').after($('man'));$('man').classList.remove('in');void $('man').offsetWidth;$('man').classList.add('in');clearTimeout(AT);document.body.classList.remove('still');AT=setTimeout(()=>document.body.classList.add('still'),1200);const o=$('out'),ord=['pw','el','key','luck','yr1','mbs',...(M.T?['why','me']:['me','why']),'fin','kd0','bt'];ord.forEach(i=>$(i)&&o.append($(i)));
   $('out').hidden=false;
   const y0=new Date().getFullYear();sel=Math.max(0,R.dw.findIndex(d=>y0>=d.y&&y0<d.y+10));ysel=Math.max(0,Math.min(9,y0-R.dw[sel].y));drawLuck();
-  $('again').onclick=reset;$('so').onclick=async()=>send(PUB+'/r/'+'갑을병정무기경신임계'.indexOf(R.st[2])+R.c.season+R.c.yong+'/'+await pack(JSON.stringify(onlyText())),'청명의 울트라 사주 풀이');$('sa').onclick=async()=>send(PUB+'/q/'+await pack(JSON.stringify(read())),'청명의 울트라 사주');$('sg').onclick=()=>picture(onlyText());
+  $('again').onclick=reset;$('so').onclick=async()=>send(PUB+'/r/'+'갑을병정무기경신임계'.indexOf(R.st[2])+R.c.season+R.c.yong+(snm()?'/n'+(await pack(snm())).slice(0,119):'')+'/'+await pack(JSON.stringify(onlyText())),'청명의 울트라 사주 풀이');$('sa').onclick=async()=>send(PUB+'/q/'+await pack(JSON.stringify(read())),'청명의 울트라 사주');$('sg').onclick=()=>picture(onlyText());
   $('cp').onclick=async()=>{const s=[...(MB?['mbs']:[]),'me','key','why','fin'].map(i=>$(i).innerText).join('\n\n'),x=R.dw[sel];
     const t=`${R.head}\n${st.map((a,i)=>a?a+br[i]+['년','월','일','시'][i]:'').join(' ')}\n\n${s}\n\n${x.age}살부터 ${x.age+9}살의 흐름 (${x.y}~${x.y+9})\n${luckP(x).join(' ')}`;
     try{await navigator.clipboard.writeText(t);$('cps').textContent='복사했어. 붙여 넣으면 돼.'}catch{$('cps').textContent='여기서는 복사가 막혀 있어. 글을 길게 눌러서 복사해 줘.'}};
@@ -407,14 +407,15 @@ ${mbsH}
 const base=()=>location.origin+location.pathname,say=t=>{$('cps').textContent=t};
 async function pack(str){let u=new TextEncoder().encode(str),f='0';if(self.CompressionStream){u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());f='1'}let b='';u.forEach(c=>b+=String.fromCharCode(c));return f+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function unpack(t){const bin=atob(t.slice(1).replace(/-/g,'+').replace(/_/g,'/'));let u=Uint8Array.from(bin,c=>c.charCodeAt(0));if(t[0]==='1')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return new TextDecoder().decode(u)}
-function onlyText(){const o=[],nm=R.q.nm?R.q.nm.trim():'';o.push([0,nm?nm+'의 풀이':'풀이']);
+const snm=()=>($('snm')?$('snm').value:'').trim().slice(0,12);
+function onlyText(){const o=[],nm=snm();o.push([0,nm?nm+'의 풀이':'풀이']);
   [...$('out').children].forEach(sc=>{if(!['chart','pw','el','key','mbs','me','why','fin'].includes(sc.id))return;
     if(sc.id==='el'){o.push([1,'다섯 에너지의 크기']);o.push([3,[...sc.querySelectorAll('.gb div')].map(d=>d.children[0].textContent+' '+d.children[2].textContent).join(' · ')]);return}
     sc.querySelectorAll('h2,h3,p,.steps b,.pwn b,.chips').forEach(x=>{if(x.matches('.bd,.sub,.note')||x.closest('details'))return;const t=x.innerText.replace(/\s+/g,' ').trim();if(!t)return;
       o.push([x.matches('h2')?1:x.matches('h3,.steps b')?2:x.matches('.chips')?3:3,x.matches('.pwn b')?'나를 받쳐 주는 힘 '+t:x.matches('.chips')?[...x.children].map(c=>c.textContent).join(' · '):t])})});return o}
 async function send(url,title){try{if(navigator.share){await navigator.share({title,url});say('보냈어.');return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);say('링크를 복사했어. 붙여 넣으면 돼.')}catch{say('여기서는 복사가 막혀 있어.')}}
-function showOnly(L){if(!Array.isArray(L)||!L.length)return;const v=$('rv');v.textContent='';const tg=document.createElement('p');tg.className='tag';tg.textContent='저의 사주입니다 (생년월일 빠짐)';v.append(tg);
+function showOnly(L){if(!Array.isArray(L)||!L.length)return;const v=$('rv');v.textContent='';const tg=document.createElement('p');tg.className='tag';tg.textContent='저의 사주입니다';v.append(tg);
   L.slice(0,400).forEach(x=>{if(!Array.isArray(x))return;const e=document.createElement(x[0]===0?'h2':x[0]===1?'h3':x[0]===2?'h4':'p');if(x[0]===0)e.className='ttl';e.textContent=String(x[1]).slice(0,2000);v.append(e)});
   const b=document.createElement('button');b.type='button';b.className='go';b.textContent='나도 내 풀이 보기';b.onclick=()=>{v.hidden=true;history.replaceState(null,'',/^\/(r|q)\//.test(location.pathname)?'/':location.pathname);scrollTo(0,0)};v.append(b);v.hidden=false}
 async function picture(L){say('그림을 만드는 중이야.');try{await document.fonts.ready}catch{}
@@ -422,7 +423,7 @@ async function picture(L){say('그림을 만드는 중이야.');try{await docume
   const c=document.createElement('canvas'),g=c.getContext('2d'),lines=[];let y=P+70;
   L.forEach(x=>{const[w,sz,lh,col,gap]=st[x[0]]||st[3];g.font=`${w} ${sz}px ${F}`;y+=gap;let ln='';const put=()=>{lines.push([ln,y+sz,w,sz,col]);y+=sz*lh;ln=''};
     String(x[1]).split(' ').forEach(wd=>{const t=ln?ln+' '+wd:wd;if(g.measureText(t).width<=W-P*2)ln=t;else{if(ln)put();ln=wd;while(g.measureText(ln).width>W-P*2){let k=ln.length;while(g.measureText(ln.slice(0,k)).width>W-P*2)k--;const r=ln.slice(k);ln=ln.slice(0,k);put();ln=r}}});if(ln)put()});
-  c.width=W;c.height=Math.min(16000,Math.ceil(y+P+70));g.fillStyle='#fff';g.fillRect(0,0,W,c.height);g.fillStyle='#5B47C4';g.font=`700 40px ${F}`;g.fillText('저의 사주입니다 (생년월일 빠짐)',P,P+18);g.fillStyle='#6b7280';g.font=`700 26px ${F}`;g.fillText('청명의 울트라 사주',P,c.height-P+10);
+  c.width=W;c.height=Math.min(16000,Math.ceil(y+P+70));g.fillStyle='#fff';g.fillRect(0,0,W,c.height);g.fillStyle='#5B47C4';g.font=`700 40px ${F}`;g.fillText('저의 사주입니다'+(snm()?' · '+snm():''),P,P+18);g.fillStyle='#6b7280';g.font=`700 26px ${F}`;g.fillText('청명의 울트라 사주',P,c.height-P+10);
   lines.forEach(([t,yy,w,sz,col])=>{g.font=`${w} ${sz}px ${F}`;g.fillStyle=col;g.fillText(t,P,yy)});
   c.toBlob(async b=>{if(!b){say('그림을 만들지 못했어.');return}const f=new File([b],'saju-reading.png',{type:'image/png'});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});say('보냈어.');return}}catch(e){if(e&&e.name==='AbortError'){say('');return}}
@@ -438,7 +439,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const ok=live();if(ok!==
 $('rst').addEventListener('click',reset);
 let q0=null;try{q0=JSON.parse(localStorage.getItem('obong1'))}catch{}
 if(q0&&q0.bd)put(q0);sync();live();
-(async()=>{const m=/^\/(r\/\d{3}|q)\/([\w-]+)$/.exec(location.pathname),h=m?'#'+m[1][0]+'='+m[2]:location.hash;try{if(h.startsWith('#q=')){const q=JSON.parse(await unpack(h.slice(3)));if(q&&/^\d{8}$/.test(q.bd)){put(q);sync();if(live()===true)result()}}else if(h.startsWith('#r='))showOnly(JSON.parse(await unpack(h.slice(3))))}catch{}})();
+(async()=>{const m=/^\/(r\/\d{3}(?:\/n[\w-]+)?|q)\/([\w-]+)$/.exec(location.pathname),h=m?'#'+m[1][0]+'='+m[2]:location.hash;try{if(h.startsWith('#q=')){const q=JSON.parse(await unpack(h.slice(3)));if(q&&/^\d{8}$/.test(q.bd)){put(q);sync();if(live()===true)result()}}else if(h.startsWith('#r='))showOnly(JSON.parse(await unpack(h.slice(3))))}catch{}})();
 const ro=new ResizeObserver(()=>scene(R&&R.c));ro.observe($('scene'));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:read(),open:!$('out').hidden,sel,ysel}));
 hot?.ready?.(d=>{if(!d?.q)return;put(d.q);if(live()===true&&d.open){result();sel=d.sel;ysel=d.ysel;drawLuck()}});
