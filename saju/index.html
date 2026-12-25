@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="청명의 울트라 사주">
 <meta property="og:title" content="청명의 울트라 사주">
 <meta property="og:description" content="생년월일로 읽는 내 힘의 출구와 10년의 흐름. 만세력과 풀이를 한 장에.">
-<meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og11.png">
+<meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og12.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="청명의 울트라 사주">
-<meta name="twitter:image" content="https://saju.jonjaeryeok.workers.dev/og11.png">
+<meta name="twitter:image" content="https://saju.jonjaeryeok.workers.dev/og12.png">
 <meta name="color-scheme" content="only light">
 <meta name="claude:search" content="생년월일시를 넣으면 사주 여덟 글자와 대운을 뽑고, 용신(열쇠 글자)과 일주 기질, 10년 운의 흐름을 풀어 주는 한국어 사주 웹앱. 만세력, 사주풀이, 용신 찾기, 오행 분석. 일월오봉도처럼 해와 달과 다섯 봉우리 그림으로 오행의 크기를 보여 준다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -152,7 +152,7 @@ html form>.c5{grid-column:span 7}html form>.c12:has(#mb){grid-column:span 5}html
 #out>section>.wrap.rd{padding:20px 18px;margin:0 0 14px}
 #rv .rd{margin:0 0 14px}#rv .rd h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 19px/1.4 'IBM Plex Sans KR',sans-serif}#rv .rd h3 i{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none}#rv .rd h4{margin:14px 0 0}#rv .big1{font:700 28px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:-.03em;margin:6px 0 4px}#rv .pre{margin-bottom:18px}
 </style></head><body>
-<div class="sky"><header class="wrap"><h1>청명의 울트라 사주 <small class="ver">버전 1.7</small></h1><p class="tag">태어난 날, 여덟 글자로 읽어 줄게</p></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
+<div class="sky"><header class="wrap"><h1>청명의 울트라 사주 <small class="ver">버전 1.8</small></h1><p class="tag">태어난 날, 여덟 글자로 읽어 줄게</p></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
 <main><div id="rv" hidden></div><div class="wrap"><form id="f" autocomplete="off">
 <div class="c6 h"><label for="nm">이름이나 별명</label><input id="nm" maxlength="12" placeholder="안 적어도 돼"></div>
 <fieldset class="c6 h"><legend>성별</legend><div class="seg"><label><input type="radio" name="sx" id="sxm" value="male" checked><span>남</span></label><label><input type="radio" name="sx" id="sxf" value="female"><span>여</span></label></div></fieldset>
@@ -241,7 +241,7 @@ function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사
   // 일주와 글자 짝
   const pil=L=>[0,1,2,3].filter(i=>br[i]&&L.split(' ').includes(st[i]+br[i]));
   add('백호',pil('갑진 을미 병술 정축 무진 임술 계축'),'한 번에 크게 터져 나오는 힘');add('괴강',pil('경진 경술 임진 임술 무술'),'우두머리로 밀고 가는 힘');
-  add('고란살',pil('갑인 을사 정사 무신 신해').filter(i=>i===2),'혼자서도 꼿꼿이 서는 힘');
+  add('고란살',pil('갑인 을사 정사 무신 신해 병오 무오 임자').filter(i=>i===2),'혼자서도 꼿꼿이 서는 힘');
   const pair=(L)=>at((b,i)=>br.some((x,k)=>x&&k!==i&&L.some(p=>p.includes(b)&&p.includes(x)&&b!==x)));
   add('귀문관살',pair(['자유','축오','인미','묘신','진해','사술']),'남다른 직감과 깊은 몰입의 힘');add('원진',pair(['자미','축오','인유','묘신','진해','사술']),'가까울수록 밀고 당기는 힘');
   if(br[0]){const g=['해자축','인묘진','사오미','신유술'].findIndex(x=>x.includes(br[0]));add('고신살',at((b,i)=>i&&b==='인사신해'[g]),'홀로 서는 시간이 긴 힘');add('과숙살',at((b,i)=>i&&b==='술축진미'[g]),'홀로 지키는 시간이 긴 힘')}
@@ -267,10 +267,35 @@ function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사
     add('단교관살',at((b,i)=>i!==1&&b==='해자인묘신축술유진사오미'[mi]),'길이 한 번 끊겼다가 쉬어 가는 자리');add('암월덕',at(b=>b==='사해인신'[wd]),'보이지 않는 데서 일이 풀리는 힘');
     add('사폐일',pil(['경신 신유','임자 계해','갑인 을묘','병오 정사'][sn]).filter(i=>i===2),'때를 기다리며 쉬어 가는 힘');add('천전지전살',pil(['을묘 신묘','병오 무오','신유 계유','임자 병자'][sn]).filter(i=>i===2),'꽉 찬 힘이 방향을 바꾸는 자리')}
   add('의부의처살',pil('갑오 병술 무진 경진 임술 을사 정해 기해 신사 계해').filter(i=>i===2),'마음이 한 사람, 한곳으로 깊이 파고드는 힘');add('금신살',pil('을축 기사 계유').filter(i=>i>1),'쇠처럼 끊고 정하는 힘');
-  add('팔전살',pil('갑인 을묘 정미 무술 기미 경신').filter(i=>i===2),'한곳으로 짙게 쏠리는 마음의 힘');add('구추살',pil('무자 무오 기묘 기유 신묘 신유 임자 임오').filter(i=>i===2),'사람 사이에서 마음이 깊게 얽히는 힘');
+  add('팔전살',pil('갑인 을묘 정미 무술 기미 경신 신유 계축').filter(i=>i===2),'한곳으로 짙게 쏠리는 마음의 힘');add('구추살',pil('무자 무오 기묘 기유 신묘 신유 임자 임오 을묘 을유').filter(i=>i===2),'사람 사이에서 마음이 깊게 얽히는 힘');
   add('진신',pil('갑자 갑오 기유 기묘').filter(i=>i===2),'앞으로 나아가는 힘');add('퇴신',pil('임진 임술 정축 정미').filter(i=>i===2),'물러나서 나누는 힘');
   add('복덕수기',pil('을사 을유 을축 정사 정유 정축 기사 기유 기축 신사 신유 신축 계사 계유 계축').filter(i=>i===2),'맑고 부드러운 총기');
   add('사관',pil(({갑:'경인',을:'신묘',병:'을사',정:'무오',무:'정사',기:'경오',경:'임신',신:'계유',임:'계해',계:'임술'})[D]||'x'),'글과 배움이 이름을 얻는 힘');
+  // 조사부가 옛 책 원문과 맞춘 것 가운데 규칙이 분명한 것
+  add('천복귀인',dm('유신자해묘인오사오사'),'맡은 자리에서 복이 따라오는 힘');add('천관귀인',dm('미진사유술묘해신인오'),'자리와 이름이 귀하게 놓이는 힘');add('천인귀인',dm('인해술유신미오사진묘'),'자격과 도장을 받는 힘');
+  {const pd=[...sat(a=>'갑병정임'.includes(a)),...at(b=>b==='진')];if(pd.length>=3)add('평두살',pd,'반듯하게 깎아 맞추는 힘')}
+  if(br[2]&&br[3]&&['인축','사진','신미','해술'].includes(br[2]+br[3]))add('추창살',[2,3],'채워져도 한 조각 아쉬움이 남는 마음의 결');
+  if(br[0]){const yi=BRS.indexOf(br[0]);add('파쇄살',at((b,i)=>i&&b==='사축유'[yi%3]),'끊고 정리해서 새로 짜는 힘');
+    const g=['인오술','해묘미','신자진','사유축'].findIndex(x=>x.includes(br[0]));add('정덕',[2,3].filter(i=>st[i]==='병갑임경'[g]),'이름이 오래 남는 덕');if(br[3]==='인해신사'[g])add('정월',[3],'맡아서 이끄는 권한의 힘')}
+  if(['사','유','축','신'].every(x=>br.includes(x)))add('괘검살',at(b=>'사유축신'.includes(b)),'칼을 건 듯 날카롭게 결단하는 힘');
+  add('괴성',pil('갑진 정미 경술 계축').filter(i=>i>1),'시험과 뽑힘에 닿는 힘');
+  // 한 곳에서만 본 것과 옛 책에서 새로 찾은 것: 기준 하나를 골라 넣음
+  add('복성귀인',at(b=>['인자','묘축','인자','해','신','미','오','사','진','묘축'][ST.indexOf(D)].includes(b)),'먹고사는 살림이 잘 흘러드는 힘');
+  if(br[1]){const mi=BRS.indexOf(br[1]),sn=['인묘진','사오미','신유술','해자축'].findIndex(g=>g.includes(br[1]));
+    add('황은대사',at((b,i)=>i!==1&&b==='신미술축인사유묘자오해진'[mi]),'위에서 내려오는 너그러움을 받는 힘');add('오귀살',at((b,i)=>i!==1&&b===BRS[(mi+4)%12]),'보이지 않는 것에 예민하게 열린 감각');
+    add('음주양수',at((b,i)=>i!==1&&b==='인축자해술유술해자축인묘'[mi]),'드러나지 않는 인연이 닿는 자리');add('부벽살',at((b,i)=>i!==1&&b==='사술유'[mi%3]),'단칼에 끊고 정하는 힘');
+    add('뇌정살',at((b,i)=>i!==1&&b==='신술자인진오'[mi%6]),'큰 소리처럼 울리는 힘, 수행과 규율 쪽으로 열림');
+    if(br[3]==='자축신유술해자축신유술해'[mi])add('금쇄관',[3],'어린 시절에 한 번 묶였다 풀리는 자리');if(br[3]&&['유술진','미묘자','인오축','해신사'][sn].includes(br[3]))add('장군전',[3],'어린 시절에 조심스레 지나온 자리')}
+  add('천공살',pil('갑신 을유 병자 정해 무자 기해 경인 신묘').filter(i=>i===2),'쥐는 것보다 비우는 쪽으로 맑아지는 힘');add('옥여살',pil('갑진 을사 경술 신해').filter(i=>i===2),'곱게 다듬어져 보이는 힘');
+  add('구인살',pil('병자 정축 무자 기축 임오 계미').filter(i=>i===2),'사람을 끌어당겨 엮는 힘');add('광음살',pil('무술 경진 경술 임술').filter(i=>i===2),'빛과 그늘이 함께 있어 눈에 띄는 힘');add('나체도화',pil('경오 신해').filter(i=>i===2),'숨김 없이 드러나는 매력');
+  if(st.filter(x=>x==='을').length>=2)add('피두살',sat(a=>a==='을'),'틀을 풀고 예능과 영성 쪽으로 열리는 힘');
+  add('구수회기',pil('병인 무인'),'말과 마음이 한데 모여드는 자리');add('천뢰살',pil('을미 신미'),'안에 머물며 속을 다지는 자리');add('반상살',pil('경술 임술'),'넘친 힘이 되돌아와 다시 쓰이는 자리');
+  if(st[2]==='경'&&['신','자','진'].every(x=>br.includes(x)))add('정란사차',at(b=>'신자진'.includes(b)),'물길처럼 사람과 일이 모여드는 힘');
+  if(['인','오','술'].every(x=>br.includes(x))&&st.some(x=>x&&'병정'.includes(x))&&![...st,...br].some(x=>x&&'임계해자'.includes(x)))add('천화살',at(b=>'인오술'.includes(b)),'불이 꽉 차 확 타오르는 힘');
+  if(br[0]&&st[3]==='을을경신신임계계병정정무'[BRS.indexOf(br[0])])add('천형살',[3],'규칙과 다스림에 닿는 힘');
+  add('파살',pair(['묘오','축진','자유','미술']),'깨고 다시 맞추는 힘');
+  if(br[2]&&br[3]){const ds=br[2]+br[3];if(['술자','축묘','진오','미유'].includes(ds))add('혈광살',[2,3],'몸으로 세게 부딪혀 겪는 힘');if(['축해','해축','인술','술인','묘유','유묘','진신','신진','사미','미사'].includes(ds))add('천도살',[2,3],'아래로 단단히 눌러 버티는 힘')}
+  if(br[0])add('자액살',at((b,i)=>i&&['술사','진해','인미','묘신','오축','자유'].some(p=>p.includes(br[0])&&p.includes(b)&&b!==br[0])),'스스로를 안으로 조이며 다잡는 힘');
   add('천문성',[0,1,2,3].filter(i=>br[i]&&'묘미술해'.includes(br[i])&&[i-1,i+1].some(j=>br[j]&&'묘미술해'.includes(br[j]))),'하늘 문이 열려 보이지 않는 것을 알아채는 힘');
   if(br.includes('술')&&br.includes('해'))add('천라(천라지망)',at(b=>'술해'.includes(b)),'하늘 쪽 그물, 보이지 않는 것을 깊이 파고드는 힘');if(br.includes('진')&&br.includes('사'))add('지망(천라지망)',at(b=>'진사'.includes(b)),'땅 쪽 그물, 현실의 틀 안에서 깊이 파고드는 힘');
   return o}
@@ -279,15 +304,16 @@ function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사
 const PAL={v:['#F3F0FD','#B7A6EE','#6A58C9'],b:['#EAF2FC','#94BCEB','#1F4E8C'],g:['#E9F6EE','#8FD1A6','#1F5E3A'],y:['#FDF4DE','#EDCF7A','#7A5A00'],r:['#FCECE9','#F3A497','#9E2A1E'],k:['#F2F3F5','#C3CAD3','#3E4650']},EP=['g','r','y','k','b'];
 const IC={me:'<circle cx="12" cy="8" r="4"/><path d="M4 21C4 15 20 15 20 21"/>',go:'<path d="M4 12H19"/><path d="M13 6L19 12L13 18"/>',leaf:'<path d="M6 19C6 10 12 5 19 5C19 12 14 18 6 19Z"/><path d="M6 19L13 11"/>',mind:'<circle cx="12" cy="12" r="8"/><path d="M12 4V20"/><path d="M12 8C15 9 15 15 12 16"/>',eye:'<path d="M2 12C6 6 18 6 22 12C18 18 6 18 2 12Z"/><circle cx="12" cy="12" r="3"/>',box:'<rect x="5" y="5" width="14" height="14" rx="3" stroke-dasharray="3 3"/>',drop:'<path d="M12 3C8 9 6 12 6 15C6 18 9 21 12 21C15 21 18 18 18 15C18 12 16 9 12 3Z"/>',up:'<path d="M3 17L9 11L13 15L21 7"/><path d="M16 7H21V12"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10H20"/><path d="M9 3V7"/><path d="M15 3V7"/>',star:'<path d="M12 3L14 10L21 12L14 14L12 21L10 14L3 12L10 10Z"/>'};
 function rd(el,pal,ic,txt){if(!el)return;const P=PAL[pal]||PAL.k;el.classList.add('rd');el.style.setProperty('--bg2',P[0]);el.style.setProperty('--bd',P[1]);const h=el.querySelector('h2,h3');if(h&&!h.querySelector('i')){h.classList.add('rh');const i=document.createElement('i');i.style.color=P[2];i.setAttribute('aria-hidden','true');if(txt)i.textContent=txt;else i.innerHTML=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[ic]||IC.star}</svg>`;h.prepend(i)}}
+const PRI=['천을귀인','백호살','괴강살','진도화','진역마','도화살','역마살','화개살','양인살','홍염살','귀문관살','원진살','천문성','천라','지망','문창귀인','천덕귀인','월덕귀인','현침살','공망'],pr=n=>{const i=PRI.findIndex(k=>n.startsWith(k));return i<0?99:i};
 function starRead(L){if(!L.length)return'<p class="note" style="margin-top:8px">눈에 띄는 신살이 없어.</p>';
   const W=['바깥과 어린 시절','일터와 사회','나와 가까운 사람 사이','속마음과 앞날'],C=['연주','월주','일주','시주'];
-  const G=[['사람이 먼저 손 내미는 문',['천을','태극','천덕','월덕','암록','금여','일귀','일덕','천주','천사','건록','국인','암월덕'],'막히는 데서 누군가 나타나거나, 일이 뜻밖에 부드럽게 풀리는 쪽으로 힘이 새어 나와.'],
-    ['배우고 말하고 쓰는 문',['문창','문곡','학당','관귀','천의','삼기','복덕','사관'],'안에 쌓인 것이 글과 말과 공부, 돌보는 손으로 나와.'],
-    ['사람의 눈길을 끄는 문',['진도화','도화','홍염','홍란','천희','망신'],'가만히 있어도 눈길이 모이고, 드러나는 데서 힘이 붙어.'],
+  const G=[['사람이 먼저 손 내미는 문',['천을','태극','천덕','월덕','암록','금여','일귀','일덕','천주','천사','건록','국인','암월덕','천복','천관','천인','정덕','복성','황은','음주'],'막히는 데서 누군가 나타나거나, 일이 뜻밖에 부드럽게 풀리는 쪽으로 힘이 새어 나와.'],
+    ['배우고 말하고 쓰는 문',['문창','문곡','학당','관귀','천의','삼기','복덕','사관','괴성'],'안에 쌓인 것이 글과 말과 공부, 돌보는 손으로 나와.'],
+    ['사람의 눈길을 끄는 문',['진도화','도화','홍염','홍란','천희','망신','옥여','구인','광음','나체'],'가만히 있어도 눈길이 모이고, 드러나는 데서 힘이 붙어.'],
     ['움직이고 옮겨 가는 문',['진역마','역마','지살','겁살','진신','피마'],'머물 때보다 옮기고 떠나고 새로 시작할 때 힘이 통해.'],
-    ['홀로 깊어지는 문',['화개','고신','과숙','고란','귀문','월살','월공','천라','지망','천문','효신','천살','의부','팔전','퇴신','사폐'],'사람들 속보다 혼자 있는 시간에 힘이 모이고, 느낌과 직감이 깊어져.'],
-    ['날을 세워 밀고 가는 문',['양인','백호','괴강','현침','비인','장성','간여','탕화','반안','금신','혈인'],'부드럽게 돌아가기보다 한 번에 세게, 끝까지 가는 쪽으로 힘이 나와.'],
-    ['밀고 당기며 맞춰 가는 문',['원진','음양','격각','급각','낙정','십악','재살','육해','단교','유하','구추','천전'],'어긋남과 멈춤을 겪으면서 결이 다듬어져.']];
+    ['홀로 깊어지는 문',['화개','고신','과숙','고란','귀문','월살','월공','천라','지망','천문','효신','천살','의부','팔전','퇴신','사폐','추창','오귀','뇌정','천공','피두','천뢰','자액'],'사람들 속보다 혼자 있는 시간에 힘이 모이고, 느낌과 직감이 깊어져.'],
+    ['날을 세워 밀고 가는 문',['양인','백호','괴강','현침','비인','장성','간여','탕화','반안','금신','혈인','평두','파쇄','괘검','정월','부벽','천화','천형','혈광','천도'],'부드럽게 돌아가기보다 한 번에 세게, 끝까지 가는 쪽으로 힘이 나와.'],
+    ['밀고 당기며 맞춰 가는 문',['원진','음양','격각','급각','낙정','십악','재살','육해','단교','유하','구추','천전','금쇄','장군','구수','반상','정란','파살'],'어긋남과 멈춤을 겪으면서 결이 다듬어져.']];
   const door=x=>G.find(g=>g[1].some(k=>x[0].startsWith(k)))||G[6];
   const seen=new Set(),FL=['어릴 때부터, 그리고 바깥에 나갔을 때 먼저 드러나','일하는 자리에서 사람들이 먼저 알아봐','가까운 사람만 아는 모습으로 나와','나이가 들수록, 그리고 혼자일 때 더 또렷해져'],say=(g,pre,i)=>seen.has(g)?`${g[0]}은 ${FL[i]}.`:(seen.add(g),pre+g[2]);
   let h=`<p style="margin-top:8px">신살은 큰 줄기에 색을 입히는 정도로 보면 돼. 네 힘이 삶의 어느 자리에서 어느 문으로 새어 나오는지를 보여 줘.</p>`;
@@ -296,6 +322,22 @@ function starRead(L){if(!L.length)return'<p class="note" style="margin-top:8px">
     h+=`<p style="margin-top:12px"><b>${W[i]}</b> <span class="note">${C[i]}</span><br>${ds.map(d=>`${d[0][0]}(${d[1].join(', ')})`).join(', ')}이 열려 있어. ${say(ds[0][0],'이 자리에서는 ',i)}${ds[1]&&!seen.has(ds[1][0])?' '+say(ds[1][0],'그 곁에서 ',i):''}</p>`});
   const rep=L.filter(x=>x[3].length>1).map(x=>x[0]);
   if(rep.length)h+=`<p style="margin-top:12px">${rep.slice(0,3).join(', ')}처럼 여러 자리에 겹쳐 앉은 힘은 삶의 여러 장면에서 같은 색으로 되풀이돼.</p>`;
+  {const has=k=>L.filter(x=>x[0].startsWith(k)),cnt=k=>new Set(has(k).flatMap(x=>x[3])).size,B=(R&&R.br||[]).filter(Boolean),S=(R&&R.st)||[],w=[];
+    const bh=cnt('백호살'),gg=cnt('괴강살'),dh=cnt('진도화')+cnt('도화살'),ym=cnt('진역마')+cnt('역마살'),h1=['인','사','신'].filter(x=>B.includes(x)).length,h2=['축','술','미'].filter(x=>B.includes(x)).length;
+    const pg=S.some((x,i)=>x&&i!==2&&E.tenGod(S[2],x)==='편관')||B.some(x=>E.tenGod(S[2],x,true)==='편관');
+    const pw=(set)=>{const ps=[0,1,2,3].filter(i=>R.br[i]&&set.includes(R.br[i]));if(!ps.length)return'';const k=ps.length>=2||ps.includes(0)?'강':ps.includes(2)?'준':'약';return` 세기는 ${k==='강'?'강한 편이야':k==='준'?'중간쯤이야':'은은한 편이야'}(${ps.length>=2?'글자가 '+ps.length+'개':ps.includes(0)?'뿌리 자리인 연지':ps.includes(2)?'나의 자리인 일지':'월지나 시지'}).`};
+    if(bh)w.push('백호살은 한 번에 크게 터지는 힘이야. 몸을 쓰거나, 칼과 권한을 쥐고 사람을 살리고 지키는 일처럼 남들이 버거워하는 자리로 힘이 나가.');
+    if(gg)w.push('괴강살은 몸과 기술을 단련해서 힘으로 밀고 가는 길이야. 버티고 겨루는 자리에서 힘이 붙어.');
+    if(bh&&gg)w.push('둘이 같이 있어서 세고 거친 일을 감당하는 힘이 두 겹이야.');
+    if(dh)w.push(dh>=2?'도화가 두 자리 넘게 있어서 시선이 크게 모여. 사람들 앞에 서고 보이는 일로 힘이 나가.':'도화는 사람들 앞에 서고 보이는 일 쪽으로 힘이 나가는 길이야.');if(dh)w[w.length-1]+=pw('자오묘유');
+    if(ym)w.push('역마는 먼 곳, 다른 나라, 낯선 사람과 닿는 쪽으로 힘이 나가는 길이야.'+(has('진역마').some(x=>x[3].includes(0))||(B[0]&&'인신사해'.includes(R.br[0]))?'':''));
+    if(ym)w[w.length-1]+=pw('인신사해');
+    if(B.some(x=>'진술축미'.includes(x)))w.push('화개는 안으로 파고드는 힘이야. 믿음과 공부, 예술, 보이지 않는 것을 다루는 쪽으로 힘이 나가.'+pw('진술축미'));
+    if(h1>=3)w.push('인, 사, 신 세 글자가 다 모여 서로 다그치는 힘이 있어. 법과 규칙, 다툼을 가르고 바로잡는 일 쪽으로 힘이 나가.');
+    if(h2>=3)w.push('축, 술, 미 세 글자가 다 모여 안으로 다그치는 힘이 있어. 믿음과 영성, 보이지 않는 것을 다루는 쪽으로 힘이 나가.');
+    const lay=[bh,gg,pg,h1>=3||h2>=3].filter(Boolean).length;
+    if(lay>=3)w.push('센 힘이 여러 겹으로 겹쳐 있어. 버거운 자리일수록 힘이 붙고, 조직의 위쪽으로 올라가는 길이 나 있어.');
+    if(w.length)h+=`<p style="margin-top:12px"><b>힘이 나가는 길</b><br>${w.join(' ')}</p>`}
   const cw=[0,1,2,3].map(i=>L.filter(x=>x[3].includes(i)).length),mw=cw.indexOf(Math.max(...cw));
   h+=`<p style="margin-top:12px">가장 많이 모인 곳은 ${W[mw]} 쪽이야. 거기서 이 색들이 제일 짙게 보여.</p>`;
   return h+`<details><summary>신살 ${L.length}가지 하나씩 보기</summary>${rows(L,'')}<p class="note" style="margin-top:8px">신살은 책마다 기준이 다른 것이 있어. 여기서는 가장 널리 쓰는 기준 하나로 골랐어.</p></details>`}
@@ -314,7 +356,7 @@ function table(){
   $('man').innerHTML=`<h2>만세력</h2><p class="note bl" style="margin-top:6px">양력 ${String(so.year).slice(2)}년 ${so.month}월 ${so.day}일 · 음력 ${String(lu.year).slice(2)}년 ${lu.isLeapMonth?'윤':''}${lu.month}월 ${lu.day}일 · ${q.nt?'시간 모름':E.BR[+q.si%12]+'시'} · ${q.sx==='male'?'남':'여'}${R.shift?` · 지역 시간을 보정하지 않으면 ${R.shift}`:''}</p>
 <table class="pil"><caption hidden>사주 여덟 글자</caption><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">시주</th><th scope="col">일주</th><th scope="col">월주</th><th scope="col">연주</th></tr></thead><tbody>
 ${row('십신',i=>i===2?'나':E.tenGod(D,st[i]))}<tr>${O.map(i=>z(st[i],0,i)).join('')}</tr><tr>${O.map(i=>z(br[i],1,i)).join('')}</tr>
-${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(x=>x[0]).join(''),'hid')}${row('12운성',i=>un(D,br[i]))}${row('공망',i=>R.gong.includes(br[i])?'공망':'-')}<tr class="ss tt">${O.map(i=>`<td>${st[i]?tie(i):''}</td>`).join('')}</tr><tr class="ss">${O.map(i=>`<td>${st[i]?(a=>a.slice(0,3).map(x=>`<span>${x[0]}</span>`).join('')+(a.length>3?`<button type="button" class="more" aria-expanded="false" aria-label="${POS[i]} 신살 ${a.length-3}개 더 보기">+${a.length-3}</button><div class="rest" hidden>${a.slice(3).map(x=>`<span>${x[0]}</span>`).join('')}</div>`:''))(SS.filter(x=>x[3].includes(i))):''}</td>`).join('')}</tr></tbody></table>
+${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(x=>x[0]).join(''),'hid')}${row('12운성',i=>un(D,br[i]))}${row('공망',i=>R.gong.includes(br[i])?'공망':'-')}<tr class="ss tt">${O.map(i=>`<td>${st[i]?tie(i):''}</td>`).join('')}</tr><tr class="ss">${O.map(i=>`<td>${st[i]?(a=>a.slice(0,3).map(x=>`<span>${x[0]}</span>`).join('')+(a.length>3?`<button type="button" class="more" aria-expanded="false" aria-label="${POS[i]} 신살 ${a.length-3}개 더 보기">+${a.length-3}</button><div class="rest" hidden>${a.slice(3).map(x=>`<span>${x[0]}</span>`).join('')}</div>`:''))(SS.filter(x=>x[3].includes(i)).map((x,k)=>[x,k]).sort((p,q)=>(pr(p[0][0])-pr(q[0][0]))||p[1]-q[1]).map(x=>x[0])):''}</td>`).join('')}</tr></tbody></table>
 <h3>대운 <span class="note">${R.dw[0].age}살부터 10년마다 (세는나이)</span></h3>${lk(dw,x=>x.age+'세',x=>y0>=x.y&&y0<x.y+10,'대운')}
 <h3>세운 <span class="note">${y0-1}년부터 ${y0+7}년까지</span></h3>${lk(yr,x=>x.y,x=>x.y===y0,'세운')}
 <h3>월운 <span class="note">${my}년, 달마다 5일 앞뒤 절기에 바뀌어</span></h3>${lk(mo.slice(0,6),x=>x.m+'월',x=>x.now,'월운 2월부터 7월')}${lk(mo.slice(6),x=>x.m+'월',x=>x.now,'월운 8월부터 다음 해 1월')}
@@ -338,6 +380,8 @@ function luckP(x,span){ // 운 한 칸을 글로. 사주 용어 없이 힘과 �
     if(k==='hapme')o.push('너 자신과 손을 잡는 힘이라 사람이나 일이 가까이 붙어.');
     if(k==='chung')o.push(['뿌리 자리','사회와 일의 자리','나와 짝의 자리','앞날의 자리'][a]+'가 흔들려서 변화와 이동이 생겨.');
     if(k==='sam')o.push(`세 힘이 한데 모여 ${EN[a[3]]} 에너지가 크게 뭉쳐.`)}
+  {const sn=R.c.season;if(sn===1&&'해자축'.includes(x.b))o.push('태어난 계절과 반대인 겨울 기운이 들어와. 열기가 식으면서 몸에 활력이 붙고, 차분히 파고들고 배우는 힘이 생겨.');
+    if(sn===3&&('사오미'.includes(x.b)||'병정'.includes(x.s)))o.push('태어난 계절과 반대인 여름 기운이 들어와. 찬 기운이 풀리면서 몸에 활력이 붙고, 움직이고 일하고 싶은 마음이 생겨.')}
   o.push(M.T?`자극의 세기는 다섯 칸 중 ${Math.max(1,Math.round(l.pow))}칸. 방향: ${dirW(l.dir)}.`:`${powW(l.pow)}. ${dirW(l.dir)}.`);return o;
 }
 const flow=(L,on,nowf,lab)=>`<div class="flow" style="--n:${L.length}">${L.map((x,i)=>{const h=Math.max(3,Math.abs(x.l.dir)*12.5),p=Math.round(x.l.pow);return`<button type="button" data-i="${i}" aria-pressed="${i===on}" class="${nowf(x,i)?'now':''}" aria-label="${lab(x)} ${x.s}${x.b}, ${dirW(x.l.dir)}, 세기 ${p}"><span>${lab(x)}</span><span class="ch"><u class="${x.l.dir>=0?'up':''}" style="height:${h}px;${x.l.dir>=0?'bottom':'top'}:50%"></u></span><strong>${x.s}${x.b}</strong><span class="dots">${[1,2,3,4,5].map(n=>`<i${n<=p?' class="f"':''}></i>`).join('')}</span></button>`}).join('')}</div>`;
@@ -409,7 +453,7 @@ ${mbsH}
 <div><h3>${M.T?'생각이 실행으로 가는 길':'생각과 몸'}</h3><p>${body}${pull}${group}</p></div>
 <div><h3>${none.length||cnt.includes(0)?(M.T?'비어 있는 힘과 그 결과':'네 안에 잘 안 보이는 힘'):'고루 있는 힘'}</h3>${none.length?none.map(x=>`<p>${T.none[x][0]}. ${tz(T.none[x][1])}</p>`).join(''):cnt.includes(0)?`<p>${T.noneEl[cnt.indexOf(0)]}</p>`:'<p>다섯 가지 에너지가 다 있어. 어느 하나가 없어서 매달리는 일은 적고, 대신 무엇을 먼저 쓸지 고르는 데 힘이 들어.</p>'}${none.length||cnt.includes(0)?'<p>안 보이는 힘에는 간절함이 생겨. 그래서 오히려 그쪽을 오래 바라보게 돼.</p>':''}${many.length?`<p>${many.map(e=>T.many[e]).join(' ')} 많다고 해서 그만큼 움직인다는 뜻은 아니야. 넘치면 오히려 그 안에 머물게 돼.</p>`:''}</div>
 <div><h3>${M.T?'결과가 늦게 나오는 자리':'비워 둔 자리'}</h3><p>${tz(gr.map(x=>T.gong[x]).join(' '))} ${gp.map(i=>T.gongPos[i]).join(' ')}</p><p>${M.T?'비어 있음 = 손실이 아니라, 결과가 나오기 전의 준비 구간이야.':'비어 있다는 건 잃는다는 뜻이 아니라, 결과가 나오기 전에 준비하고 단련하는 시간이라는 뜻이야.'}</p></div></div></div></section>
-<section id="key" class="keybox"><div class="wrap"><div><h2>네게 필요한 에너지는 ${EN[y]}, ${T.use[r][0]}</h2><p class="why0">${M.T?'왜 이 에너지냐면':'왜 이 에너지일까'}</p><p class="key">${need}</p>${already?`<p>${already.trim()}</p>`:''}<p>${M.T?`원리는 단순해. 힘은 나갈 길이 없으면 쌓이고, 쌓이면 눌려. ${EN[y]} 에너지가 그 길을 여는 자리에 있어.`:'힘은 안에만 머물면 쌓이고 답답해져. 이건 네 힘이 통하게 해 주는 출구야.'}</p><p>${T.use[r][1]}</p><p>${M.S?`장면으로 보면 이래. ${SE[y]}.`:M.N?`큰 그림으로 보면, ${EN[y]} 에너지는 네 삶이라는 그림을 살아 움직이게 하는 조각이야.`:T.useEl[y]}</p>${M.E?'<p>이 출구는 사람들과 주고받는 자리에서 먼저 열려.</p>':M.I?'<p>이 출구는 혼자 깊이 들어가는 시간 속에서 먼저 열려.</p>':''}<p>${M.T?`넓히는 것: ${EN[c.hee]} 에너지. 좁히는 것: ${EN[c.gi]} 에너지.${c.yak!==null?` 막힌 데를 푸는 것: ${EN[c.yak]} 에너지.`:''}`:`${EN[c.hee]} 에너지는 이 출구를 넓혀 주고, ${EN[c.gi]} 에너지는 이 출구를 좁혀.${c.yak!==null?` 막힌 데를 풀어 주는 건 ${EN[c.yak]} 에너지야.`:''}`}</p>
+<section id="key" class="keybox"><div class="wrap"><div><h2>네게 필요한 에너지는 ${EN[y]}, ${T.use[r][0]}</h2><p class="why0">${M.T?'왜 이 에너지냐면':'왜 이 에너지일까'}</p><p class="key">${need}</p>${c.jo!==null&&c.jo!==y?`<p>그리고 ${c.season===1?'한여름':'한겨울'}에 태어나서, ${EN[c.jo]} 에너지가 들어오는 때에는 몸과 마음에 활력이 붙어.</p>`:''}${already?`<p>${already.trim()}</p>`:''}<p>${M.T?`원리는 단순해. 힘은 나갈 길이 없으면 쌓이고, 쌓이면 눌려. ${EN[y]} 에너지가 그 길을 여는 자리에 있어.`:'힘은 안에만 머물면 쌓이고 답답해져. 이건 네 힘이 통하게 해 주는 출구야.'}</p><p>${T.use[r][1]}</p><p>${M.S?`장면으로 보면 이래. ${SE[y]}.`:M.N?`큰 그림으로 보면, ${EN[y]} 에너지는 네 삶이라는 그림을 살아 움직이게 하는 조각이야.`:T.useEl[y]}</p>${M.E?'<p>이 출구는 사람들과 주고받는 자리에서 먼저 열려.</p>':M.I?'<p>이 출구는 혼자 깊이 들어가는 시간 속에서 먼저 열려.</p>':''}<p>${M.T?`넓히는 것: ${EN[c.hee]} 에너지. 좁히는 것: ${EN[c.gi]} 에너지.${c.yak!==null?` 막힌 데를 푸는 것: ${EN[c.yak]} 에너지.`:''}`:`${EN[c.hee]} 에너지는 이 출구를 넓혀 주고, ${EN[c.gi]} 에너지는 이 출구를 좁혀.${c.yak!==null?` 막힌 데를 풀어 주는 건 ${EN[c.yak]} 에너지야.`:''}`}</p>
 <p>다르게 보면 ${EN[c.alt]} 에너지가 출구로 읽히기도 해. 그때는 ${T.use[c.R(c.alt)][0]} 쪽에서 길이 열려.</p></div></div></section>
 <section id="why"><div class="wrap"><h2>${M.T?'까닭: 네 힘이 흐르는 구조':'네 힘이 흐르는 모양'}</h2>
 <ol class="steps">${steps().map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol></div></section>
