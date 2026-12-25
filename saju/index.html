@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="청명의 울트라 사주">
 <meta property="og:title" content="청명의 울트라 사주">
 <meta property="og:description" content="생년월일로 읽는 내 힘의 출구와 10년의 흐름. 만세력과 풀이를 한 장에.">
-<meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og12.png">
+<meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og13.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="청명의 울트라 사주">
-<meta name="twitter:image" content="https://saju.jonjaeryeok.workers.dev/og12.png">
+<meta name="twitter:image" content="https://saju.jonjaeryeok.workers.dev/og13.png">
 <meta name="color-scheme" content="only light">
 <meta name="claude:search" content="생년월일시를 넣으면 사주 여덟 글자와 대운을 뽑고, 용신(열쇠 글자)과 일주 기질, 10년 운의 흐름을 풀어 주는 한국어 사주 웹앱. 만세력, 사주풀이, 용신 찾기, 오행 분석. 일월오봉도처럼 해와 달과 다섯 봉우리 그림으로 오행의 크기를 보여 준다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -123,7 +123,7 @@ details{padding:0;background:none}summary{list-style:none;background:#EFEAFD;col
 #rv{max-width:680px;margin:0 auto;padding:8px 20px 32px;border-bottom:8px solid #F5F6F8}#rv .ttl{font:700 30px/1.25 'IBM Plex Sans KR',sans-serif;letter-spacing:-.03em;margin-top:4px}#rv h3{font:700 22px/1.4 'IBM Plex Sans KR',sans-serif;margin-top:32px}#rv h4{font:700 16px/1.5 'IBM Plex Sans KR',sans-serif;margin:18px 0 0}#rv p{margin-top:8px;max-width:none}#rv .go{margin-top:28px}
 #so,#sg{background:#A8C5F0;color:#13305C;border:0}#sa,#cp{background:#F5F6F8;color:#111418;border:0}#bt h2+p.sub{margin-bottom:14px}
 html:not(.nw) .nwo{display:none}#rv:not([hidden])~#man{display:none}
-.tag{color:#6A58C9}.pil .ss span{font-size:12px;padding:2px 5px}.pil .ss span{white-space:normal;word-break:keep-all;text-align:center;overflow:visible}.pil .ss .more{display:block;margin:0 auto 3px;border:0;border-radius:99px;background:#EFEAFD;color:#5B47C4;font:700 12px/1.5 'IBM Plex Sans KR',sans-serif;padding:2px 10px;min-height:24px}.pil .hid td{font-size:12px;font-weight:500;color:#6b7280;letter-spacing:0}
+.tag{color:#6A58C9}.pil .ss span{font-size:12px;padding:2px 5px}.pil .ss span{white-space:normal;word-break:keep-all;text-align:center;overflow:visible}.sg-names{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.sg-names span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fff;color:#7A5A00}.pil .ss span{max-width:100%;box-sizing:border-box}.pil .ss span.lg{font-size:10.5px;letter-spacing:-.8px;padding:2px 3px;line-height:1.35}.pil .ss .more{display:block;margin:0 auto 3px;border:0;border-radius:99px;background:#EFEAFD;color:#5B47C4;font:700 12px/1.5 'IBM Plex Sans KR',sans-serif;padding:2px 10px;min-height:24px}.pil .hid td{font-size:12px;font-weight:500;color:#6b7280;letter-spacing:0}
 .still #out>section,.still .gb u,.still .pwb i,.still #man .pil td.z{animation:none!important}
 html .sky header{padding-top:12px}html .sky h1{font-size:clamp(26px,7.6vw,36px)}html .tag{margin-top:4px}html #scene{height:clamp(40px,7vh,110px)}
 html form{gap:8px 10px;padding-top:0;margin-bottom:20px}html label,html legend{font-size:13px;margin-bottom:3px;color:#5B6270}html .seg label{margin:0;color:inherit}
@@ -322,7 +322,7 @@ function starRead(L){if(!L.length)return'<p class="note" style="margin-top:8px">
   const door=x=>G.find(g=>g[1].some(k=>x[0].startsWith(k)))||G[10];
   let h=`<p style="margin-top:8px">신살은 큰 줄기에 색을 입히는 정도로 보면 돼. 이름은 많아도 읽는 눈은 열두 갈래야. 같은 갈래가 여러 개 겹칠수록 그 힘이 세.</p>`;
   G.map(g=>[g,L.filter(x=>door(x)===g)]).filter(d=>d[1].length).sort((p,q)=>q[1].length-p[1].length).forEach(([g,a])=>{
-    h+=`<p style="margin-top:12px"><b>${g[0]}</b> <span class="note">${a.length}가지${a.length>=3?' · 여러 겹':''}</span><br>${a.map(x=>`${x[0]}(${x[3].map(i=>C[i]).join('·')})`).join(', ')}. ${g[2]}${a.length>=3?' 여러 개가 겹쳐서 이 힘이 센 편이야.':''}</p>`});
+    h+=`<p style="margin-top:12px"><b>${g[0]}</b> <span class="note">${a.length}가지${a.length>=3?' · 여러 겹':''}</span></p><div class="sg-names">${a.slice(0,5).map(x=>`<span>${x[0]}</span>`).join('')}${a.length>5?`<span>+${a.length-5}</span>`:''}</div><p>${g[2]}${a.length>=3?' 여러 개가 겹쳐서 이 힘이 센 편이야.':''}</p>`});
   const rep=L.filter(x=>x[3].length>1).map(x=>x[0]);
   if(rep.length)h+=`<p style="margin-top:12px">${rep.slice(0,3).join(', ')}처럼 여러 자리에 겹쳐 앉은 힘은 삶의 여러 장면에서 같은 색으로 되풀이돼.</p>`;
   {const has=k=>L.filter(x=>x[0].startsWith(k)),cnt=k=>new Set(has(k).flatMap(x=>x[3])).size,B=(R&&R.br||[]).filter(Boolean),S=(R&&R.st)||[],w=[];
@@ -359,7 +359,7 @@ function table(){
   $('man').innerHTML=`<h2>만세력</h2><p class="note bl" style="margin-top:6px">양력 ${String(so.year).slice(2)}년 ${so.month}월 ${so.day}일 · 음력 ${String(lu.year).slice(2)}년 ${lu.isLeapMonth?'윤':''}${lu.month}월 ${lu.day}일 · ${q.nt?'시간 모름':E.BR[+q.si%12]+'시'} · ${q.sx==='male'?'남':'여'}${R.shift?` · 지역 시간을 보정하지 않으면 ${R.shift}`:''}</p>
 <table class="pil"><caption hidden>사주 여덟 글자</caption><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">시주</th><th scope="col">일주</th><th scope="col">월주</th><th scope="col">연주</th></tr></thead><tbody>
 ${row('십신',i=>i===2?'나':E.tenGod(D,st[i]))}<tr>${O.map(i=>z(st[i],0,i)).join('')}</tr><tr>${O.map(i=>z(br[i],1,i)).join('')}</tr>
-${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(x=>x[0]).join(''),'hid')}${row('12운성',i=>un(D,br[i]))}${row('공망',i=>R.gong.includes(br[i])?'공망':'-')}<tr class="ss tt">${O.map(i=>`<td>${st[i]?tie(i):''}</td>`).join('')}</tr><tr class="ss">${O.map(i=>`<td>${st[i]?(a=>a.slice(0,3).map(x=>`<span>${x[0]}</span>`).join('')+(a.length>3?`<button type="button" class="more" aria-expanded="false" aria-label="${POS[i]} 신살 ${a.length-3}개 더 보기">+${a.length-3}</button><div class="rest" hidden>${a.slice(3).map(x=>`<span>${x[0]}</span>`).join('')}</div>`:''))(SS.filter(x=>x[3].includes(i)).map((x,k)=>[x,k]).sort((p,q)=>(pr(p[0][0])-pr(q[0][0]))||p[1]-q[1]).map(x=>x[0])):''}</td>`).join('')}</tr></tbody></table>
+${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(x=>x[0]).join(''),'hid')}${row('12운성',i=>un(D,br[i]))}${row('공망',i=>R.gong.includes(br[i])?'공망':'-')}<tr class="ss tt">${O.map(i=>`<td>${st[i]?tie(i):''}</td>`).join('')}</tr><tr class="ss">${O.map(i=>`<td>${st[i]?(a=>a.slice(0,3).map(x=>`<span${x[0].length>6?' class="lg"':''}>${x[0]}</span>`).join('')+(a.length>3?`<button type="button" class="more" aria-expanded="false" aria-label="${POS[i]} 신살 ${a.length-3}개 더 보기">+${a.length-3}</button><div class="rest" hidden>${a.slice(3).map(x=>`<span${x[0].length>6?' class="lg"':''}>${x[0]}</span>`).join('')}</div>`:''))(SS.filter(x=>x[3].includes(i)).map((x,k)=>[x,k]).sort((p,q)=>(pr(p[0][0])-pr(q[0][0]))||p[1]-q[1]).map(x=>x[0])):''}</td>`).join('')}</tr></tbody></table>
 <h3>대운 <span class="note">${R.dw[0].age}살부터 10년마다 (세는나이)</span></h3>${lk(dw,x=>x.age+'세',x=>y0>=x.y&&y0<x.y+10,'대운')}
 <h3>세운 <span class="note">${y0-1}년부터 ${y0+7}년까지</span></h3>${lk(yr,x=>x.y,x=>x.y===y0,'세운')}
 <h3>월운 <span class="note">${my}년, 달마다 5일 앞뒤 절기에 바뀌어</span></h3>${lk(mo.slice(0,6),x=>x.m+'월',x=>x.now,'월운 2월부터 7월')}${lk(mo.slice(6),x=>x.m+'월',x=>x.now,'월운 8월부터 다음 해 1월')}
