@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="청명의 울트라 사주">
 <meta property="og:title" content="청명의 울트라 사주">
 <meta property="og:description" content="생년월일로 읽는 내 힘의 출구와 10년의 흐름. 만세력과 풀이를 한 장에.">
-<meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og10.png">
+<meta property="og:image" content="https://saju.jonjaeryeok.workers.dev/og11.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="청명의 울트라 사주">
-<meta name="twitter:image" content="https://saju.jonjaeryeok.workers.dev/og10.png">
+<meta name="twitter:image" content="https://saju.jonjaeryeok.workers.dev/og11.png">
 <meta name="color-scheme" content="only light">
 <meta name="claude:search" content="생년월일시를 넣으면 사주 여덟 글자와 대운을 뽑고, 용신(열쇠 글자)과 일주 기질, 10년 운의 흐름을 풀어 주는 한국어 사주 웹앱. 만세력, 사주풀이, 용신 찾기, 오행 분석. 일월오봉도처럼 해와 달과 다섯 봉우리 그림으로 오행의 크기를 보여 준다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -139,8 +139,20 @@ html form>.c5{grid-column:span 7}html form>.c12:has(#mb){grid-column:span 5}html
 .re{white-space:nowrap}
 @media(max-width:340px){html form>.c5,html form>.c12:has(#mb){grid-column:1/-1}.opt{display:none}html form>.go{grid-column:span 7}html form>#rst{grid-column:span 5;font-size:14px;padding:0 6px}input::placeholder{font-size:14px}html form{gap:8px 10px}html #scene{height:40px}}
 .pb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 4px}.pb button{height:44px;border:2px solid transparent;border-radius:99px;background:#F5F6F8;color:#3E4650;font-size:14px;font-weight:600;padding:0}.pb button.cur{border-color:#F08A7E}.pb button[aria-pressed=true]{background:#2E2A4A;color:#fff}
+.rd{background:var(--bg2);padding:20px 18px;border-radius:20px;margin:0 0 14px}
+#out .rd .rh,#man .rd .rh{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0;min-height:0;font:700 19px/1.4 'IBM Plex Sans KR',sans-serif;letter-spacing:-.02em;color:#111418}
+.rd .rh i{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;font:900 26px/1 Hahmlet,serif}
+#out .rd p,#man .rd p,#rv .rd p{font-size:16px;line-height:1.8;color:#1F2329}
+#out .rd .key,#rv .rd .key{font-size:21px;line-height:1.45;font-weight:700;border-left:4px solid var(--bd);padding-left:12px;margin:4px 0 12px;color:#111418}
+#out .rd .why0{font-size:13px;font-weight:700;color:#5B6270;margin:0}
+#out>section:has(.rd){border-top:0;padding:0 16px}#out>section:has(.rd) .rd:last-child{margin-bottom:14px}.two{display:block;margin-top:0}
+.rd .pb button{background:#fff}.rd .pb button[aria-pressed=true]{background:#2E2A4A}.rd #yt{border-top-color:var(--bd)}#fin .last{background:#fff}
+#srd{margin:22px 12px 0}#srd details{background:#fff}#srd summary{background:#fff;color:#7A5A00}
+.rd .sub{margin-bottom:10px!important}.rd .lg{font-size:12.5px}
+#out>section>.wrap.rd{padding:20px 18px;margin:0 0 14px}
+#rv .rd{margin:0 0 14px}#rv .rd h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 19px/1.4 'IBM Plex Sans KR',sans-serif}#rv .rd h3 i{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none}#rv .rd h4{margin:14px 0 0}#rv .big1{font:700 28px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:-.03em;margin:6px 0 4px}#rv .pre{margin-bottom:18px}
 </style></head><body>
-<div class="sky"><header class="wrap"><h1>청명의 울트라 사주 <small class="ver">버전 1.6</small></h1><p class="tag">태어난 날, 여덟 글자로 읽어 줄게</p></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
+<div class="sky"><header class="wrap"><h1>청명의 울트라 사주 <small class="ver">버전 1.7</small></h1><p class="tag">태어난 날, 여덟 글자로 읽어 줄게</p></header><svg id="scene" role="img" aria-label="해와 달 아래 다섯 봉우리. 봉우리 높이가 오행의 크기다."></svg></div>
 <main><div id="rv" hidden></div><div class="wrap"><form id="f" autocomplete="off">
 <div class="c6 h"><label for="nm">이름이나 별명</label><input id="nm" maxlength="12" placeholder="안 적어도 돼"></div>
 <fieldset class="c6 h"><legend>성별</legend><div class="seg"><label><input type="radio" name="sx" id="sxm" value="male" checked><span>남</span></label><label><input type="radio" name="sx" id="sxf" value="female"><span>여</span></label></div></fieldset>
@@ -158,7 +170,7 @@ const EH='木火土金水',EL2='목화토금수',EN=['나무','불','흙','쇠',
 // 받침에 맞춰 조사 고르기
 const jo=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
 let R=null,sel=0,ysel=0,M={},AT=0;
-const PUB='https://saju.jonjaeryeok.workers.dev';document.documentElement.classList.toggle('nw',location.hostname!=='saju.jonjaeryeok.workers.dev'||/[?&]new=1/.test(location.search)||/^\/(r|q)\//.test(location.pathname));
+const PUB='https://saju.jonjaeryeok.workers.dev';document.documentElement.classList.add('nw');
 // 고른 성향의 말로: T는 까닭과 구조와 결과, F는 마음. 짐작하는 문장(…을 거야)은 T에게는 뺀다
 const tz=t=>M.T?t.split(/(?<=[.])\s+/).filter(x=>!/을 거야\.$/.test(x)).join(' '):t;
 // 직접 쓴 날을 "YYYYMMDD"로. 해 칸은 1983년, 1983, 83. 월일 칸은 1월16일, 1/16, 0116, 116. 해 칸에 19830616을 다 써도 된다
@@ -249,6 +261,10 @@ function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사
   if(br.includes('술')&&br.includes('해'))add('천라지망',at(b=>'술해'.includes(b)),'그물 안에서 깊이 파고드는 힘');if(br.includes('진')&&br.includes('사'))add('천라지망',at(b=>'진사'.includes(b)),'그물 안에서 깊이 파고드는 힘');
   return o}
 // 신살 풀이: 큰 줄기에 색을 입히는 정도로. 힘이 어느 문으로 새어 나오는지
+// 풀이 단락 카드: 바탕색, 띠색, 그림(디자인팀 지침)
+const PAL={v:['#F3F0FD','#B7A6EE','#6A58C9'],b:['#EAF2FC','#94BCEB','#1F4E8C'],g:['#E9F6EE','#8FD1A6','#1F5E3A'],y:['#FDF4DE','#EDCF7A','#7A5A00'],r:['#FCECE9','#F3A497','#9E2A1E'],k:['#F2F3F5','#C3CAD3','#3E4650']},EP=['g','r','y','k','b'];
+const IC={me:'<circle cx="12" cy="8" r="4"/><path d="M4 21C4 15 20 15 20 21"/>',go:'<path d="M4 12H19"/><path d="M13 6L19 12L13 18"/>',leaf:'<path d="M6 19C6 10 12 5 19 5C19 12 14 18 6 19Z"/><path d="M6 19L13 11"/>',mind:'<circle cx="12" cy="12" r="8"/><path d="M12 4V20"/><path d="M12 8C15 9 15 15 12 16"/>',eye:'<path d="M2 12C6 6 18 6 22 12C18 18 6 18 2 12Z"/><circle cx="12" cy="12" r="3"/>',box:'<rect x="5" y="5" width="14" height="14" rx="3" stroke-dasharray="3 3"/>',drop:'<path d="M12 3C8 9 6 12 6 15C6 18 9 21 12 21C15 21 18 18 18 15C18 12 16 9 12 3Z"/>',up:'<path d="M3 17L9 11L13 15L21 7"/><path d="M16 7H21V12"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10H20"/><path d="M9 3V7"/><path d="M15 3V7"/>',star:'<path d="M12 3L14 10L21 12L14 14L12 21L10 14L3 12L10 10Z"/>'};
+function rd(el,pal,ic,txt){if(!el)return;const P=PAL[pal]||PAL.k;el.classList.add('rd');el.style.setProperty('--bg2',P[0]);el.style.setProperty('--bd',P[1]);const h=el.querySelector('h2,h3');if(h&&!h.querySelector('i')){h.classList.add('rh');const i=document.createElement('i');i.style.color=P[2];i.setAttribute('aria-hidden','true');if(txt)i.textContent=txt;else i.innerHTML=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[ic]||IC.star}</svg>`;h.prepend(i)}}
 function starRead(L){if(!L.length)return'<p class="note" style="margin-top:8px">눈에 띄는 신살이 없어.</p>';
   const W=['바깥과 어린 시절','일터와 사회','나와 가까운 사람 사이','속마음과 앞날'],C=['연주','월주','일주','시주'];
   const G=[['사람이 먼저 손 내미는 문',['천을','태극','천덕','월덕','암록','금여','일귀','일덕','천주','천사','건록'],'막히는 데서 누군가 나타나거나, 일이 뜻밖에 부드럽게 풀리는 쪽으로 힘이 새어 나와.'],
@@ -288,7 +304,7 @@ ${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(
 <h3>대운 <span class="note">${R.dw[0].age}살부터 10년마다 (세는나이)</span></h3>${lk(dw,x=>x.age+'세',x=>y0>=x.y&&y0<x.y+10,'대운')}
 <h3>세운 <span class="note">${y0-1}년부터 ${y0+7}년까지</span></h3>${lk(yr,x=>x.y,x=>x.y===y0,'세운')}
 <h3>월운 <span class="note">${my}년, 달마다 5일 앞뒤 절기에 바뀌어</span></h3>${lk(mo.slice(0,6),x=>x.m+'월',x=>x.now,'월운 2월부터 7월')}${lk(mo.slice(6),x=>x.m+'월',x=>x.now,'월운 8월부터 다음 해 1월')}
-<h3>합과 충</h3>${rows(TT,'서로 묶이거나 부딪치는 글자가 없어.')}<h3>신살 풀이</h3>${starRead(SS)}`;
+<h3>합과 충</h3>${rows(TT,'서로 묶이거나 부딪치는 글자가 없어.')}<div id="srd"><h3>신살 풀이</h3>${starRead(SS)}</div>`;rd($('srd'),'y','star');
   $('man').querySelectorAll('.more').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
   $('man').hidden=false;
 }
@@ -373,13 +389,13 @@ ${q.nt?'<p class="note" style="margin-top:14px">태어난 시간을 몰라서 �
 <section id="el"><div class="wrap"><h2>다섯 에너지의 크기</h2><p class="sub">다섯을 모두 더하면 100%야. 막대 끝까지가 100%</p>
 <div class="gb">${(()=>{const t=c.v.reduce((a,b)=>a+b,0)||1,x=c.v.map(v=>v/t*100),f=x.map(Math.floor);let r=100-f.reduce((a,b)=>a+b,0);[0,1,2,3,4].sort((a,b)=>(x[b]-f[b])-(x[a]-f[a])).forEach(e=>{if(r>0){f[e]++;r--}});return[0,1,2,3,4].map(e=>`<div><span>${EN[e]}</span><i><u style="width:${f[e]}%;background:var(--g${e})"></u></i><span>${f[e]}%</span></div>`).join('')})()}</div></div></section>
 ${mbsH}
-<section id="me"><div class="wrap"><h2>${M.T?'네 힘의 구조':'너는 이런 사람이야'}</h2><p class="lead">${tz(T.stem[st[2]][1])}</p>
+<section id="me"><div class="wrap"><div class="m0"><h2>${M.T?'네 힘의 구조':'너는 이런 사람이야'}</h2>${(t=>{const k=t.indexOf('. ');return k<0?`<p class="key">${t}</p>`:`<p class="key">${t.slice(0,k+1)}</p><p>${t.slice(k+2)}</p>`})(tz(T.stem[st[2]][1]))}</div>
 <div class="two"><div><h3>${M.T?'밖에서 힘을 쓰는 방식':'세상에 나가는 방식'}</h3><p>${tz(T.ten[Tm][2]+' '+T.branch[br[1]])}</p></div>
 <div><h3>${M.T?'기본 성질':'타고난 결'}</h3><p>${tz(lec||T.branch[br[2]]+' '+T.ten[Td][1])}</p></div>
 <div><h3>${M.T?'생각이 실행으로 가는 길':'생각과 몸'}</h3><p>${body}${pull}${group}</p></div>
 <div><h3>${none.length||cnt.includes(0)?(M.T?'비어 있는 힘과 그 결과':'네 안에 잘 안 보이는 힘'):'고루 있는 힘'}</h3>${none.length?none.map(x=>`<p>${T.none[x][0]}. ${tz(T.none[x][1])}</p>`).join(''):cnt.includes(0)?`<p>${T.noneEl[cnt.indexOf(0)]}</p>`:'<p>다섯 가지 에너지가 다 있어. 어느 하나가 없어서 매달리는 일은 적고, 대신 무엇을 먼저 쓸지 고르는 데 힘이 들어.</p>'}${none.length||cnt.includes(0)?'<p>안 보이는 힘에는 간절함이 생겨. 그래서 오히려 그쪽을 오래 바라보게 돼.</p>':''}${many.length?`<p>${many.map(e=>T.many[e]).join(' ')} 많다고 해서 그만큼 움직인다는 뜻은 아니야. 넘치면 오히려 그 안에 머물게 돼.</p>`:''}</div>
 <div><h3>${M.T?'결과가 늦게 나오는 자리':'비워 둔 자리'}</h3><p>${tz(gr.map(x=>T.gong[x]).join(' '))} ${gp.map(i=>T.gongPos[i]).join(' ')}</p><p>${M.T?'비어 있음 = 손실이 아니라, 결과가 나오기 전의 준비 구간이야.':'비어 있다는 건 잃는다는 뜻이 아니라, 결과가 나오기 전에 준비하고 단련하는 시간이라는 뜻이야.'}</p></div></div></div></section>
-<section id="key" class="keybox"><div class="wrap"><div class="big" aria-hidden="true" style="background:var(--e${y});color:var(--t${y})">${EH[y]}</div><div><h2>네게 필요한 에너지는 ${EN[y]}, ${T.use[r][0]}</h2><p><b>${M.T?'왜 이 에너지냐면: ':'왜 이 에너지일까. '}</b>${need}${already}</p><p>${M.T?`원리는 단순해. 힘은 나갈 길이 없으면 쌓이고, 쌓이면 눌려. ${EN[y]} 에너지가 그 길을 여는 자리에 있어.`:'힘은 안에만 머물면 쌓이고 답답해져. 이건 네 힘이 통하게 해 주는 출구야.'}</p><p>${T.use[r][1]}</p><p>${M.S?`장면으로 보면 이래. ${SE[y]}.`:M.N?`큰 그림으로 보면, ${EN[y]} 에너지는 네 삶이라는 그림을 살아 움직이게 하는 조각이야.`:T.useEl[y]}</p>${M.E?'<p>이 출구는 사람들과 주고받는 자리에서 먼저 열려.</p>':M.I?'<p>이 출구는 혼자 깊이 들어가는 시간 속에서 먼저 열려.</p>':''}<p>${M.T?`넓히는 것: ${EN[c.hee]} 에너지. 좁히는 것: ${EN[c.gi]} 에너지.${c.yak!==null?` 막힌 데를 푸는 것: ${EN[c.yak]} 에너지.`:''}`:`${EN[c.hee]} 에너지는 이 출구를 넓혀 주고, ${EN[c.gi]} 에너지는 이 출구를 좁혀.${c.yak!==null?` 막힌 데를 풀어 주는 건 ${EN[c.yak]} 에너지야.`:''}`}</p>
+<section id="key" class="keybox"><div class="wrap"><div><h2>네게 필요한 에너지는 ${EN[y]}, ${T.use[r][0]}</h2><p class="why0">${M.T?'왜 이 에너지냐면':'왜 이 에너지일까'}</p><p class="key">${need}</p>${already?`<p>${already.trim()}</p>`:''}<p>${M.T?`원리는 단순해. 힘은 나갈 길이 없으면 쌓이고, 쌓이면 눌려. ${EN[y]} 에너지가 그 길을 여는 자리에 있어.`:'힘은 안에만 머물면 쌓이고 답답해져. 이건 네 힘이 통하게 해 주는 출구야.'}</p><p>${T.use[r][1]}</p><p>${M.S?`장면으로 보면 이래. ${SE[y]}.`:M.N?`큰 그림으로 보면, ${EN[y]} 에너지는 네 삶이라는 그림을 살아 움직이게 하는 조각이야.`:T.useEl[y]}</p>${M.E?'<p>이 출구는 사람들과 주고받는 자리에서 먼저 열려.</p>':M.I?'<p>이 출구는 혼자 깊이 들어가는 시간 속에서 먼저 열려.</p>':''}<p>${M.T?`넓히는 것: ${EN[c.hee]} 에너지. 좁히는 것: ${EN[c.gi]} 에너지.${c.yak!==null?` 막힌 데를 푸는 것: ${EN[c.yak]} 에너지.`:''}`:`${EN[c.hee]} 에너지는 이 출구를 넓혀 주고, ${EN[c.gi]} 에너지는 이 출구를 좁혀.${c.yak!==null?` 막힌 데를 풀어 주는 건 ${EN[c.yak]} 에너지야.`:''}`}</p>
 <p>다르게 보면 ${EN[c.alt]} 에너지가 출구로 읽히기도 해. 그때는 ${T.use[c.R(c.alt)][0]} 쪽에서 길이 열려.</p></div></div></section>
 <section id="why"><div class="wrap"><h2>${M.T?'까닭: 네 힘이 흐르는 구조':'네 힘이 흐르는 모양'}</h2>
 <ol class="steps">${steps().map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol></div></section>
@@ -399,7 +415,8 @@ ${mbsH}
   $('chart').after($('man'));$('man').classList.remove('in');void $('man').offsetWidth;$('man').classList.add('in');clearTimeout(AT);document.body.classList.remove('still');AT=setTimeout(()=>document.body.classList.add('still'),1200);const o=$('out'),ord=['pw','el','key','luck','yr1','mbs',...(M.T?['why','me']:['me','why']),'fin','kd0','bt'];ord.forEach(i=>$(i)&&o.append($(i)));
   $('out').hidden=false;
   const y0=new Date().getFullYear();sel=Math.max(0,R.dw.findIndex(d=>y0>=d.y&&y0<d.y+10));ysel=Math.max(0,Math.min(9,y0-R.dw[sel].y));drawLuck();
-  $('again').onclick=reset;$('so').onclick=async()=>send(PUB+'/r/'+'갑을병정무기경신임계'.indexOf(R.st[2])+R.c.season+R.c.yong+(snm()?'/n'+(await pack(snm())).slice(0,119):'')+'/'+await pack(JSON.stringify(onlyText())),'청명의 울트라 사주 풀이');$('sa').onclick=async()=>send(PUB+'/q/'+await pack(JSON.stringify(read())),'청명의 울트라 사주');$('sg').onclick=()=>picture(onlyText());
+  const W=i=>$(i)&&$(i).querySelector('.wrap');rd($('me').querySelector('.m0'),'v','me');[...$('me').querySelectorAll('.two>div')].forEach((d,i)=>rd(d,'bgyrk'[i]||'k',['go','leaf','mind','eye','box'][i]||'box'));rd(W('key'),EP[y],0,EH[y]);rd(W('luck'),'v','up');rd(W('yr1'),'r','cal');rd(W('mbs'),'g','leaf');rd(W('why'),'b','drop');rd(W('fin'),'v','star');
+  $('again').onclick=reset;$('so').onclick=async()=>send(PUB+'/r/'+'갑을병정무기경신임계'.indexOf(R.st[2])+R.c.season+R.c.yong+(snm()?'/n'+(await pack(snm())).slice(0,119):'')+'/'+await pack2(onlyText()).catch(()=>pack(JSON.stringify(onlyText()))),'청명의 울트라 사주 풀이');$('sa').onclick=async()=>send(PUB+'/q/'+await pack(JSON.stringify(read())),'청명의 울트라 사주');$('sg').onclick=()=>picture(onlyText());
   $('cp').onclick=async()=>{const s=[...(MB?['mbs']:[]),'me','key','why','fin'].map(i=>$(i).innerText).join('\n\n'),x=R.dw[sel];
     const t=`${R.head}\n${st.map((a,i)=>a?a+br[i]+['년','월','일','시'][i]:'').join(' ')}\n\n${s}\n\n${x.age}살부터 ${x.age+9}살의 흐름 (${x.y}~${x.y+9})\n${luckP(x).join(' ')}`;
     try{await navigator.clipboard.writeText(t);$('cps').textContent='복사했어. 붙여 넣으면 돼.'}catch{$('cps').textContent='여기서는 복사가 막혀 있어. 글을 길게 눌러서 복사해 줘.'}};
@@ -407,28 +424,45 @@ ${mbsH}
 // 보내기. 해석만: 생년월일, 여덟 글자, 만세력, 나이와 연도 없이 풀이 글만 주소에 담는다(서버에 저장하지 않음)
 const base=()=>location.origin+location.pathname,say=t=>{$('cps').textContent=t};
 async function pack(str){let u=new TextEncoder().encode(str),f='0';if(self.CompressionStream){u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());f='1'}let b='';u.forEach(c=>b+=String.fromCharCode(c));return f+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+// 짧은 주소: 풀이 글을 얼려 둔 글 창고(dict1.txt)에서 찾아 '어디서부터 몇 글자'로만 적는다. 창고는 바꾸지 않는다(바꾸면 옛 링크가 깨짐)
+let DICT=null;async function dict(){if(DICT===null){const r=await fetch('dict1.txt');if(!r.ok)throw 0;DICT=await r.text()}return DICT}
+const b64u=u=>{let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function pack2(L){const D=await dict(),t=L.map(x=>x[0]+String(x[1]).replace(/\n/g,' ')).join('\n'),ix=new Map();for(let i=0;i+3<=D.length;i++){const k=D.substr(i,3);let a=ix.get(k);if(!a)ix.set(k,a=[]);if(a.length<400)a.push(i)}
+  const o=[],v=n=>{while(n>127){o.push(n&127|128);n>>>=7}o.push(n)};let i=0;while(i<t.length){let bl=0,bo=0;for(const c of ix.get(t.substr(i,3))||[]){let l=3;while(i+l<t.length&&c+l<D.length&&t[i+l]===D[c+l]&&l<2000)l++;if(l>bl){bl=l;bo=c}}
+    if(bl>=4){v(bl);v(bo);i+=bl}else{v(0);v(t.charCodeAt(i));i++}}return'2'+b64u(o)}
+async function unpack2(s){const D=await dict(),bin=atob(s.slice(1).replace(/-/g,'+').replace(/_/g,'/'));let i=0,t='';const v=()=>{let n=0,sh=0,c;do{c=bin.charCodeAt(i++);n|=(c&127)<<sh;sh+=7}while(c&128&&i<bin.length);return n>>>0};
+  while(i<bin.length&&t.length<60000){const l=v(),x=v();t+=l?D.substr(x,Math.min(l,2000)):String.fromCharCode(x)}return t.split('\n').map(r=>[+r[0]||0,r.slice(1)])}
 async function unpack(t){const bin=atob(t.slice(1).replace(/-/g,'+').replace(/_/g,'/'));let u=Uint8Array.from(bin,c=>c.charCodeAt(0));if(t[0]==='1')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return new TextDecoder().decode(u)}
 const snm=()=>($('snm')?$('snm').value:'').trim().slice(0,12);
 function onlyText(){const o=[],nm=snm();o.push([0,nm?nm+'의 풀이':'풀이']);
   [...$('out').children].forEach(sc=>{if(!['chart','pw','el','key','mbs','me','why','fin'].includes(sc.id))return;
     if(sc.id==='el'){o.push([1,'다섯 에너지의 크기']);o.push([3,[...sc.querySelectorAll('.gb div')].map(d=>d.children[0].textContent+' '+d.children[2].textContent).join(' · ')]);return}
-    sc.querySelectorAll('h2,h3,p,.steps b,.pwn b,.chips').forEach(x=>{if(x.matches('.bd,.sub,.note')||x.closest('details'))return;const t=x.innerText.replace(/\s+/g,' ').trim();if(!t)return;
-      o.push([x.matches('h2')?1:x.matches('h3,.steps b')?2:x.matches('.chips')?3:3,x.matches('.pwn b')?'나를 받쳐 주는 힘 '+t:x.matches('.chips')?[...x.children].map(c=>c.textContent).join(' · '):t])})});return o}
+    sc.querySelectorAll('h2,h3,p,.steps b,.pwn b,.chips').forEach(x=>{if(x.matches('.bd,.sub,.note')||x.closest('details'))return;const t=(x.matches('h2,h3')?[...x.childNodes].filter(n=>n.nodeName!=='I').map(n=>n.textContent).join(''):x.innerText).replace(/\s+/g,' ').replace(/아래 (10년 흐름)/g,'$1').trim();if(!t)return;
+      o.push([x.matches('h2')?1:x.matches('h3,.steps b')?2:x.matches('p.key')?4:3,x.matches('.pwn b')?'나를 받쳐 주는 힘 '+t:x.matches('.chips')?[...x.children].map(c=>c.textContent).join(' · '):t])})});return o}
 async function send(url,title){try{if(navigator.share){await navigator.share({title,url});say('보냈어.');return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);say('링크를 복사했어. 붙여 넣으면 돼.')}catch{say('여기서는 복사가 막혀 있어.')}}
-function showOnly(L){if(!Array.isArray(L)||!L.length)return;const v=$('rv');v.textContent='';const tg=document.createElement('p');tg.className='tag';tg.textContent='저의 사주입니다';v.append(tg);
-  L.slice(0,400).forEach(x=>{if(!Array.isArray(x))return;const e=document.createElement(x[0]===0?'h2':x[0]===1?'h3':x[0]===2?'h4':'p');if(x[0]===0)e.className='ttl';e.textContent=String(x[1]).slice(0,2000);v.append(e)});
-  const b=document.createElement('button');b.type='button';b.className='go';b.textContent='나도 내 풀이 보기';b.onclick=()=>{v.hidden=true;history.replaceState(null,'',/^\/(r|q)\//.test(location.pathname)?'/':location.pathname);scrollTo(0,0)};v.append(b);v.hidden=false}
+const SEC=[[/^(너는 이런 사람이야|네 힘의 구조)/,'v','me'],[/^(세상에 나가는 방식|밖에서 힘을 쓰는 방식)/,'b','go'],[/^(타고난 결|기본 성질)/,'g','leaf'],[/^(생각과 몸|생각이 실행으로 가는 길)/,'y','mind'],[/^(네 안에 잘 안 보이는 힘|비어 있는 힘과 그 결과|고루 있는 힘)/,'r','eye'],[/^(비워 둔 자리|결과가 늦게 나오는 자리)/,'k','box'],[/^너에게 해줄 말/,'g','leaf'],[/^(네 힘이 흐르는 모양|까닭)/,'b','drop'],[/^마무리/,'v','star'],[/^내 힘의 저울/,'k','mind'],[/^다섯 에너지의 크기/,'y','up']];
+const secOf=t=>{const m=/^네게 필요한 에너지는 (나무|불|흙|쇠|물)/.exec(t);if(m)return[EP[EN.indexOf(m[1])],'drop'];const f=SEC.find(x=>x[0].test(t));return f?[f[1],f[2]]:null};
+function showOnly(L){if(!Array.isArray(L)||!L.length)return;const v=$('rv');v.textContent='';const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=String(x).slice(0,2000);return e};
+  const nm=/^(.+)의 풀이$/.exec(String(L[0]&&L[0][1]||''));v.append(mk('p','tag','저의 사주입니다'+(nm?' · '+nm[1].slice(0,12):'')));
+  let box=document.createElement('div');box.className='pre';v.append(box);let first=true;
+  L.slice(1,400).forEach(x=>{if(!Array.isArray(x))return;const k=+x[0],t=String(x[1]);if(k===1&&first){first=false;box.append(mk('h2','big1',t));return}
+    const sc=k===1||k===2?secOf(t):null;if(k===1||(k===2&&sc)){box=document.createElement('div');v.append(box);const h=mk('h3','',t);box.append(h);const c=sc||['k','star'];rd(box,c[0],c[1]);return}
+    box.append(mk(k===2?'h4':'p',k===4?'key':'',t))});
+  const b=mk('button','go','나도 내 풀이 보기');b.type='button';b.onclick=()=>{v.hidden=true;history.replaceState(null,'',/^\/(r|q)\//.test(location.pathname)?'/':location.pathname);scrollTo(0,0)};v.append(b);v.hidden=false}
+// 해석만 그림: 1080x1350 네 장(큰 제목, 너는 이런 사람이야, 네게 필요한 에너지, 마무리)
 async function picture(L){say('그림을 만드는 중이야.');try{await document.fonts.ready}catch{}
-  const W=1080,P=72,F="'IBM Plex Sans KR',system-ui,sans-serif",st=[[700,60,1.3,'#111418',0],[700,44,1.35,'#111418',64],[700,36,1.4,'#111418',40],[400,34,1.75,'#111418',18]];
-  const c=document.createElement('canvas'),g=c.getContext('2d'),lines=[];let y=P+70;
-  L.forEach(x=>{const[w,sz,lh,col,gap]=st[x[0]]||st[3];g.font=`${w} ${sz}px ${F}`;y+=gap;let ln='';const put=()=>{lines.push([ln,y+sz,w,sz,col]);y+=sz*lh;ln=''};
-    String(x[1]).split(' ').forEach(wd=>{const t=ln?ln+' '+wd:wd;if(g.measureText(t).width<=W-P*2)ln=t;else{if(ln)put();ln=wd;while(g.measureText(ln).width>W-P*2){let k=ln.length;while(g.measureText(ln.slice(0,k)).width>W-P*2)k--;const r=ln.slice(k);ln=ln.slice(0,k);put();ln=r}}});if(ln)put()});
-  c.width=W;c.height=Math.min(16000,Math.ceil(y+P+70));g.fillStyle='#fff';g.fillRect(0,0,W,c.height);g.fillStyle='#5B47C4';g.font=`700 40px ${F}`;g.fillText('저의 사주입니다'+(snm()?' · '+snm():''),P,P+18);g.fillStyle='#6b7280';g.font=`700 26px ${F}`;g.fillText('청명의 울트라 사주',P,c.height-P+10);
-  lines.forEach(([t,yy,w,sz,col])=>{g.font=`${w} ${sz}px ${F}`;g.fillStyle=col;g.fillText(t,P,yy)});
-  c.toBlob(async b=>{if(!b){say('그림을 만들지 못했어.');return}const f=new File([b],'saju-reading.png',{type:'image/png'});
-    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});say('보냈어.');return}}catch(e){if(e&&e.name==='AbortError'){say('');return}}
-    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='saju-reading.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('그림을 저장했어.')},'image/png')}
+  const W=1080,H=1350,P=84,F="'IBM Plex Sans KR',system-ui,sans-serif",nm=snm(),sec=re=>{const i=L.findIndex(x=>x[0]===1&&re.test(x[1]));if(i<0)return null;const o=[];for(let j=i+1;j<L.length&&L[j][0]!==1;j++)o.push(L[j]);return[L[i][1],o]};
+  const head=L.find(x=>x[0]===1),chips=(L.find(x=>x[0]===3&&/ · /.test(x[1]))||[0,''])[1].split(' · '),me=sec(/^(너는 이런 사람이야|네 힘의 구조)/),ky=sec(/^네게 필요한 에너지/),fn=sec(/^마무리/),kp=ky?secOf(ky[0]):null;
+  const page=(pal,draw)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),Q=PAL[pal];g.fillStyle=Q[0];g.fillRect(0,0,W,H);g.fillStyle=Q[2];g.font=`700 34px ${F}`;g.fillText('저의 사주입니다'+(nm?' · '+nm:''),P,P+20);g.fillStyle='#6b7280';g.font=`700 28px ${F}`;g.fillText('청명의 울트라 사주',P,H-P+10);
+    let y=P+90;const wrap=(t,sz,wt,col,lh,bar)=>{g.font=`${wt} ${sz}px ${F}`;const mw=W-P*2-(bar?28:0),ls=[];let ln='';String(t).split(' ').forEach(wd=>{const q=ln?ln+' '+wd:wd;if(g.measureText(q).width<=mw)ln=q;else{if(ln)ls.push(ln);ln=wd}});if(ln)ls.push(ln);if(y+ls.length*sz*lh>H-P-50)return false;if(bar){g.fillStyle=Q[1];g.fillRect(P,y+6,8,ls.length*sz*lh-8)}g.fillStyle=col;ls.forEach(l=>{y+=sz*lh;g.fillText(l,P+(bar?28:0),y-sz*(lh-1)/2-6)});return true};
+    draw(wrap,g,()=>y,v=>{y=v},Q);return c};
+  const body=(title,items,pal)=>page(pal,(wrap,g,gy,sy)=>{wrap(title,64,700,'#111418',1.3);sy(gy()+24);for(const x of items){if(x[0]===2)continue;if(!wrap(x[1],x[0]===4?46:40,x[0]===4?700:400,x[0]===4?'#111418':'#1F2329',x[0]===4?1.45:1.7,x[0]===4))break;sy(gy()+22)}});
+  const cs=[page('v',(wrap,g,gy,sy,Q)=>{sy(360);wrap(head?head[1]:'풀이',84,700,'#111418',1.3);sy(gy()+50);chips.filter(Boolean).forEach((t,i)=>{const q=PAL['grb'[i%3]];g.font=`700 40px ${F}`;const w=g.measureText(t).width+64;g.fillStyle=q[1];g.beginPath();g.roundRect(P,gy(),w,84,42);g.fill();g.fillStyle=q[2];g.fillText(t,P+32,gy()+56);sy(gy()+104)})})];
+  if(me)cs.push(body(me[0],me[1],'v'));if(ky)cs.push(body(ky[0],ky[1],kp?kp[0]:'b'));if(fn)cs.push(body(fn[0],fn[1],'g'));
+  const fs=[];for(let i=0;i<cs.length;i++){const b=await new Promise(r=>cs[i].toBlob(r,'image/png'));if(!b){say('그림을 만들지 못했어.');return}fs.push(new File([b],`saju-${i+1}.png`,{type:'image/png'}))}
+  try{if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});say('보냈어.');return}}catch(e){if(e&&e.name==='AbortError'){say('');return}}
+  for(const f of fs){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();await new Promise(r=>setTimeout(r,350))}say(`그림 ${fs.length}장을 저장했어.`)}
 function reset(){['nm','yr','md'].forEach(i=>$(i).value='');$('leap').checked=false;$('cals').checked=true;$('si').value='7';$('mb').value='';$('err').textContent='';R=null;hideOut();$('man').hidden=true;scene(null);sync();try{localStorage.removeItem('obong1')}catch{}scrollTo(0,0);$('yr').focus({preventScroll:true})}
 const hideOut=()=>{$('out').before($('man'));$('out').hidden=true};
 const save=()=>{try{localStorage.setItem('obong1',JSON.stringify(read()))}catch{}};
@@ -442,7 +476,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const ok=live();if(ok!==
 $('rst').addEventListener('click',reset);
 let q0=null;try{q0=JSON.parse(localStorage.getItem('obong1'))}catch{}
 if(q0&&q0.bd)put(q0);sync();live();
-(async()=>{const m=/^\/(r\/\d{3}(?:\/n[\w-]+)?|q)\/([\w-]+)$/.exec(location.pathname),h=m?'#'+m[1][0]+'='+m[2]:location.hash;try{if(h.startsWith('#q=')){const q=JSON.parse(await unpack(h.slice(3)));if(q&&/^\d{8}$/.test(q.bd)){put(q);sync();if(live()===true)result()}}else if(h.startsWith('#r='))showOnly(JSON.parse(await unpack(h.slice(3))))}catch{}})();
+(async()=>{const m=/^\/(r\/\d{3}(?:\/n[\w-]+)?|q)\/([\w-]+)$/.exec(location.pathname),h=m?'#'+m[1][0]+'='+m[2]:location.hash;try{if(h.startsWith('#q=')){const q=JSON.parse(await unpack(h.slice(3)));if(q&&/^\d{8}$/.test(q.bd)){put(q);sync();if(live()===true)result()}}else if(h.startsWith('#r='))showOnly(h[3]==='2'?await unpack2(h.slice(3)):JSON.parse(await unpack(h.slice(3))))}catch{}})();
 const ro=new ResizeObserver(()=>scene(R&&R.c));ro.observe($('scene'));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:read(),open:!$('out').hidden,sel,ysel}));
 hot?.ready?.(d=>{if(!d?.q)return;put(d.q);if(live()===true&&d.open){result();sel=d.sel;ysel=d.ysel;drawLuck()}});
