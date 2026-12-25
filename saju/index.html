@@ -148,7 +148,7 @@ function ties(st,br){const o=[],P=['연','월','일','시'];
     for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(A[i]&&A[j]&&(L.includes(A[i]+A[j])||L.includes(A[j]+A[i])))o.push([n,`${P[i]}${up?'간':'지'} ${A[i]} · ${P[j]}${up?'간':'지'} ${A[j]}`,m])}
   R.c.combos.forEach(k=>o.push([k.full?(k.sam?'삼합':'방합'):'반합',[...k.set].join(' · '),`${EN[k.e]} 기운으로 ${k.full?'뭉쳐':'반쯤 모여'}`]));return o}
 /* 신살. 겁주는 말 없이 힘의 모양으로만 */
-function stars(st,br){const o=[],D=st[2],P=['연주','월주','일주','시주'],BRS='자축인묘진사오미신유술해',add=(n,i,m)=>i.length&&o.push([n,[...new Set(i)].sort().map(x=>P[x]).join(', '),m]),at=f=>[0,1,2,3].filter(i=>br[i]&&f(br[i],i)),sat=f=>[0,1,2,3].filter(i=>st[i]&&f(st[i],i));
+function stars(st,br){const o=[],D=st[2],P=['바깥·어린 시절','일터·사회','나·가까운 사람','속마음·앞날'],BRS='자축인묘진사오미신유술해',add=(n,i,m)=>i.length&&o.push([n,[...new Set(i)].sort().map(x=>P[x]).join(', '),m,[...new Set(i)].sort()]),at=f=>[0,1,2,3].filter(i=>br[i]&&f(br[i],i)),sat=f=>[0,1,2,3].filter(i=>st[i]&&f(st[i],i));
   const map=(keys,vals)=>Object.fromEntries([...keys].map((k,i)=>[k,vals[i]])),ST='갑을병정무기경신임계';
   const dm=(vals)=>at(b=>map(ST,vals)[D]===b);
   // 귀인과 일간 기준 신살
@@ -192,6 +192,23 @@ function stars(st,br){const o=[],D=st[2],P=['연주','월주','일주','시주']
     if(br[3]&&[2,10].includes((BRS.indexOf(br[3])-BRS.indexOf(br[2])+12)%12))add('격각살',[2,3],'사이가 한 칸 벌어지는 자리')}
   if(br.includes('술')&&br.includes('해'))add('천라지망',at(b=>'술해'.includes(b)),'그물 안에서 깊이 파고드는 힘');if(br.includes('진')&&br.includes('사'))add('천라지망',at(b=>'진사'.includes(b)),'그물 안에서 깊이 파고드는 힘');
   return o}
+// 신살 풀이: 큰 줄기에 색을 입히는 정도로. 힘이 어느 문으로 새어 나오는지
+function starRead(L){if(!L.length)return'<p class="note" style="margin-top:8px">눈에 띄는 신살이 없어.</p>';
+  const W=['바깥과 어린 시절','일터와 사회','나와 가까운 사람 사이','속마음과 앞날'],where=x=>x[3].map(i=>W[i]).join(', '),has=n=>L.filter(x=>n.some(k=>x[0].startsWith(k)));
+  const G=[['사람이 먼저 손 내미는 문',['천을귀인','태극귀인','천덕','월덕','암록','금여','복성','일귀','일덕'],'막히는 자리에서 누군가 나타나거나, 일이 뜻밖에 부드럽게 풀리는 쪽으로 힘이 새어 나와.'],
+    ['배우고 말하고 쓰는 문',['문창귀인','문곡귀인','학당귀인','관귀학관','천의성','삼기'],'안에 쌓인 것이 글과 말과 공부, 돌보는 손으로 나와.'],
+    ['사람의 눈길을 끄는 문',['도화','홍염','홍란성','천희성','망신살'],'가만히 있어도 눈길이 모이고, 드러나는 자리에서 힘이 붙어.'],
+    ['움직이고 옮겨 가는 문',['역마','지살','겁살'],'한자리에 머물 때보다 옮기고 떠나고 새로 시작할 때 힘이 통해.'],
+    ['홀로 깊어지는 문',['화개','고신살','과숙살','고란살','귀문관살','월살','월공','천라지망','효신살','천살'],'사람들 속보다 혼자 있는 시간에 힘이 모이고, 느낌과 직감이 깊어져.'],
+    ['날을 세워 밀고 가는 문',['양인','백호','괴강','현침살','비인살','장성살','간여지동','탕화살'],'부드럽게 돌아가기보다 한 번에 세게, 끝까지 가는 쪽으로 힘이 나와.'],
+    ['밀고 당기며 맞춰 가는 문',['원진','음양차착살','격각살','급각살','낙정관살','십악대패','재살','육해살'],'가까운 사이에서 어긋남과 멈춤을 겪으면서 결이 다듬어져.']];
+  const gs=G.map(g=>[g[0],has(g[1]),g[2]]).filter(g=>g[1].length).sort((a,b)=>b[1].length-a[1].length),top=gs.slice(0,3);
+  const cntW=[0,1,2,3].map(i=>L.filter(x=>x[3].includes(i)).length),mw=cntW.indexOf(Math.max(...cntW));
+  let h=`<p style="margin-top:8px">신살은 큰 줄기에 색을 입히는 정도로 보면 돼. 네 힘이 어느 문으로 새어 나오는지를 보여 줘.</p>`;
+  h+=top.map((g,i)=>`<p style="margin-top:10px"><b>${i?(i===1?'그다음은 ':'셋째는 '):'가장 넓게 열린 건 '}${g[0]}이야.</b> ${g[2]} ${g[1].slice(0,4).map(x=>`${x[0]}${x[3].length?'('+where(x)+')':''}`).join(', ')}${g[1].length>4?' 말고도 '+(g[1].length-4)+'가지가 더 있어':jo2(g[1].slice(-1)[0][0])}.</p>`).join('');
+  if(top.length>1)h+=`<p style="margin-top:10px">${top[0][0]}과 ${top[1][0]}이 함께 열려 있어서, 한쪽 힘이 막힐 때 다른 쪽 문으로 흘러가. 그리고 신살이 가장 많이 모인 자리는 ${W[mw]}이야. 그 자리에서 이 색들이 제일 짙게 보여.</p>`;
+  return h+`<details><summary>신살 ${L.length}가지 하나씩 보기</summary>${rows(L,'')}</details>`}
+const jo2=w=>((w.charCodeAt(w.length-1)-44032)%28?'이 여기에 들어':'가 여기에 들어');
 const rows=(L,none)=>L.length?`<ul class="rel">${L.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]}</span></li>`).join('')}</ul>`:`<p class="note" style="margin-top:8px">${none}</p>`;
 function table(){
   const{c,st,br,q,so}=R,k=c.key,D=st[2],O=[3,2,1,0],y0=new Date().getFullYear();
@@ -210,7 +227,7 @@ ${row('십신',i=>E.tenGod(D,br[i],true))}${row('지장간',i=>E.HID[br[i]].map(
 <h3>대운 <span class="note">${R.dw[0].age}살부터 10년마다 (세는나이)</span></h3>${lk(dw,x=>x.age+'세',x=>y0>=x.y&&y0<x.y+10,'대운')}
 <h3>세운 <span class="note">${y0-1}년부터 ${y0+7}년까지</span></h3>${lk(yr,x=>x.y,x=>x.y===y0,'세운')}
 <h3>월운 <span class="note">${my}년, 달마다 5일 앞뒤 절기에 바뀌어</span></h3>${lk(mo.slice(0,6),x=>x.m+'월',x=>x.now,'월운 2월부터 7월')}${lk(mo.slice(6),x=>x.m+'월',x=>x.now,'월운 8월부터 다음 해 1월')}
-<h3>합과 충</h3>${rows(ties(st,br),'서로 묶이거나 부딪치는 글자가 없어.')}<h3>신살</h3>${rows(stars(st,br),'눈에 띄는 신살이 없어.')}`;
+<h3>합과 충</h3>${rows(ties(st,br),'서로 묶이거나 부딪치는 글자가 없어.')}<h3>신살</h3>${starRead(stars(st,br))}`;
   $('man').hidden=false;
 }
 const RW=['네게 필요한 에너지','필요한 에너지를 받쳐 주는 힘','막힌 데를 풀어 주는 힘','출구를 좁히는 힘','곁을 지나가는 힘'],RK=['yong','hee','yak','gi','etc'],rw=k=>RW[RK.indexOf(k)];
